@@ -319,7 +319,7 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();}
 
 loadRooms();
 
-let PR_URL='';
+let PR_URL='', EDITS_TEXT='';
 async function refreshGit(){
   try{
     const g=await api('/api/git_status');
@@ -327,13 +327,20 @@ async function refreshGit(){
     const show=!!(g.git&&g.changed);
     $('#gitnote').style.display=show?'':'none';
     $('#gitbtn').style.display=show?'':'none';
+    if(show)EDITS_TEXT=await fetch('/api/edits_raw').then(r=>r.text());
   }catch(e){}
 }
-async function openPR(){
-  const w=window.open('about:blank','_blank');          // open first so popup blockers allow it
-  const t=await fetch('/api/edits_raw').then(r=>r.text());
-  try{await navigator.clipboard.writeText(t);}catch(e){}
-  w.location=PR_URL;
+function openPR(){
+  let ok=false;
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=EDITS_TEXT;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    ok=document.execCommand('copy');
+    ta.remove();
+  }catch(e){}
+  if(!ok&&navigator.clipboard)navigator.clipboard.writeText(EDITS_TEXT).catch(()=>{});
+  window.open(PR_URL,'_blank');
   const n=$('#gitnote'),old=n.textContent;
   n.textContent='Copied. On GitHub: select all, paste, then "Propose changes"';
   setTimeout(()=>{n.textContent=old;},15000);
