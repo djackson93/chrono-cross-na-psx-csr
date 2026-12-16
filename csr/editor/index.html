@@ -68,7 +68,8 @@ h2:first-child{margin-top:0}
 label{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
 label input,label textarea{width:100%;color:var(--ink)}
 #roomlist{position:absolute;top:44px;left:250px;width:420px;max-height:60vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px var(--shade);display:none;z-index:8}
-#roomlist div{padding:4px 10px;cursor:pointer}
+#roomlist div{padding:4px 10px;cursor:pointer;display:flex;gap:12px;align-items:baseline}
+#roomlist .rl-name{margin-left:auto;text-align:right;min-width:0;overflow-wrap:anywhere}
 #roomlist div:hover{background:var(--headrow)}
 .legend span{margin-right:6px}
 pre{white-space:pre-wrap;margin:0}
@@ -125,7 +126,7 @@ $('#roomq').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#rooml
 document.addEventListener('click',e=>{if(!e.target.closest('#roomlist')&&e.target!==$('#roomq'))$('#roomlist').style.display='none';});
 function showRoomList(){const q=$('#roomq').value.trim().toLowerCase();
   let rs=ROOMS.filter(r=>!q||String(r.map)===q||String(r.map).startsWith(q)||String(r.file)===q||(r.name||'').toLowerCase().includes(q)).slice(0,200);
-  $('#roomlist').innerHTML=rs.map(r=>`<div onclick="openRoom(${r.file})"><b>map ${r.map}</b> <span class="mute">file ${r.file} · ${r.entities} characters</span> ${esc(r.name)}</div>`).join('')||'<div class="mute">no match (still reading the disc?)</div>';
+  $('#roomlist').innerHTML=rs.map(r=>`<div onclick="openRoom(${r.file})"><span><b>map ${r.map}</b> <span class="mute">file ${r.file} · ${r.entities} characters</span></span><span class="rl-name">${esc(r.name)}</span></div>`).join('')||'<div class="mute">no match (still reading the disc?)</div>';
   $('#roomlist').style.display='block';}
 
 async function openRoom(file,keepScroll){$('#roomlist').style.display='none';
