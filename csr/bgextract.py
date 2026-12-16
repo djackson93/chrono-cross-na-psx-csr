@@ -13,11 +13,9 @@ Tile map (decompressed):
   page band), pal u8 (palette = pal // 8), flags u16 (low 2 bits = blend mode,
   >=2 is semi-transparent), depth u16 (bigger = further back).
 Colour 0 is transparent. Semi-transparent pixels (STP bit set) are blended 50/50.
-Output PNGs are game data: they stay on your machine (gitignored).
+Plain Python only (no Pillow/numpy needed). Output PNGs are game data: they stay on your machine (gitignored).
 """
-import argparse, os, struct, sys
-import numpy as np
-from PIL import Image
+import argparse, os, struct, zlib
 from .disc import Disc
 from .sszl import decompress
 
@@ -33,7 +31,8 @@ def _subs(f):
 
 
 def _vram(gfx):
-    vram = np.zeros((512, 2048), np.uint8)
+    """8bpp VRAM band as a bytearray, 2048 bytes per line, 512 lines."""
+    vram = bytearray(2048 * 512)
     for t in gfx:
         if len(t) < 20 or t[0] != 0x10:
             continue
@@ -44,54 +43,78 @@ def _vram(gfx):
         if fl & 8:
             p += struct.unpack('<I', t[p:p + 4])[0]
         _, x, y, w, h = struct.unpack('<IHHHH', t[p:p + 12])
-        data = np.frombuffer(t[p + 12:p + 12 + w * 2 * h], np.uint8)
-        if data.size < w * 2 * h or y + h > 512 or x * 2 + w * 2 > 2048:
+        bw = w * 2
+        data = t[p + 12:p + 12 + bw * h]
+        if len(data) < bw * h or y + h > 512 or x * 2 + bw > 2048:
             continue
-        vram[y:y + h, x * 2:x * 2 + w * 2] = data.reshape(h, w * 2)
+        for r in range(h):
+            o = (y + r) * 2048 + x * 2
+            vram[o:o + bw] = data[r * bw:(r + 1) * bw]
     return vram
 
 
+def png_bytes(w, h, rgb):
+    """Encode a w*h RGB bytearray as PNG."""
+    raw = b''.join(b'\x00' + bytes(rgb[y * w * 3:(y + 1) * w * 3]) for y in range(h))
+    def chunk(t, d):
+        c = t + d
+        return struct.pack('>I', len(d)) + c + struct.pack('>I', zlib.crc32(c) & 0xffffffff)
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(raw, 6)) + chunk(b'IEND', b''))
+
+
 def render(disc, m):
-    """Return a PIL image of map m's background, or None if the room has none."""
+    """Return (width, height, rgb bytearray) of map m's background, or None if it has none."""
     room = _subs(disc.read_file(368 + 3 * m))
     gfx = _subs(disc.read_file(368 + 3 * m + 2))
     if not room or not gfx or len(room) < 8 or len(room[1]) < 512:
         return None
-    pal = np.frombuffer(room[1][:len(room[1]) // 2 * 2], '<u2').astype(np.int32)
-    rgb = np.stack([(pal & 31) << 3, ((pal >> 5) & 31) << 3, ((pal >> 10) & 31) << 3], -1).astype(np.uint8)
+    pal = struct.unpack('<%dH' % (len(room[1]) // 2), room[1][:len(room[1]) // 2 * 2])
+    rgb = [((c & 31) << 3, ((c >> 5) & 31) << 3, ((c >> 10) & 31) << 3) for c in pal]
+    npal = len(pal) // 256
     b = decompress(room[7])
     n = struct.unpack('<I', b[:4])[0]
     if not 0 < n < 64:
         return None
     offs = struct.unpack('<%dI' % (n + 1), b[4:8 + 4 * n])
     base = 8 + 4 * n
-    if base + 12 * offs[-1] > len(b) or offs[-1] == 0:
+    if offs[-1] == 0 or base + 12 * offs[-1] > len(b):
         return None
     recs = [struct.unpack('<hhHBBHH', b[base + 12 * i:base + 12 * i + 12]) for i in range(offs[-1])]
-    xs = [r[0] for r in recs]; ys = [r[1] for r in recs]
-    x0, y0 = min(xs), min(ys)
-    W, H = max(xs) - x0 + 16, max(ys) - y0 + 16
+    x0 = min(r[0] for r in recs); y0 = min(r[1] for r in recs)
+    W = max(r[0] for r in recs) - x0 + 16; H = max(r[1] for r in recs) - y0 + 16
     if W > 2048 or H > 2048:
         return None
     vram = _vram(gfx)
-    img = np.zeros((H, W, 3), np.uint8)
-    npal = len(pal) // 256
-    for x, y, hx, v, pb, fl, dep in sorted(recs, key=lambda q: -q[6]):
-        tile = vram[256 + v:256 + v + 16, hx * 2:hx * 2 + 16]
-        if tile.shape != (16, 16):
+    img = bytearray(W * H * 3)
+    for x, y, hx, v, pb, fl, dep in sorted(recs, key=lambda q: -q[6]):   # far layers first
+        if hx * 2 + 16 > 2048 or 256 + v + 16 > 512:
             continue
         po = (pb // 8) * 256 if pb // 8 < npal else 0
-        idx = tile.astype(np.int32) + po
-        c, raw = rgb[idx], pal[idx]
-        mask = raw != 0
-        sub = img[y - y0:y - y0 + 16, x - x0:x - x0 + 16]
-        if (fl & 3) >= 2:
-            bl = mask & ((raw & 0x8000) != 0); op = mask & ~bl
-            sub[op] = c[op]
-            sub[bl] = ((sub[bl].astype(np.uint16) + c[bl]) // 2).astype(np.uint8)
-        else:
-            sub[mask] = c[mask]
-    return Image.fromarray(img)
+        blend = (fl & 3) >= 2
+        for r in range(16):
+            src = (256 + v + r) * 2048 + hx * 2
+            dst = ((y - y0 + r) * W + (x - x0)) * 3
+            for i, ix in enumerate(vram[src:src + 16]):
+                raw = pal[ix + po]
+                if not raw:
+                    continue                      # colour 0 = see-through
+                c = rgb[ix + po]; d = dst + i * 3
+                if blend and raw & 0x8000:        # semi-transparent pixel: 50/50
+                    img[d] = (img[d] + c[0]) >> 1; img[d + 1] = (img[d + 1] + c[1]) >> 1; img[d + 2] = (img[d + 2] + c[2]) >> 1
+                else:
+                    img[d] = c[0]; img[d + 1] = c[1]; img[d + 2] = c[2]
+    return W, H, img
+
+
+def save_png(disc, m, path):
+    """Render map m to path. Returns False if the map has no background."""
+    r = render(disc, m)
+    if r is None:
+        return False
+    with open(path, 'wb') as f:
+        f.write(png_bytes(*r))
+    return True
 
 
 def main():
@@ -106,11 +129,9 @@ def main():
     ok = 0
     for m in range(int(lo), int(hi or lo) + 1):
         try:
-            im = render(d, m)
+            ok += save_png(d, m, os.path.join(a.out, '%d.png' % m))
         except Exception:
-            im = None
-        if im is not None:
-            im.save(os.path.join(a.out, '%d.png' % m)); ok += 1
+            pass
     print('%d backgrounds written to %s' % (ok, a.out))
 
 

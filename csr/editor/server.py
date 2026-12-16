@@ -39,17 +39,26 @@ def room_bg(mp):
         return path
     if os.path.exists(path + '.none'):
         return None
-    from .. import bgextract
     os.makedirs(BGS, exist_ok=True)
     try:
-        im = bgextract.render(STATE['disc'], mp)
-    except Exception:
-        im = None
-    if im is None:
+        from .. import bgextract
+        ok = bgextract.save_png(STATE['disc'], mp, path)
+    except Exception:                 # never let a picture problem stop the room opening
+        ok = False
+    if not ok:
+        if os.path.exists(path):
+            os.remove(path)
         open(path + '.none', 'w').close()
         return None
-    im.save(path)
     return path
+
+
+def _safe_bg(mp):
+    try:
+        return room_bg(mp) is not None
+    except Exception:
+        return False
+
 
 from .. import knowledge, msgtext
 from ..disc import Disc
@@ -238,7 +247,7 @@ def room_view(fid):
          'disabled': sorted(hand_patches.DISABLED.get(fid, set())), 'off': fid in hand_patches.OFF_ROOMS,
          'name': ed.get('room_names', {}).get(str(fid), ''),
          'pic': os.path.exists(os.path.join(PICS, '%d.png' % ((fid - 368) // 3))),
-         'bg': room_bg((fid - 368) // 3) is not None}
+         'bg': _safe_bg((fid - 368) // 3)}
     STATE['cache'][fid] = v
     return v
 
