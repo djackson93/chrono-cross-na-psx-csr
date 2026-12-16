@@ -29,6 +29,27 @@ CONFIG = os.path.join(HERE, 'config.json')
 EDITS = os.path.join(CSR, 'editor_patches.json')
 GITHUB = 'https://github.com/djackson93/chrono-cross-na-psx-csr'
 PICS = os.path.join(HERE, 'room_pics')      # screenshots of rooms (local only, not in git)
+BGS = os.path.join(HERE, 'backgrounds')     # backgrounds rendered from the disc (local only, not in git)
+
+
+def room_bg(mp):
+    """Path of map mp's background rendered from disc 1 (made on first use), or None."""
+    path = os.path.join(BGS, '%d.png' % mp)
+    if os.path.exists(path):
+        return path
+    if os.path.exists(path + '.none'):
+        return None
+    from .. import bgextract
+    os.makedirs(BGS, exist_ok=True)
+    try:
+        im = bgextract.render(STATE['disc'], mp)
+    except Exception:
+        im = None
+    if im is None:
+        open(path + '.none', 'w').close()
+        return None
+    im.save(path)
+    return path
 
 from .. import knowledge, msgtext
 from ..disc import Disc
@@ -216,7 +237,8 @@ def room_view(fid):
     v = {'file': fid, 'map': (fid - 368) // 3, 'entities': ents, 'lines': lines, 'patches': plist,
          'disabled': sorted(hand_patches.DISABLED.get(fid, set())), 'off': fid in hand_patches.OFF_ROOMS,
          'name': ed.get('room_names', {}).get(str(fid), ''),
-         'pic': os.path.exists(os.path.join(PICS, '%d.png' % ((fid - 368) // 3)))}
+         'pic': os.path.exists(os.path.join(PICS, '%d.png' % ((fid - 368) // 3))),
+         'bg': room_bg((fid - 368) // 3) is not None}
     STATE['cache'][fid] = v
     return v
 
@@ -383,7 +405,10 @@ class H(BaseHTTPRequestHandler):
         q = dict(urllib.parse.parse_qsl(u.query))
         try:
             if u.path == '/':
-                return self.send(open(os.path.join(HERE, 'index.html'), 'rb').read(), ctype='text/html; charset=utf-8')
+                page = open(os.path.join(HERE, 'index.html'), 'rb').read()
+                if STATE['cfg'].get('theme') == 'dark':      # set before first paint: no white flash
+                    page = page.replace(b'<html', b'<html data-theme="dark"', 1)
+                return self.send(page, ctype='text/html; charset=utf-8')
             if u.path == '/api/rooms':
                 return self.send({'rooms': STATE['rooms'], 'scan': STATE['scan'], 'cfg': STATE['cfg']})
             if u.path == '/api/room':
@@ -404,6 +429,12 @@ class H(BaseHTTPRequestHandler):
                 res = os.path.join(bd, 'results.txt')
                 tail = open(res, errors='replace').read().splitlines()[-25:] if os.path.exists(res) else []
                 return self.send({'status': st, 'results': tail, 'age': time.time() - os.path.getmtime(os.path.join(bd, 'status.txt')) if st else None})
+            if u.path.startswith('/api/roombg/'):
+                mp = int(os.path.basename(u.path).split('.')[0])
+                path = room_bg(mp)
+                if not path:
+                    return self.send({'error': 'no background for this map'}, 404)
+                return self.send(open(path, 'rb').read(), ctype='image/png')
             if u.path.startswith('/api/roompic/'):
                 mp = int(os.path.basename(u.path).split('.')[0])
                 return self.send(open(os.path.join(PICS, '%d.png' % mp), 'rb').read(), ctype='image/png')
@@ -481,6 +512,8 @@ class H(BaseHTTPRequestHandler):
                 for k in ('lua_dir',):
                     if k in body:
                         STATE['cfg'][k] = body[k].strip().rstrip('\\/') or None
+                if body.get('theme') in ('light', 'dark'):
+                    STATE['cfg']['theme'] = body['theme']
                 cfg_save()
                 return self.send({'ok': True, 'cfg': STATE['cfg']})
             if p == '/api/finding':

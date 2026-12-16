@@ -10,6 +10,7 @@
   Subfile 3 is the room's field script, compressed with 'sszl' (see sszl.py).
 """
 import struct
+import threading
 
 SECTOR = 2352
 DATA_OFF = 24
@@ -19,6 +20,7 @@ class Disc:
     def __init__(self, path):
         self.path = path
         self.f = open(path, 'rb')
+        self._lock = threading.Lock()
         self.f.seek(0, 2)
         self.size = self.f.tell()
         self.toc = self._read_toc()
@@ -26,8 +28,9 @@ class Disc:
         self._idx = {i: k for k, (i, _) in enumerate(self.real)}
 
     def raw_sector(self, lba):
-        self.f.seek(lba * SECTOR)
-        return self.f.read(SECTOR)
+        with self._lock:          # the editor reads from several threads at once
+            self.f.seek(lba * SECTOR)
+            return self.f.read(SECTOR)
 
     def read(self, lba, count):
         return b''.join(self.raw_sector(lba + i)[DATA_OFF:DATA_OFF + 2048] for i in range(count))

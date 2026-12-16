@@ -5,46 +5,55 @@
 <title>Chrono Cross (NA-PSX) CSR - Scene Editor</title>
 <style>
 :root{--bg:#f6f5f2;--panel:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e1dc;--acc:#2a5bd7;
---text:#9a9a9a;--gen:#dbe7ff;--hand:#ffe3c7;--editor:#ead9ff;--movie:#d9f2f0;--mach:#dff3dc;--sel:#fff3a8;--warn:#b54708;--bad:#c4321f}
+--text:#9a9a9a;--gen:#dbe7ff;--hand:#ffe3c7;--editor:#ead9ff;--movie:#d9f2f0;--mach:#dff3dc;--sel:#fff3a8;--warn:#b54708;--bad:#c4321f;
+--field:#fff;--hover:#fafaf7;--headrow:#f3f1ec;--rowline:#f0efea;--hexc:#999;--notec:#333;--msgc:#444;--btnhover:#bbb;
+--tag:#eee;--tagink:#333;--tagtext:#ececec;--tagtextink:#777;--lasting:#fff0c2;--lastingink:#7a5200;--unk:#ffd9d4;--guess:#f1f1f1;--guessink:#666;--pc:#e6e6ff;
+--shade:rgba(0,0,0,.12);--scrim:rgba(0,0,0,.3);--wash:rgba(246,245,242,.9);color-scheme:light}
+[data-theme=dark]{--bg:#16171a;--panel:#1e2024;--ink:#e6e6e8;--mute:#9a9ca3;--line:#33363c;--acc:#5b8cff;
+--text:#6c6f76;--gen:#26375c;--hand:#5a3d1f;--editor:#3f2d5e;--movie:#1d4542;--mach:#24452a;--sel:#5a4f12;--warn:#f0a060;--bad:#ff7a66;
+--field:#15161a;--hover:#25282d;--headrow:#272a30;--rowline:#272a2f;--hexc:#7c7f86;--notec:#c9cad0;--msgc:#b9bac0;--btnhover:#555a63;
+--tag:#30333a;--tagink:#d4d5da;--tagtext:#2b2d32;--tagtextink:#8b8e95;--lasting:#4d3c10;--lastingink:#ffd77a;--unk:#5c2620;--guess:#2b2d32;--guessink:#a6a8ae;--pc:#2e2f55;
+--shade:rgba(0,0,0,.5);--scrim:rgba(0,0,0,.6);--wash:rgba(30,32,36,.9);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:flex;flex-direction:column}
 header{display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
 header h1{font-size:15px;margin:0 8px 0 0;white-space:nowrap}
 input,select,textarea,button{font:inherit}
-input[type=text],input[type=number],textarea{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#fff}
-button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
-button:hover{border-color:#bbb}
+input[type=text],input[type=number],textarea{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--field);color:var(--ink)}
+button{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--btnhover)}
 button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
 button.small{padding:2px 7px;font-size:12px}
 .grow{flex:1}
 main{flex:1;display:flex;min-height:0}
+#sidebanner img{display:block;width:100%;border-radius:6px;margin-bottom:8px;background:#000;cursor:zoom-in}
 #side{width:230px;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:8px}
 #list{flex:1;overflow:auto;background:var(--panel)}
 #detail{width:380px;overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding:12px}
 .ent{margin-bottom:8px}
 .ent b{font-size:13px}
 .ent a{display:block;font-size:12px;color:var(--acc);cursor:pointer;padding-left:8px}
-.tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-left:4px;background:#eee;color:#333;vertical-align:1px}
-.t-text{background:#ececec;color:#777}.t-generated{background:var(--gen)}.t-hand{background:var(--hand)}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-left:4px;background:var(--tag);color:var(--tagink);vertical-align:1px}
+.t-text{background:var(--tagtext);color:var(--tagtextink)}.t-generated{background:var(--gen)}.t-hand{background:var(--hand)}
 .t-editor{background:var(--editor)}.t-movie{background:var(--movie)}.t-machinery{background:var(--mach)}
-.t-lasting{background:#fff0c2;color:#7a5200}.t-unknown{background:#ffd9d4;color:var(--bad)}.t-guessed{background:#f1f1f1;color:#666}
-.t-object{background:var(--mach)}.t-pc{background:#e6e6ff}.t-untouched{background:#ffd9d4}
+.t-lasting{background:var(--lasting);color:var(--lastingink)}.t-unknown{background:var(--unk);color:var(--bad)}.t-guessed{background:var(--guess);color:var(--guessink)}
+.t-object{background:var(--mach)}.t-pc{background:var(--pc)}.t-untouched{background:var(--unk)}
 table{border-collapse:collapse;width:100%}
-td{padding:2px 8px;vertical-align:top;border-bottom:1px solid #f0efea;white-space:nowrap}
-td.hex{font:12px ui-monospace,Consolas,monospace;color:#999;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+td{padding:2px 8px;vertical-align:top;border-bottom:1px solid var(--rowline);white-space:nowrap}
+td.hex{font:12px ui-monospace,Consolas,monospace;color:var(--hexc);max-width:230px;overflow:hidden;text-overflow:ellipsis}
 td.off{font:12px ui-monospace,Consolas,monospace;color:var(--mute)}
 td.ins{font:12.5px ui-monospace,Consolas,monospace}
-td.note{white-space:normal;color:#333;max-width:420px}
-tr.head td{background:#f3f1ec;font-weight:600;padding:6px 8px;border-top:2px solid var(--line)}
+td.note{white-space:normal;color:var(--notec);max-width:420px}
+tr.head td{background:var(--headrow);font-weight:600;padding:6px 8px;border-top:2px solid var(--line)}
 tr.row{cursor:pointer}
-tr.row:hover td{background:#fafaf7}
+tr.row:hover td{background:var(--hover)}
 tr.text td.ins{color:var(--text);text-decoration:line-through}
 tr.generated td.off{box-shadow:inset 4px 0 var(--gen)}
 tr.hand td.off{box-shadow:inset 4px 0 #f2a65a}
 tr.editor td.off{box-shadow:inset 4px 0 #a77de8}
 tr.machinery td.off{box-shadow:inset 4px 0 #6cbf62}
 tr.sel td{background:var(--sel)!important}
-.msg{font-style:italic;color:#444;white-space:pre-wrap}
+.msg{font-style:italic;color:var(--msgc);white-space:pre-wrap}
 h2{font-size:14px;margin:14px 0 6px}
 h2:first-child{margin-top:0}
 .box{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
@@ -53,14 +62,14 @@ h2:first-child{margin-top:0}
 .err{color:var(--bad)}
 .mute{color:var(--mute);font-size:12.5px}
 .row-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-#drawer{position:fixed;right:0;top:46px;bottom:0;width:520px;background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.08);padding:12px;overflow:auto;display:none;z-index:5}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;z-index:9}
-#modal .card{background:#fff;border-radius:10px;padding:16px;width:620px;max-height:90vh;overflow:auto}
+#drawer{position:fixed;right:0;top:46px;bottom:0;width:520px;background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 24px var(--shade);padding:12px;overflow:auto;display:none;z-index:5}
+#modal{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;z-index:9}
+#modal .card{background:var(--panel);border-radius:10px;padding:16px;width:620px;max-height:90vh;overflow:auto}
 label{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
 label input,label textarea{width:100%;color:var(--ink)}
-#roomlist{position:absolute;top:44px;left:250px;width:420px;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:none;z-index:8}
+#roomlist{position:absolute;top:44px;left:250px;width:420px;max-height:60vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px var(--shade);display:none;z-index:8}
 #roomlist div{padding:4px 10px;cursor:pointer}
-#roomlist div:hover{background:#f3f1ec}
+#roomlist div:hover{background:var(--headrow)}
 .legend span{margin-right:6px}
 pre{white-space:pre-wrap;margin:0}
 </style>
@@ -122,14 +131,14 @@ function showRoomList(){const q=$('#roomq').value.trim().toLowerCase();
 async function openRoom(file,keepScroll){$('#roomlist').style.display='none';
   const st=$('#list').scrollTop;
   $('#list').innerHTML='<p class="mute" style="padding:12px">Loading…</p>';
-  ROOM=await api('/api/room?file='+file);
+  ROOM=await api('/api/room?file='+file);ROOM._t=Date.now();
   if(ROOM.error){$('#list').innerHTML=`<p class="err" style="padding:12px">${esc(ROOM.error)}</p>`;return;}
   $('#roomtitle').innerHTML=`<b>map ${ROOM.map}</b> · file ${ROOM.file} ${ROOM.name?'· '+esc(ROOM.name):''} ${ROOM.off?'<span class="tag t-untouched">CSR off here</span>':''}`;
-  renderSide();renderList();
+  renderSide();renderList();showRoomPic();
   if(keepScroll)$('#list').scrollTop=st;
   if(SEL&&SEL.file===file)renderDetail();else{SEL=null;renderRoomDetail();}}
 
-function renderSide(){let h='';
+function renderSide(){let h='<div id="sidebanner"></div>';
   for(const e of ROOM.entities){
     h+=`<div class="ent"><b>Entity ${e.id}</b>${e.pc?'<span class="tag t-pc">party</span>':''}${e.object?'<span class="tag t-object">object</span>':''}${e.untouched?'<span class="tag t-untouched">untouched</span>':''}`;
     for(const s of e.slots)h+=`<a title="${esc(s.help)}" onclick="jumpTo(${s.off})">${esc(s.name)} · ${hx(s.off)}</a>`;
@@ -164,8 +173,11 @@ function markSel(){document.querySelectorAll('tr.sel').forEach(t=>t.classList.re
 function renderRoomDetail(){
   const p=ROOM.patches;
   let h=`<h2>Room picture</h2><div class="box">
-    ${ROOM.pic?`<img src="/api/roompic/${ROOM.map}.png?t=${Date.now()}" style="width:100%;border-radius:6px;cursor:zoom-in" onclick="bigPic()">`:'<div class="mute">No picture yet. Stand in this room in BizHawk (with the bridge running) and capture it.</div>'}
-    <div class="row-btns"><button class="small" onclick="capturePic(this)">${ROOM.pic?'Recapture':'Capture'} from BizHawk</button></div></div>
+    ${picUrl()?`<img src="${picUrl()}" style="width:100%;border-radius:6px;cursor:zoom-in;background:#000" onclick="bigPic()">`:'<div class="mute">No background found on the disc for this map. Stand in it in BizHawk (bridge running) and capture it.</div>'}
+    <div class="row-btns">
+      ${ROOM.bg&&ROOM.pic?`<button class="small" onclick="PICVIEW=PICVIEW==='bg'?'shot':'bg';showRoomPic();renderRoomDetail()">Show ${PICVIEW==='bg'?'BizHawk shot':'disc background'}</button>`:''}
+      <button class="small" onclick="capturePic(this)">${ROOM.pic?'Recapture':'Capture'} from BizHawk</button></div>
+    <div class="mute" style="font-size:12px">${PICVIEW==='bg'&&ROOM.bg?'Background drawn from your disc (no characters or moving parts). A BizHawk capture shows the room as it really looks in play.':'BizHawk capture.'}</div></div>
     <h2>Room</h2><div class="box">
     <label>Name (for the room list)<input type="text" id="rname" value="${esc(ROOM.name)}" placeholder="e.g. Viper Manor library"></label>
     <div class="row-btns"><button class="small" onclick="saveName()">Save name</button>
@@ -231,9 +243,18 @@ async function saveName(){await api('/api/toggle',{file:ROOM.file,what:'name',na
 async function capturePic(b){b.disabled=true;b.textContent='Capturing…';
   const r=await api('/api/roompic/capture',{file:ROOM.file});
   if(r.error){alert(r.error);b.disabled=false;b.textContent='Capture from BizHawk';return;}
-  openRoom(ROOM.file,true);}
-function bigPic(){modal(`<img src="/api/roompic/${ROOM.map}.png?t=${Date.now()}" style="width:100%;image-rendering:pixelated"><div class="row-btns"><button onclick="closeModal()">Close</button></div>`);}
-function smallPic(){return ROOM&&ROOM.pic?`<img src="/api/roompic/${ROOM.map}.png" style="width:100%;border-radius:6px;margin-bottom:8px;cursor:zoom-in" onclick="bigPic()">`:'';}
+  PICVIEW='shot';openRoom(ROOM.file,true);}
+let PICVIEW='bg';
+function picUrl(){if(!ROOM)return '';
+  if(PICVIEW==='shot'&&ROOM.pic)return `/api/roompic/${ROOM.map}.png?t=${ROOM._t||0}`;
+  if(ROOM.bg)return `/api/roombg/${ROOM.map}.png`;
+  return ROOM.pic?`/api/roompic/${ROOM.map}.png?t=${ROOM._t||0}`:'';}
+function showRoomPic(){const u=picUrl(),L=$('#list');
+  L.style.backgroundImage=u?`linear-gradient(var(--wash),var(--wash)),url("${u}")`:'';
+  L.style.backgroundSize='cover';L.style.backgroundPosition='center';L.style.backgroundAttachment='local';
+  const b=$('#sidebanner');if(b)b.innerHTML=u?`<img src="${u}" title="map ${ROOM.map}" onclick="bigPic()">`:'';}
+function bigPic(){modal(`<img src="${picUrl()}" style="width:100%;image-rendering:pixelated;background:#000"><div class="row-btns"><button onclick="closeModal()">Close</button></div>`);}
+function smallPic(){const u=picUrl();return u?`<img src="${u}" style="width:100%;border-radius:6px;margin-bottom:8px;cursor:zoom-in;background:#000" onclick="bigPic()">`:'';}
 
 // ---------- build
 async function doBuild(){const b=event.target;b.disabled=true;b.textContent='Building…';
@@ -248,7 +269,12 @@ function openDrawer(which){const d=$('#drawer');if(d.dataset.w===which&&d.style.
 async function drawSettings(){const r=await api('/api/rooms');
   $('#drawer').innerHTML=`<h2>Settings</h2><div class="box"><div class="mute">Disc</div><div class="mono">${esc(r.cfg.disc1)}</div>
    <label>Lua folder (where cc_csr.lua, cc_bridge.lua and the bridge folder are)<input type="text" id="luadir" value="${esc(r.cfg.lua_dir||'')}" placeholder="D:\\Chrono Cross Stuff\\Lua"></label>
-   <div class="row-btns"><button class="primary" onclick="saveSettings()">Save</button></div></div>`;}
+   <div class="row-btns"><button class="primary" onclick="saveSettings()">Save</button></div></div>
+   <h2>Look</h2><div class="box"><label style="display:flex;align-items:center;gap:8px;color:var(--ink);margin:0;font-size:14px;cursor:pointer">
+   <input type="checkbox" id="darkmode" style="width:auto;margin:0" ${isDark()?'checked':''} onchange="setTheme(this.checked?'dark':'light')"> Dark mode</label></div>`;}
+function isDark(){return document.documentElement.dataset.theme==='dark';}
+async function setTheme(t){if(t==='dark')document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
+  showRoomPic&&ROOM&&showRoomPic();await api('/api/settings',{theme:t});}
 async function saveSettings(){await api('/api/settings',{lua_dir:$('#luadir').value});drawSettings();}
 let SHOT=0;
 async function drawBridge(){const s=await api('/api/bridge/status');
