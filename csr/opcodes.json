@@ -1,0 +1,1386 @@
+{
+ "fe": {
+  "00": {
+   "len": 2,
+   "name": "opFE00(0x\u20262X)"
+  },
+  "01": {
+   "len": 2,
+   "name": "opFE01(0x\u20262X)"
+  },
+  "02": {
+   "len": 3,
+   "name": "opFE02(\u2026)"
+  },
+  "03": {
+   "len": 5,
+   "name": "opFE03("
+  },
+  "04": {
+   "len": 2,
+   "name": "opFE04(\u2026)"
+  },
+  "05": {
+   "len": 3,
+   "name": "scriptVar1 = \u2026"
+  },
+  "06": {
+   "len": 2,
+   "name": "opFE06(\u2026)"
+  },
+  "07": {
+   "len": 2,
+   "name": "opFE07(\u2026)"
+  },
+  "09": {
+   "len": 4,
+   "name": "opFE09("
+  },
+  "0A": {
+   "len": 4,
+   "name": "opFE0A("
+  },
+  "0C": {
+   "len": 3,
+   "name": "FORCE_CHARACTER_DIRECTION(\u2026, \u2026)"
+  },
+  "0D": {
+   "len": 3,
+   "name": "opFE0D(\u2026)"
+  },
+  "0E": {
+   "len": 3,
+   "name": "opFE0E(\u2026)"
+  },
+  "0F": {
+   "len": 4,
+   "name": "opFE0F(\u2026, \u2026)"
+  },
+  "10": {
+   "len": 1,
+   "name": "opFE10()"
+  },
+  "11": {
+   "len": 3,
+   "name": "opFE11(\u2026)"
+  },
+  "12": {
+   "len": 7,
+   "name": "opFE12("
+  },
+  "13": {
+   "len": 7,
+   "name": "opFE13("
+  },
+  "14": {
+   "len": 2,
+   "name": "opFE14(\u2026)"
+  },
+  "15": {
+   "len": 3,
+   "name": "opFE15(\u2026)"
+  },
+  "17": {
+   "len": 2,
+   "name": "opFE17(\u2026)"
+  },
+  "18": {
+   "len": 2,
+   "name": "opFE18(\u2026)"
+  },
+  "19": {
+   "len": 2,
+   "name": "opFE19(\u2026)"
+  },
+  "1A": {
+   "len": 1,
+   "name": "opFE1A()"
+  },
+  "1B": {
+   "len": 3,
+   "name": "SET_CURRENT_FRAME(\u2026)"
+  },
+  "1C": {
+   "len": 1,
+   "name": "UPDATE_CURRENT_FRAME()"
+  },
+  "1D": {
+   "len": 5,
+   "name": "opFE1D("
+  },
+  "21": {
+   "len": 7,
+   "name": "op21("
+  },
+  "22": {
+   "len": 7,
+   "name": "CHANGE_FX_VOLUME("
+  },
+  "23": {
+   "len": 7,
+   "name": "opFE23("
+  },
+  "25": {
+   "len": 2,
+   "name": "opFE25(0x\u20262X)"
+  },
+  "29": {
+   "len": 3,
+   "name": "op29(\u2026)"
+  },
+  "2A": {
+   "len": 2,
+   "name": "opFE2A(0x\u20262X)"
+  },
+  "2B": {
+   "len": 4,
+   "name": "opFE2B(\u2026, \u2026)"
+  },
+  "2C": {
+   "len": 2,
+   "name": "opFE2C(0x\u20262X)"
+  },
+  "2D": {
+   "len": 3,
+   "name": "opFE2D(\u2026)"
+  },
+  "2E": {
+   "len": 1,
+   "name": "opFE2E()"
+  },
+  "2F": {
+   "len": 1,
+   "name": "opFE2F()"
+  },
+  "30": {
+   "len": 8,
+   "name": "opFE30(UNKNOWN)"
+  },
+  "31": {
+   "len": 2,
+   "name": "opFE31(Character(\u2026))"
+  },
+  "32": {
+   "len": 1,
+   "name": "opFE32()"
+  },
+  "33": {
+   "len": 2,
+   "name": "opFE33(0x\u20262X)"
+  },
+  "34": {
+   "len": 12,
+   "name": "opFE34("
+  },
+  "35": {
+   "len": 4,
+   "name": "opFE35(\u2026)"
+  },
+  "36": {
+   "len": 3,
+   "name": "HEAL_GROUP(\u2026)"
+  },
+  "37": {
+   "len": 5,
+   "name": "opFE37("
+  },
+  "38": {
+   "len": 6,
+   "name": "OPTIONAL_LIFE("
+  },
+  "3A": {
+   "len": 6,
+   "name": "opFE3A("
+  },
+  "3B": {
+   "len": 5,
+   "name": "opFE3B("
+  },
+  "3C": {
+   "len": 6,
+   "name": "opFE3C()"
+  },
+  "3D": {
+   "len": 5,
+   "name": "CURE_STATUS_AILEMENT("
+  },
+  "3E": {
+   "len": 5,
+   "name": "CURE_ALL_STATUS_AILEMENT(\u2026"
+  },
+  "3F": {
+   "len": 1,
+   "name": "opFE3F()"
+  },
+  "40": {
+   "len": 3,
+   "name": "opFE40(\u2026)"
+  },
+  "41": {
+   "len": 2,
+   "name": "opFE41(0x\u20262X)"
+  },
+  "42": {
+   "len": 2,
+   "name": "opFE42(0x\u20262X)"
+  },
+  "43": {
+   "len": 5,
+   "name": "opFE43("
+  },
+  "44": {
+   "len": 1,
+   "name": "DRAW_SYNC()"
+  },
+  "45": {
+   "len": 5,
+   "name": "opFE45("
+  },
+  "46": {
+   "len": 8,
+   "name": "opFE46("
+  },
+  "47": {
+   "len": 8,
+   "name": "opFE47("
+  },
+  "48": {
+   "len": 10,
+   "name": "opFE48("
+  },
+  "49": {
+   "len": 6,
+   "name": "op49("
+  },
+  "4A": {
+   "len": 3,
+   "name": "RENAME_CHARACTER(\u2026)"
+  },
+  "4B": {
+   "len": 2,
+   "name": "opFE4B(\u2026)"
+  },
+  "4C": {
+   "len": 2,
+   "name": "opFE4C(\u2026)"
+  },
+  "4E": {
+   "len": 2,
+   "name": "opFE4E(\u2026)"
+  },
+  "4F": {
+   "len": 4,
+   "name": "opFE4F(\u2026, \u2026)"
+  },
+  "50": {
+   "len": 1,
+   "name": "opFE50()"
+  },
+  "52": {
+   "len": 3,
+   "name": "opFE52(\u2026)"
+  },
+  "53": {
+   "len": 7,
+   "name": "SET_CHARACTER_HEAD_ANGLE("
+  },
+  "55": {
+   "len": 3,
+   "name": "CHARACTER_LOOK_AT_CHARACTER("
+  },
+  "56": {
+   "len": 2,
+   "name": "SET_CHARACTER_HEAD_DEFAULT(\u2026)"
+  },
+  "57": {
+   "len": 5,
+   "name": "opFE57(0x\u20262X"
+  },
+  "59": {
+   "len": 1,
+   "name": "opFE59()"
+  },
+  "5A": {
+   "len": 2,
+   "name": "opFE5A(0x\u20262X)"
+  },
+  "5B": {
+   "len": 1,
+   "name": "SETUP_PARTY_SCREEN()"
+  },
+  "5C": {
+   "len": 5,
+   "name": "opFE5C("
+  },
+  "5D": {
+   "len": 4,
+   "name": "opFE5D("
+  },
+  "5E": {
+   "len": 3,
+   "name": "SETUP_ELEMENT_SHOP(\u2026)"
+  },
+  "60": {
+   "len": 4,
+   "name": "opFE60("
+  },
+  "61": {
+   "len": 1,
+   "name": "opFE61()"
+  },
+  "62": {
+   "len": 4,
+   "name": "SET_CHARACTER_HEAD_SPEED("
+  },
+  "63": {
+   "len": 1,
+   "name": "opFE63() // stop script if some variable has been set"
+  },
+  "64": {
+   "len": 3,
+   "name": "opFE64(\u2026, \u2026)"
+  },
+  "65": {
+   "len": 4,
+   "name": "CHANGE_DISC(\u2026,"
+  },
+  "66": {
+   "len": 1,
+   "name": "opFE66()"
+  },
+  "67": {
+   "len": 3,
+   "name": "opFE67(\u2026)"
+  },
+  "68": {
+   "len": 3,
+   "name": "SETUP_WEAPON_SHOP(\u2026)"
+  },
+  "69": {
+   "len": 2,
+   "name": "opFE69(0x\u20262X)"
+  },
+  "6B": {
+   "len": 2,
+   "name": "opFE6B(0x\u20262X)"
+  },
+  "6C": {
+   "len": 2,
+   "name": "opFE6C(0x\u20262X)"
+  },
+  "6D": {
+   "len": 1,
+   "name": "opFE6D()"
+  },
+  "6E": {
+   "len": 3,
+   "name": "\u2026 = opFE6E()"
+  },
+  "6F": {
+   "len": 2,
+   "name": "opFE6F(\u2026)"
+  },
+  "70": {
+   "len": 2,
+   "name": "opFE70(\u2026)"
+  },
+  "71": {
+   "len": 2,
+   "name": "USE_ALTERNATE_PORTRAIT(\u2026)"
+  },
+  "72": {
+   "len": 1,
+   "name": "opFE72()"
+  },
+  "73": {
+   "len": 5,
+   "name": "LEARN_CHARACTER_LIMIT_2("
+  },
+  "74": {
+   "len": 5,
+   "name": "LEARN_CHARACTER_LIMIT_1("
+  },
+  "75": {
+   "len": 3,
+   "name": "opFE75(\u2026) //? SETUP_GRANDSLAM_SCREEN"
+  },
+  "76": {
+   "len": 3,
+   "name": "\u2026 = opFE76()"
+  },
+  "77": {
+   "len": 3,
+   "name": "opFE77() //?"
+  },
+  "78": {
+   "len": 5,
+   "name": "opFE78("
+  },
+  "79": {
+   "len": 5,
+   "name": "LEARN_CHARACTER_LIMIT_0("
+  },
+  "7A": {
+   "len": 3,
+   "name": "ADD_FRAME_TO_COLLECTION(\u2026)"
+  },
+  "7B": {
+   "len": 3,
+   "name": "TOGGLE_CHARACTER_LIMIT_MODE(\u2026)"
+  },
+  "7C": {
+   "len": 5,
+   "name": "opFE7C("
+  },
+  "7D": {
+   "len": 3,
+   "name": "opFE7D(\u2026)"
+  },
+  "7E": {
+   "len": 1,
+   "name": "opFE7E()"
+  },
+  "80": {
+   "len": 2,
+   "name": "opFE80(0x\u20262X)"
+  },
+  "81": {
+   "len": 2,
+   "name": "opFE81(0x\u20262X)"
+  },
+  "82": {
+   "len": 2,
+   "name": "opFE82(0x\u20262X) //?"
+  },
+  "84": {
+   "len": 1,
+   "name": "SETUP_RENAME_SCREEN()"
+  },
+  "85": {
+   "len": 1,
+   "name": "SAVE()"
+  }
+ },
+ "main": {
+  "00": {
+   "len": 1,
+   "name": "STOP()"
+  },
+  "01": {
+   "len": 3,
+   "name": "JUMP(0x\u20264X)"
+  },
+  "02": {
+   "len": 8,
+   "name": "IF_JUMP(TODO)"
+  },
+  "03": {
+   "len": 1,
+   "name": "op03()"
+  },
+  "04": {
+   "len": 1,
+   "name": "op04() // kill script like"
+  },
+  "05": {
+   "len": 3,
+   "name": "CALL(0x\u20264X)"
+  },
+  "06": {
+   "len": 1,
+   "name": "op06() // kill script like"
+  },
+  "07": {
+   "len": 3,
+   "name": "RUN_ENTITY_SCRIPT_ASYNC(\u2026, 0x\u20262X)"
+  },
+  "08": {
+   "len": 3,
+   "name": "RUN_ENTITY_SCRIPT_UNKMODE(\u2026, 0x\u20262X)"
+  },
+  "09": {
+   "len": 3,
+   "name": "RUN_ENTITY_SCRIPT_BLOCKING(\u2026, 0x\u20262X)"
+  },
+  "0A": {
+   "len": 1,
+   "name": "op0A()"
+  },
+  "0B": {
+   "len": 1,
+   "name": "UPDATE_CHARACTER_AND_STOP()"
+  },
+  "0C": {
+   "len": 1,
+   "name": "op0C() // NOP"
+  },
+  "0D": {
+   "len": 1,
+   "name": "OP_RETURN()"
+  },
+  "0E": {
+   "len": 3,
+   "name": "SETUP_PC(\u2026)"
+  },
+  "0F": {
+   "len": 3,
+   "name": "SETUP_NPC(\u2026)"
+  },
+  "10": {
+   "len": 6,
+   "name": "var[0x\u20264X] = \u2026"
+  },
+  "11": {
+   "len": 3,
+   "name": "var[\u20264X] = true"
+  },
+  "12": {
+   "len": 3,
+   "name": "var[0x\u20264X] = false"
+  },
+  "13": {
+   "len": 6,
+   "name": "var[0x\u20264X] += \u2026"
+  },
+  "14": {
+   "len": 6,
+   "name": "var[0x\u20264X] -= \u2026"
+  },
+  "15": {
+   "len": 6,
+   "name": "var[0x\u20264X] |= \u2026"
+  },
+  "16": {
+   "len": 6,
+   "name": "var[0x\u20264X] ^= \u2026"
+  },
+  "17": {
+   "len": 3,
+   "name": "var[0x\u20264X]++"
+  },
+  "18": {
+   "len": 3,
+   "name": "var[0x\u20264X]--"
+  },
+  "19": {
+   "len": 6,
+   "name": "var[0x\u20264X] &= \u2026"
+  },
+  "1A": {
+   "len": 6,
+   "name": "var[0x\u20264X] |= \u2026"
+  },
+  "1B": {
+   "len": 6,
+   "name": "\u2026 ^= \u2026"
+  },
+  "1C": {
+   "len": 5,
+   "name": "var[0x\u20264X] <<= \u2026"
+  },
+  "1D": {
+   "len": 5,
+   "name": "\u2026 >>= \u2026"
+  },
+  "1E": {
+   "len": 3,
+   "name": "var[0x\u20264X] = rand()"
+  },
+  "1F": {
+   "len": 5,
+   "name": "var[0x\u20264X] = rand()%%\u2026"
+  },
+  "20": {
+   "len": 6,
+   "name": "var[0x\u20264X] *= \u2026"
+  },
+  "21": {
+   "len": 6,
+   "name": "var[0x\u20264X] /= \u2026"
+  },
+  "22": {
+   "len": 8,
+   "name": "\u2026 = sin(\u2026,"
+  },
+  "23": {
+   "len": 8,
+   "name": "\u2026 = cos(\u2026,"
+  },
+  "24": {
+   "len": 8,
+   "name": "\u2026 = tan(\u2026,"
+  },
+  "25": {
+   "len": 8,
+   "name": "SET_POSITION_UNSIGNED(TODO)"
+  },
+  "26": {
+   "len": 8,
+   "name": "SET_POSITION_SIGNED(TODO)"
+  },
+  "27": {
+   "len": 3,
+   "name": "op27(\u2026)"
+  },
+  "28": {
+   "len": 3,
+   "name": "op28(\u2026)"
+  },
+  "29": {
+   "len": 3,
+   "name": "op29(\u2026)"
+  },
+  "2A": {
+   "len": 4,
+   "name": "op2A(\u2026)"
+  },
+  "2B": {
+   "len": 2,
+   "name": "ENABLE_CHARACTER_CONTROLS(0x\u20262X)"
+  },
+  "2C": {
+   "len": 1,
+   "name": "DISABLE_CHARACTER_CONTROLS()"
+  },
+  "2D": {
+   "len": 3,
+   "name": "WAIT(\u2026)"
+  },
+  "2E": {
+   "len": 2,
+   "name": "TURN_TO_CHARACTER(\u2026)"
+  },
+  "2F": {
+   "len": 2,
+   "name": "SET_ROTATION_SIMPLE(0x\u20262X)"
+  },
+  "30": {
+   "len": 3,
+   "name": "SET_ROTATION(\u2026)"
+  },
+  "31": {
+   "len": 4,
+   "name": "TURN_TO_DIRECTION(\u2026"
+  },
+  "32": {
+   "len": 4,
+   "name": "op32(\u2026"
+  },
+  "33": {
+   "len": 3,
+   "name": "Character(\u2026) turns to Character(\u2026)"
+  },
+  "34": {
+   "len": 2,
+   "name": "op34(0x\u20262X)"
+  },
+  "35": {
+   "len": 3,
+   "name": "op35(0x\u20262X, \u2026)"
+  },
+  "36": {
+   "len": 3,
+   "name": "SET_CHARACTER_VIEWABLE(0x\u20262X, \u2026)"
+  },
+  "37": {
+   "len": 2,
+   "name": "op37(0x\u20262X)"
+  },
+  "38": {
+   "len": 2,
+   "name": "op38(0x\u20262X)"
+  },
+  "39": {
+   "len": 2,
+   "name": "op39(0x\u20262X)"
+  },
+  "3A": {
+   "len": 1,
+   "name": "op3A()"
+  },
+  "3B": {
+   "len": 1,
+   "name": "STOP_SCRIPT_EXEC()"
+  },
+  "3C": {
+   "len": 3,
+   "name": "SET_ANIMATION(\u2026)"
+  },
+  "3D": {
+   "len": 4,
+   "name": "SET_WALK_ANIMATION(0x\u20262X, \u2026)"
+  },
+  "3E": {
+   "len": 3,
+   "name": "op3E(\u2026)"
+  },
+  "3F": {
+   "len": 9,
+   "name": "WALK_TO(0x\u20262X,"
+  },
+  "40": {
+   "len": 11,
+   "name": "WALK_TO_2(0x\u20262X,"
+  },
+  "41": {
+   "len": 3,
+   "name": "SET_MOVEMENT_SPEED(\u2026)"
+  },
+  "42": {
+   "len": 9,
+   "name": "WALK_TO_POSITION(0x\u20262X,"
+  },
+  "43": {
+   "len": 11,
+   "name": "WALK_TO_POSITION_2(0x\u20262X,"
+  },
+  "44": {
+   "len": 6,
+   "name": "op44(0x\u20262X,"
+  },
+  "45": {
+   "len": 8,
+   "name": "op45(0x\u20262X,"
+  },
+  "46": {
+   "len": 2,
+   "name": "MOVE(0x\u20262X) // wait movement completion"
+  },
+  "47": {
+   "len": 2,
+   "name": "op47(0x\u20262X)"
+  },
+  "48": {
+   "len": 8,
+   "name": "op48(\u2026, 0x\u20264X, 0x\u20264X, 0x\u20264X)"
+  },
+  "49": {
+   "len": 3,
+   "name": "\u2026 = TARGET_ROTATION & 0xFFF"
+  },
+  "4A": {
+   "len": 4,
+   "name": "op4A(\u2026, 0x\u20264X)"
+  },
+  "4B": {
+   "len": 3,
+   "name": "DEBUG(\u2026)"
+  },
+  "4C": {
+   "len": 12,
+   "name": "op4C("
+  },
+  "4D": {
+   "len": 16,
+   "name": "\u2026 = op4D("
+  },
+  "4E": {
+   "len": 5,
+   "name": "\u2026 = COMPUTE_CHARACTER_DISTANCE("
+  },
+  "4F": {
+   "len": 5,
+   "name": "op4F(0x\u20262X,"
+  },
+  "50": {
+   "len": 5,
+   "name": "if (scriptVar3 && 0x\u20262X) == 0 jump 0x\u20262X"
+  },
+  "51": {
+   "len": 5,
+   "name": "if (scriptVar2 && 0x\u20262X) == 0 jump 0x\u20262X"
+  },
+  "54": {
+   "len": 1,
+   "name": "scriptVar2 = 0"
+  },
+  "55": {
+   "len": 4,
+   "name": "op55(\u2026) jump 0x\u20262X"
+  },
+  "56": {
+   "len": 4,
+   "name": "op56(\u2026) jump 0x\u20262X"
+  },
+  "59": {
+   "len": 1,
+   "name": "op59()"
+  },
+  "5A": {
+   "len": 5,
+   "name": "SET_NEXT_ROOM("
+  },
+  "5B": {
+   "len": 11,
+   "name": "op5B(\u2026"
+  },
+  "5C": {
+   "len": null,
+   "name": "CAMERA_op5C"
+  },
+  "5D": {
+   "len": 11,
+   "name": "SET_CAMERA_POSITION("
+  },
+  "5E": {
+   "len": 4,
+   "name": "SET_CAMERA_TO_ACTOR(0x\u20262X,"
+  },
+  "5F": {
+   "len": 2,
+   "name": "op5F(\u2026)"
+  },
+  "60": {
+   "len": 1,
+   "name": "op60()"
+  },
+  "62": {
+   "len": 11,
+   "name": "SETUP_DIALOG_WINDOW("
+  },
+  "63": {
+   "len": 3,
+   "name": "op63(\u2026)"
+  },
+  "64": {
+   "len": 4,
+   "name": "op64(\u2026)"
+  },
+  "65": {
+   "len": 3,
+   "name": "op65(0x\u20264X)"
+  },
+  "66": {
+   "len": 5,
+   "name": "op66(0x\u20262X, \u2026)"
+  },
+  "67": {
+   "len": 3,
+   "name": "SET_SHADOW_COLOR(0x\u20264X)"
+  },
+  "68": {
+   "len": 11,
+   "name": "SET_SCREEN_RGB("
+  },
+  "69": {
+   "len": 5,
+   "name": "if \u2026 == SCENARIO_FLAG jump 0x\u20264X"
+  },
+  "6A": {
+   "len": 5,
+   "name": "if \u2026 < SCENARIO_FLAG jump 0x\u20264X"
+  },
+  "6B": {
+   "len": 5,
+   "name": "if \u2026 != SCENARIO_FLAG jump 0x\u20264X"
+  },
+  "6C": {
+   "len": 3,
+   "name": "SCENARIO_FLAG = \u2026"
+  },
+  "6D": {
+   "len": 3,
+   "name": "\u2026 = SCENARIO_FLAG"
+  },
+  "6E": {
+   "len": 5,
+   "name": "SWAP(var[0x\u20262X], var[0x\u20262X])"
+  },
+  "6F": {
+   "len": 7,
+   "name": "\u2026 = array_0x\u20262X[\u2026]"
+  },
+  "70": {
+   "len": 8,
+   "name": "\u2026 = array_0x\u20262X[\u2026] \u2026"
+  },
+  "71": {
+   "len": 4,
+   "name": "?"
+  },
+  "72": {
+   "len": 4,
+   "name": "CLEAR_VAR_BIT(\u2026)"
+  },
+  "73": {
+   "len": 6,
+   "name": "JUMP 0x\u20264X IF VAR_BIT[\u2026] CLEAR"
+  },
+  "74": {
+   "len": 5,
+   "name": "op74("
+  },
+  "75": {
+   "len": 5,
+   "name": "op75(0x\u20262X, 0x\u20262X, \u2026)"
+  },
+  "76": {
+   "len": 5,
+   "name": "op76(0x\u20262X, 0x\u20262X, \u2026)"
+  },
+  "77": {
+   "len": 5,
+   "name": "op77(0x\u20262X, 0x\u20262X, 0x\u20264X)"
+  },
+  "78": {
+   "len": 5,
+   "name": "op78(0x\u20262X, 0x\u20262X, \u2026)"
+  },
+  "79": {
+   "len": 6,
+   "name": "if op79(\u2026"
+  },
+  "7A": {
+   "len": 6,
+   "name": "op7A("
+  },
+  "7B": {
+   "len": 3,
+   "name": "ADD_CHARATER_TO_PARTY(\u2026)"
+  },
+  "7C": {
+   "len": 1,
+   "name": "EXECUTE_CHARACTER_SCRIPT()"
+  },
+  "7D": {
+   "len": 2,
+   "name": "REMOVE_FROM_PARTY(\u2026)"
+  },
+  "7E": {
+   "len": 3,
+   "name": "PLAY_MOVIE(\u2026)"
+  },
+  "7F": {
+   "len": 1,
+   "name": "WAIT_MOVIE()"
+  },
+  "80": {
+   "len": 3,
+   "name": "ENABLE_BACKGROUND_LAYER(\u2026)"
+  },
+  "81": {
+   "len": 3,
+   "name": "DISABLE_BACKGROUND_LAYER(\u2026)"
+  },
+  "82": {
+   "len": 5,
+   "name": "AXIS_CHARACTER_SCALE(0x\u20262X,"
+  },
+  "83": {
+   "len": 10,
+   "name": "op83("
+  },
+  "84": {
+   "len": 23,
+   "name": "op84("
+  },
+  "85": {
+   "len": 1,
+   "name": "op85()"
+  },
+  "86": {
+   "len": 2,
+   "name": "op86(0x\u20262X)"
+  },
+  "87": {
+   "len": 7,
+   "name": "op87("
+  },
+  "88": {
+   "len": 3,
+   "name": "PLAY_SONG(\u2026)"
+  },
+  "89": {
+   "len": 5,
+   "name": "op89(\u2026)"
+  },
+  "8A": {
+   "len": 1,
+   "name": "op8A() // wait something"
+  },
+  "8B": {
+   "len": 5,
+   "name": "op8B("
+  },
+  "8C": {
+   "len": 5,
+   "name": "op8C("
+  },
+  "8D": {
+   "len": 2,
+   "name": "op8D(0x\u20262X)"
+  },
+  "8E": {
+   "len": 2,
+   "name": "op8E(0x\u20262X)"
+  },
+  "8F": {
+   "len": 17,
+   "name": "POLYGON("
+  },
+  "90": {
+   "len": null,
+   "name": "op90"
+  },
+  "92": {
+   "len": 4,
+   "name": "op92(0x\u20262X, \u2026)"
+  },
+  "93": {
+   "len": 2,
+   "name": "op93(0x\u20262X)"
+  },
+  "94": {
+   "len": 5,
+   "name": "if Character(\u2026) not in party, jump 0x\u20264X"
+  },
+  "95": {
+   "len": 5,
+   "name": "if UNKCHECK_Character_op95(\u2026) jump 0x\u20264X"
+  },
+  "96": {
+   "len": 3,
+   "name": "ADD_CHARACTER_TO_ROSTER(\u2026)"
+  },
+  "97": {
+   "len": 3,
+   "name": "REMOVE_CHARACTER_FROM_ROSTER(\u2026)"
+  },
+  "98": {
+   "len": 5,
+   "name": "\u2026 = FIND_CHARACTER_SLOT_IN_PARTY("
+  },
+  "99": {
+   "len": 5,
+   "name": "var[0x\u20264X] = PART_CHARACTER_ID(\u2026)"
+  },
+  "9A": {
+   "len": 5,
+   "name": "op9A(\u2026, 0x\u20264X)"
+  },
+  "9B": {
+   "len": 6,
+   "name": "op9B(\\"
+  },
+  "9C": {
+   "len": 5,
+   "name": "op9C(\\"
+  },
+  "9D": {
+   "len": 2,
+   "name": "op9D(\u2026)"
+  },
+  "9E": {
+   "len": 3,
+   "name": "SETUP_CURRENT_DIALOG_FACE(\u2026)"
+  },
+  "9F": {
+   "len": 1,
+   "name": "CLEAR_DIALOG_FACE()"
+  },
+  "A0": {
+   "len": 2,
+   "name": "opA0(0x\u20262X)"
+  },
+  "A1": {
+   "len": 8,
+   "name": "CHARACTER_RGB("
+  },
+  "A2": {
+   "len": 4,
+   "name": "opA2("
+  },
+  "A3": {
+   "len": 7,
+   "name": "BATTLE_opA3("
+  },
+  "A4": {
+   "len": 3,
+   "name": "opA4(\u2026)"
+  },
+  "A5": {
+   "len": 3,
+   "name": "opA5(\u2026)"
+  },
+  "A6": {
+   "len": 2,
+   "name": "opA6(0x\u20262X)"
+  },
+  "A7": {
+   "len": 9,
+   "name": "opA7("
+  },
+  "A8": {
+   "len": 4,
+   "name": "opA8(0x\u20262X, \u2026)"
+  },
+  "A9": {
+   "len": 4,
+   "name": "opA9("
+  },
+  "AA": {
+   "len": 5,
+   "name": "SET_AXIS_ROTATION(0x\u20262X,"
+  },
+  "AB": {
+   "len": 5,
+   "name": "opAB("
+  },
+  "AC": {
+   "len": 4,
+   "name": "opAC(0x\u20262X, \u2026)"
+  },
+  "AD": {
+   "len": 2,
+   "name": "opAD(0x\u20262X)"
+  },
+  "AE": {
+   "len": 2,
+   "name": "opAE(0x\u20262X)"
+  },
+  "AF": {
+   "len": 8,
+   "name": "opAF("
+  },
+  "B0": {
+   "len": 4,
+   "name": "opB0(\u2026)"
+  },
+  "B1": {
+   "len": 2,
+   "name": "opB1(0x\u20262X)"
+  },
+  "B2": {
+   "len": null,
+   "name": "OVERRIDE_FOLLOW"
+  },
+  "B3": {
+   "len": 4,
+   "name": "opB3(\u2026) jump 0x\u20264X"
+  },
+  "B4": {
+   "len": 5,
+   "name": "IF_HAVE_ITEM(\u2026) ELSE JUMP 0x\u20264X"
+  },
+  "B5": {
+   "len": 3,
+   "name": "opB5(\u2026)"
+  },
+  "B6": {
+   "len": 5,
+   "name": "opB6(\\"
+  },
+  "B7": {
+   "len": 4,
+   "name": "opB7(\u2026)"
+  },
+  "B8": {
+   "len": 3,
+   "name": "opB8(\u2026) //?"
+  },
+  "B9": {
+   "len": 8,
+   "name": "opB9(\u2026,"
+  },
+  "BA": {
+   "len": 8,
+   "name": "opBA00("
+  },
+  "BB": {
+   "len": 4,
+   "name": "RECEIVE_ITEM(0x\u20262X, \u2026)"
+  },
+  "BC": {
+   "len": 7,
+   "name": "if CHECK_MONEY(\u2026, \u2026) jump 0x\u20264X"
+  },
+  "BD": {
+   "len": 4,
+   "name": "RECEIVE_MONEY(\u2026, \u2026)"
+  },
+  "BE": {
+   "len": 1,
+   "name": "opBE()"
+  },
+  "BF": {
+   "len": 5,
+   "name": "opBF("
+  },
+  "C0": {
+   "len": 2,
+   "name": "opC0(\u2026)"
+  },
+  "C1": {
+   "len": 2,
+   "name": "LOAD_ANIMATION(0x01)"
+  },
+  "C2": {
+   "len": 9,
+   "name": "opC2("
+  },
+  "C3": {
+   "len": 5,
+   "name": "GET_CAMERA_POSITION(VAR[0x\u20262X], VAR[0x\u20262X])"
+  },
+  "C4": {
+   "len": 2,
+   "name": "WAIT_ANIMATION_COMPLETED?(\u2026)"
+  },
+  "C5": {
+   "len": 7,
+   "name": "opC5("
+  },
+  "C6": {
+   "len": 6,
+   "name": "PLAY_SOUNDFX("
+  },
+  "C7": {
+   "len": 3,
+   "name": "opC7(\u2026)"
+  },
+  "C8": {
+   "len": 14,
+   "name": "opC8("
+  },
+  "C9": {
+   "len": 7,
+   "name": "BATTLE_opC9("
+  },
+  "CA": {
+   "len": 1,
+   "name": "opCA()"
+  },
+  "CB": {
+   "len": 1,
+   "name": "WAIT_ROTATION()"
+  },
+  "CC": {
+   "len": 2,
+   "name": "opCC(\u2026)"
+  },
+  "CD": {
+   "len": 5,
+   "name": "opCD(\u2026) jump 0x\u20264X"
+  },
+  "CE": {
+   "len": 5,
+   "name": "opCE(\u2026, 0x\u20262X)"
+  },
+  "CF": {
+   "len": 4,
+   "name": "opCF("
+  },
+  "D0": {
+   "len": 3,
+   "name": "opD0() jump 0x\u20264X"
+  },
+  "D1": {
+   "len": 3,
+   "name": "opD1(\u2026)"
+  },
+  "D2": {
+   "len": 1,
+   "name": "opD2()"
+  },
+  "D3": {
+   "len": 5,
+   "name": "opD3(\\"
+  },
+  "D4": {
+   "len": 5,
+   "name": "opD4("
+  },
+  "D5": {
+   "len": 5,
+   "name": "var[0x\u20264X] = NUM_OF_ITEM(\u2026)"
+  },
+  "D6": {
+   "len": 4,
+   "name": "opD6("
+  },
+  "D7": {
+   "len": 5,
+   "name": "opD7(\\"
+  },
+  "D8": {
+   "len": 8,
+   "name": "opD8("
+  },
+  "D9": {
+   "len": 5,
+   "name": "SETUP_CHARACTER_MODEL("
+  },
+  "DA": {
+   "len": 1,
+   "name": "WAIT_SETUP_CHARACTER_MODE()"
+  },
+  "DB": {
+   "len": 5,
+   "name": "\u2026 = GET_CHARACTER_ID(\u2026)"
+  },
+  "DC": {
+   "len": 5,
+   "name": "opDC("
+  },
+  "DD": {
+   "len": null,
+   "name": "opDD"
+  },
+  "DF": {
+   "len": 9,
+   "name": "opDF("
+  },
+  "E0": {
+   "len": 4,
+   "name": "DIALOG(0x\u20264X, 0x\u20262X)"
+  },
+  "E1": {
+   "len": 2,
+   "name": "opE1(0x\u20262X)"
+  },
+  "E2": {
+   "len": 1,
+   "name": "WAIT_DIALOG()"
+  },
+  "E3": {
+   "len": 5,
+   "name": "CHARACTER_DIALOG("
+  },
+  "E4": {
+   "len": 5,
+   "name": "opE4("
+  },
+  "E5": {
+   "len": 5,
+   "name": "if opE5(\u2026), jump 0x\u20264X"
+  },
+  "E6": {
+   "len": 5,
+   "name": "if Character(\u2026) not recruited, jump 0x\u20264X"
+  },
+  "E7": {
+   "len": 5,
+   "name": "opE7() //? Related to op9B op9C"
+  },
+  "E9": {
+   "len": 5,
+   "name": "if CHECK_FRAME(\u2026) jump 0x\u20264X"
+  }
+ },
+ "sub61": {
+  "00": {
+   "len": 5,
+   "name": "CAMERA_FOLLOW_CHARACTER(\u2026,"
+  },
+  "01": {
+   "len": 2,
+   "name": "CAMERA_FOLLOW_CHARACTER(\u2026) // wait for camera to reach destination"
+  }
+ },
+ "sub91": {
+  "01": {
+   "len": 2,
+   "name": "op91(0x\u20262X)"
+  }
+ }
+}

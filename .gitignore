@@ -1,0 +1,9 @@
+build/
+*.bin
+*.cue
+*.ppf
+*.State
+*.iso
+*.7z*
+__pycache__/
+csr_text_log.txt

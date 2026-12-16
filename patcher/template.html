@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrono Cross CSR patcher</title>
+<meta name="claude:search" content="An offline patcher page for the Chrono Cross cutscene-skip mod. Pick your disc image files, the page checks and patches them in the browser and saves the patched discs next to the originals. Deep sea-blue page with a sunset-orange accent and one row per disc with a progress bar.">
+<style>
+:root{color-scheme:light dark;--sea:#0d3b5c;--deep:#082a42;--sun:#f28c28;--foam:#e8f3f8;--ink:light-dark(#0b2233,#e8f3f8);--bg:light-dark(#e8f3f8,#061c2c);--card:light-dark(#ffffff,#0b2a40);--muted:light-dark(#4a6476,#9fbccd);--ok:light-dark(#11804a,#53d18f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cinzel",Georgia,serif;line-height:1.05;margin:0}
+button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 20px;border-radius:10px;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(180deg,var(--deep),var(--sea));color:var(--foam);padding:40px 20px 36px}
+header .in,main .in,footer .in{max-width:880px;margin:0 auto}
+header h1{font-size:clamp(32px,6vw,48px);color:#fff}
+header p{max-width:62ch;margin:14px 0 0;color:#cfe4ef}
+header .sun{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--sun);margin-right:10px;vertical-align:middle;box-shadow:0 0 18px var(--sun)}
+</style>
+<header><div class="in">
+  <h1><span class="sun"></span>Chrono Cross CSR patcher</h1>
+  <p>Choose each disc image you own. This page checks it, applies the cutscene-skip patch and saves the patched disc (with a .cue) next to your original. Everything runs on your computer; nothing is uploaded.</p>
+</div></header>
+
+<style>
+main{padding:28px 20px 8px}
+.disc{background:var(--card);border-radius:16px;padding:22px;margin-bottom:18px;border-left:6px solid var(--sea);box-shadow:0 2px 14px rgb(0 0 0 / .08)}
+.disc.ready{border-left-color:var(--sun)}
+.disc.done{border-left-color:var(--ok)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.disc h2{font-size:28px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.pick{background:var(--sea);color:#fff}
+.save{background:var(--sun);color:#1b0e00}
+.msg{margin:14px 0 0;color:var(--muted)}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.file{font-size:14px;color:var(--muted);overflow-wrap:anywhere;margin-top:6px}
+.bar{height:10px;border-radius:5px;background:light-dark(#d6e6ee,#123a55);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .15s}
+input[type=file]{display:none}
+</style>
+<main><div class="in" id="discs"></div></main>
+
+<style>
+footer{padding:8px 20px 40px;color:var(--muted);font-size:15px}
+footer h2{font-size:22px;color:var(--ink);margin:18px 0 8px}
+footer ul{margin:0;padding-left:20px}
+footer li{margin:4px 0}
+</style>
+<footer><div class="in">
+  <h2>What the patch does</h2>
+  <ul>
+    <li>Removes plain text boxes. Choice boxes stay, so you still make every choice.</li>
+    <li>Skips the scripted parts of story and recruitment events, keeping every flag, item, party change, battle and room change.</li>
+    <li>Skips in-game FMVs; when a movie leads into a new area, you go straight there.</li>
+  </ul>
+  <h2>Requirements</h2>
+  <ul>
+    <li>The USA release as a raw .bin (2352 bytes per sector), e.g. a Redump-style rip. The page checks the image before patching and tells you if it doesn't match.</li>
+    <li>Use Chrome or Edge: they save straight into a folder you pick, starting in the original's folder. Other browsers download the .bin and then the .cue (two clicks); keep them in the same folder.</li>
+    <li>Needs about 1.5 GB of free memory while patching a disc.</li>
+  </ul>
+</div></footer>
+
+<script type="application/json" id="cfg">__CFG__</script>
+<script>
+{
+const CFG = JSON.parse(document.getElementById('cfg').textContent);
+const fsa = 'showOpenFilePicker' in window && 'showDirectoryPicker' in window;
+const st = CFG.map(() => ({}));
+
+const T = new Uint32Array(256);
+for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+const crcUpdate = (c, u8, a, b) => { for (let i = a; i < b; i++) c = T[(c ^ u8[i]) & 255] ^ (c >>> 8); return c; };
+const tick = () => new Promise(r => setTimeout(r));
+
+const card = (d, i) => `
+  <section class="disc" id="d${i}">
+    <div class="top">
+      <h2>${d.name}</h2>
+      <div class="btns">
+        <button class="pick" id="p${i}" ${d.ppf ? '' : 'disabled'}>Choose ${d.name.toLowerCase()} .bin</button>
+        <button class="save" id="s${i}" hidden>Save patched disc</button>
+        <button class="save" id="c${i}" hidden>Download .cue</button>
+      </div>
+    </div>
+    <div class="file" id="f${i}"></div>
+    <div class="bar" id="b${i}" hidden><i></i></div>
+    <p class="msg" id="m${i}">${d.ppf ? 'Pick your original disc image to begin.' : 'Patch for this disc isn’t available yet.'}</p>
+    <input type="file" id="i${i}" accept=".bin">
+  </section>`;
+document.getElementById('discs').innerHTML = CFG.map(card).join('');
+
+const $ = id => document.getElementById(id);
+const say = (i, t, cls = '') => { const m = $('m' + i); m.textContent = t; m.className = 'msg ' + cls; };
+const prog = (i, f) => { const b = $('b' + i); b.hidden = f === null; if (f !== null) b.firstElementChild.style.width = (f * 100).toFixed(1) + '%'; };
+
+async function readAll(i, file) {
+  const out = new Uint8Array(file.size), CH = 32 << 20;
+  for (let p = 0; p < file.size; p += CH) {
+    out.set(new Uint8Array(await file.slice(p, p + CH).arrayBuffer()), p);
+    prog(i, p / file.size * 0.4); say(i, `Reading… ${Math.round(p / 1048576)} of ${Math.round(file.size / 1048576)} MB`);
+  }
+  return out;
+}
+
+async function crcAll(i, u8, from, span, label) {
+  let c = 0xFFFFFFFF; const CH = 16 << 20;
+  for (let p = 0; p < u8.length; p += CH) {
+    c = crcUpdate(c, u8, p, Math.min(u8.length, p + CH));
+    prog(i, from + span * p / u8.length); say(i, label); await tick();
+  }
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function sectorsMatch(d, u8) {
+  for (const [lba, crc] of d.sectors) {
+    let c = crcUpdate(0xFFFFFFFF, u8, lba * 2352, lba * 2352 + 2352);
+    if (((c ^ 0xFFFFFFFF) >>> 0) !== crc) return false;
+  }
+  return true;
+}
+
+function applyPPF(d, u8) {
+  const p = Uint8Array.from(atob(d.ppf), ch => ch.charCodeAt(0));
+  if (String.fromCharCode(...p.subarray(0, 5)) !== 'PPF30') throw new Error('bad patch data');
+  const dv = new DataView(p.buffer); let k = 60;
+  while (k < p.length) {
+    const off = dv.getUint32(k, true) + dv.getUint32(k + 4, true) * 2 ** 32, n = p[k + 8]; k += 9;
+    u8.set(p.subarray(k, k + n), off); k += n;
+  }
+}
+
+async function load(i, file) {
+  const d = CFG[i], s = st[i];
+  $('s' + i).hidden = true; $('d' + i).className = 'disc'; $('f' + i).textContent = file.name;
+  if (file.size !== d.size) { prog(i, null); say(i, `This file is ${file.size.toLocaleString()} bytes; ${d.name} should be ${d.size.toLocaleString()}. Use a raw .bin (2352 bytes per sector) of the USA release.`, 'bad'); return; }
+  try {
+    const u8 = await readAll(i, file);
+    const c = await crcAll(i, u8, 0.4, 0.3, 'Checking the image…');
+    let note = '';
+    if (c !== d.crc) {
+      if (!sectorsMatch(d, u8)) { prog(i, null); say(i, 'This image doesn’t match the USA ' + d.name + '. Nothing was changed.', 'bad'); return; }
+      note = ' (Your rip differs from the reference somewhere the patch doesn’t touch; patched anyway.)';
+    }
+    applyPPF(d, u8);
+    if (c === d.crc) {
+      const o = await crcAll(i, u8, 0.7, 0.3, 'Checking the patched image…');
+      if (o !== d.outCrc) { prog(i, null); say(i, 'Patched image failed its check. Nothing was saved.', 'bad'); return; }
+    }
+    s.data = u8; prog(i, 1);
+    $('d' + i).className = 'disc ready'; $('s' + i).hidden = false;
+    say(i, 'Patched and verified.' + note + (fsa ? ' Click “Save patched disc” and choose the folder (it opens on your original’s folder).' : ' Click “Save patched disc” to download the .bin and .cue.'), 'ok');
+  } catch (e) { prog(i, null); say(i, 'Something went wrong: ' + e.message, 'bad'); }
+}
+
+const cueText = name => `FILE "${name}.bin" BINARY\r\n  TRACK 01 MODE2/2352\r\n    INDEX 01 00:00:00\r\n`;
+
+async function save(i) {
+  const d = CFG[i], s = st[i];
+  try {
+    if (fsa) {
+      const dir = await window.showDirectoryPicker({ id: 'cc-csr', mode: 'readwrite', startIn: s.handle || 'downloads' });
+      const w = await (await dir.getFileHandle(d.out + '.bin', { create: true })).createWritable();
+      const CH = 32 << 20;
+      for (let p = 0; p < s.data.length; p += CH) {
+        await w.write(s.data.subarray(p, Math.min(s.data.length, p + CH)));
+        prog(i, p / s.data.length); say(i, `Saving… ${Math.round(p / 1048576)} MB`);
+      }
+      await w.close();
+      const wc = await (await dir.getFileHandle(d.out + '.cue', { create: true })).createWritable();
+      await wc.write(cueText(d.out)); await wc.close();
+      prog(i, 1); say(i, `Saved “${d.out}.bin” and “.cue” in “${dir.name}”. Load the .cue in your emulator.`, 'ok');
+    } else {
+      const dl = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30 * 60000); };
+      dl(new Blob([s.data]), d.out + '.bin');
+      s.dl = dl; $('c' + i).hidden = false;
+      say(i, 'The .bin download has started. Now click \u201cDownload .cue\u201d, keep both files in the same folder, then load the .cue.', 'ok');
+    }
+    if (fsa) $('d' + i).className = 'disc done';
+  } catch (e) { if (e.name !== 'AbortError') say(i, 'Couldn’t save: ' + e.message, 'bad'); }
+}
+
+CFG.forEach((d, i) => {
+  if (!d.ppf) return;
+  $('p' + i).addEventListener('click', async () => {
+    if (fsa) {
+      try {
+        const [h] = await window.showOpenFilePicker({ id: 'cc-csr', types: [{ description: 'Disc image', accept: { 'application/octet-stream': ['.bin'] } }] });
+        st[i].handle = h; load(i, await h.getFile());
+      } catch (e) { if (e.name !== 'AbortError') say(i, 'Couldn’t open the file: ' + e.message, 'bad'); }
+    } else $('i' + i).click();
+  });
+  $('i' + i).addEventListener('change', e => { const f = e.target.files[0]; if (f) load(i, f); });
+  $('s' + i).addEventListener('click', () => save(i));
+  $('c' + i).addEventListener('click', () => { st[i].dl(new Blob([cueText(CFG[i].out)]), CFG[i].out + '.cue'); $('d' + i).className = 'disc done'; });
+});
+}
+</script>
+</body>
+</html>
