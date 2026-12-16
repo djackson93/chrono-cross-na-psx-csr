@@ -393,7 +393,24 @@ def finding(body):
         body.get('desc', '').replace('"', "'"), body.get('evidence', '').replace('"', "'")[:120])
     url = GITHUB + '/issues/new?' + urllib.parse.urlencode({'title': title, 'body': md, 'labels': 'finding'})
     return {'markdown': md, 'url': url}
+    
+def git_status():
+    """Read-only: does editor_patches.json differ from what's on GitHub (origin/main)?"""
+    rel = os.path.relpath(EDITS, REPO).replace(os.sep, '/')
 
+    def git(*a):
+        return subprocess.run(['git', *a], cwd=REPO, capture_output=True, text=True, timeout=10)
+    try:
+        if git('rev-parse', '--is-inside-work-tree').returncode != 0:
+            return {'git': False}          # e.g. downloaded as a ZIP, not a clone
+    except (OSError, subprocess.TimeoutExpired):
+        return {'git': False}              # git not installed
+    dirty = bool(git('status', '--porcelain', '--', rel).stdout.strip())
+    unpushed = False
+    if git('rev-parse', '--verify', '-q', 'origin/main').returncode == 0:
+        unpushed = git('diff', '--quiet', 'origin/main', '--', rel).returncode == 1
+    return {'git': True, 'changed': dirty or unpushed,
+            'pr_url': GITHUB + '/edit/main/' + rel}
 
 # ---------------------------------------------------------------- HTTP
 class H(BaseHTTPRequestHandler):
@@ -418,6 +435,11 @@ class H(BaseHTTPRequestHandler):
                 if STATE['cfg'].get('theme') == 'dark':      # set before first paint: no white flash
                     page = page.replace(b'<html', b'<html data-theme="dark"', 1)
                 return self.send(page, ctype='text/html; charset=utf-8')
+            if u.path == '/api/git_status':
+                return self.send(git_status())
+            if u.path == '/api/edits_raw':
+                return self.send(open(EDITS, 'rb').read() if os.path.exists(EDITS) else b'{}',
+                                 ctype='text/plain; charset=utf-8')
             if u.path == '/api/rooms':
                 return self.send({'rooms': STATE['rooms'], 'scan': STATE['scan'], 'cfg': STATE['cfg']})
             if u.path == '/api/room':
