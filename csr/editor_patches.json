@@ -1,1 +1,16 @@
-{"disabled": {}, "hand": {}, "off_rooms": [], "room_names": {}, "untouched": {}}
+{
+ "disabled": {},
+ "hand": {},
+ "off_rooms": [],
+ "room_names": {
+  "392": "Starting Screen",
+  "395": "'Fin' Screen",
+  "398": "Shadow Forest (Entrance)",
+  "401": "Shadow Forest (Tree Entrance)",
+  "404": "Viper Manor (Bridge)",
+  "407": "Viper Manor (Library)",
+  "410": "Hydra Marsh (?? World - Entrance Screen)",
+  "521": "Lizard Rock ( Home World - Entrance Screen)"
+ },
+ "untouched": {}
+}
