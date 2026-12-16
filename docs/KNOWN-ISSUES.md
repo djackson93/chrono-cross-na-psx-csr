@@ -23,7 +23,9 @@
   RAM by the Lua only; the ISO build must rebuild the message subfile).
 - A general rule for "an NPC walks up, talks, leaves" scenes (done by hand
   so far).
-- Scene editor (see the README roadmap).
+- Scene editor: draw room backgrounds from the disc (format of the background
+  tiles in the room archive not worked out yet; the editor uses BizHawk
+  screenshots for now).
 
 ## Tested in play (split 1)
 

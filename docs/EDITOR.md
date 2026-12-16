@@ -71,6 +71,19 @@ Other buttons: turn an automatic skip off (it goes into the editor's
 `disabled` list), leave a character completely untouched, turn the CSR off
 for the whole room, give the room a name for the list.
 
+## Room picture
+
+The room overview has a **Room picture**: stand in the room in BizHawk (with
+`cc_bridge.lua` running and the Lua folder set) and press **Capture from
+BizHawk**. The editor checks that BizHawk is really in that map, takes a
+screenshot and keeps it as the room's picture (in `csr/editor/room_pics/`,
+not shared in git). Recapture any time, e.g. from a better camera angle.
+Click the picture for full size; a small copy stays visible while you work
+on a selection.
+
+(Drawing backgrounds straight from the disc, without BizHawk, needs the
+background image format worked out first; see KNOWN-ISSUES.)
+
 ## BizHawk panel
 
 With `cc_csr.lua` and `cc_bridge.lua` running in BizHawk, the **BizHawk**

@@ -108,6 +108,7 @@ async function api(path,body){const r=await fetch(path,body?{method:'POST',heade
 // ---------- rooms
 async function loadRooms(){const r=await api('/api/rooms');ROOMS=r.rooms;CFG=r.cfg;
   $('#scan').textContent=r.scan<1?`reading disc… ${Math.round(r.scan*100)}%`:`${ROOMS.length} rooms`;
+  if($('#roomlist').style.display==='block')showRoomList();
   if(r.scan<1)setTimeout(loadRooms,1500);}
 $('#roomq').addEventListener('input',showRoomList);
 $('#roomq').addEventListener('focus',showRoomList);
@@ -162,7 +163,10 @@ function markSel(){document.querySelectorAll('tr.sel').forEach(t=>t.classList.re
 // ---------- detail panel
 function renderRoomDetail(){
   const p=ROOM.patches;
-  let h=`<h2>Room</h2><div class="box">
+  let h=`<h2>Room picture</h2><div class="box">
+    ${ROOM.pic?`<img src="/api/roompic/${ROOM.map}.png?t=${Date.now()}" style="width:100%;border-radius:6px;cursor:zoom-in" onclick="bigPic()">`:'<div class="mute">No picture yet. Stand in this room in BizHawk (with the bridge running) and capture it.</div>'}
+    <div class="row-btns"><button class="small" onclick="capturePic(this)">${ROOM.pic?'Recapture':'Capture'} from BizHawk</button></div></div>
+    <h2>Room</h2><div class="box">
     <label>Name (for the room list)<input type="text" id="rname" value="${esc(ROOM.name)}" placeholder="e.g. Viper Manor library"></label>
     <div class="row-btns"><button class="small" onclick="saveName()">Save name</button>
     <button class="small" onclick="toggle('off_room',{})">${ROOM.off?'Turn CSR back on here':'Turn CSR off for this room'}</button></div></div>
@@ -178,7 +182,7 @@ function renderRoomDetail(){
 function renderDetail(){
   const L=lineAt(SEL.start);const n=SEL.end-SEL.start;
   const lines=ROOM.lines.filter(l=>l.off>=SEL.start&&l.off<=SEL.last);
-  let h=`<div class="row-btns"><button class="small" onclick="SEL=null;markSel();renderRoomDetail()">← Room overview</button></div>
+  let h=smallPic()+`<div class="row-btns"><button class="small" onclick="SEL=null;markSel();renderRoomDetail()">← Room overview</button></div>
   <h2>Selection ${hx(SEL.start)}${n>L.len?'–'+hx(SEL.end):''} <span class="mute">(${lines.length} instruction${lines.length>1?'s':''}, ${n} bytes)</span></h2>`;
   // opcode info
   h+=`<div class="box"><b>${esc(L.name)}</b> <span class="tag t-${L.status}">${L.status}</span> <span class="mute mono">op ${L.op}</span>
@@ -223,6 +227,13 @@ async function savePatch(off,len){const nb=$('#newb').value.replace(/\s+/g,'');
 async function delPatch(off){if(!confirm('Delete your patch at '+hx(off)+'?'))return;await api('/api/delete_patch',{file:ROOM.file,off});openRoom(ROOM.file,true);}
 async function toggle(what,extra){await api('/api/toggle',Object.assign({file:ROOM.file,what},extra));openRoom(ROOM.file,true);}
 async function saveName(){await api('/api/toggle',{file:ROOM.file,what:'name',name:$('#rname').value});openRoom(ROOM.file,true);}
+
+async function capturePic(b){b.disabled=true;b.textContent='Capturing…';
+  const r=await api('/api/roompic/capture',{file:ROOM.file});
+  if(r.error){alert(r.error);b.disabled=false;b.textContent='Capture from BizHawk';return;}
+  openRoom(ROOM.file,true);}
+function bigPic(){modal(`<img src="/api/roompic/${ROOM.map}.png?t=${Date.now()}" style="width:100%;image-rendering:pixelated"><div class="row-btns"><button onclick="closeModal()">Close</button></div>`);}
+function smallPic(){return ROOM&&ROOM.pic?`<img src="/api/roompic/${ROOM.map}.png" style="width:100%;border-radius:6px;margin-bottom:8px;cursor:zoom-in" onclick="bigPic()">`:'';}
 
 // ---------- build
 async function doBuild(){const b=event.target;b.disabled=true;b.textContent='Building…';

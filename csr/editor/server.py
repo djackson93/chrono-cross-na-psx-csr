@@ -28,6 +28,7 @@ REPO = os.path.dirname(CSR)
 CONFIG = os.path.join(HERE, 'config.json')
 EDITS = os.path.join(CSR, 'editor_patches.json')
 GITHUB = 'https://github.com/djackson93/chrono-cross-na-psx-csr'
+PICS = os.path.join(HERE, 'room_pics')      # screenshots of rooms (local only, not in git)
 
 from .. import knowledge, msgtext
 from ..disc import Disc
@@ -214,7 +215,8 @@ def room_view(fid):
                                for s, p in enumerate(t) if p]})
     v = {'file': fid, 'map': (fid - 368) // 3, 'entities': ents, 'lines': lines, 'patches': plist,
          'disabled': sorted(hand_patches.DISABLED.get(fid, set())), 'off': fid in hand_patches.OFF_ROOMS,
-         'name': ed.get('room_names', {}).get(str(fid), '')}
+         'name': ed.get('room_names', {}).get(str(fid), ''),
+         'pic': os.path.exists(os.path.join(PICS, '%d.png' % ((fid - 368) // 3)))}
     STATE['cache'][fid] = v
     return v
 
@@ -291,6 +293,50 @@ def bridge_send(lines):
     return {'id': cid}
 
 
+def bridge_map():
+    bd = bridge_dir()
+    st = os.path.join(bd, 'status.txt') if bd else None
+    if not st or not os.path.exists(st):
+        return None, None
+    txt = open(st).read()
+    try:
+        m = int(txt.split('map', 1)[1].split()[0])
+    except (IndexError, ValueError):
+        m = None
+    return m, time.time() - os.path.getmtime(st)
+
+
+def capture_room(fid):
+    """Screenshot BizHawk (must be in this room) and keep it as the room's picture."""
+    mp = (fid - 368) // 3
+    cur, age = bridge_map()
+    if cur is None:
+        return {'error': 'BizHawk bridge not found: set the Lua folder in Settings and run cc_bridge.lua'}
+    if age is not None and age > 10:
+        return {'error': 'BizHawk bridge is not running (status is %d s old)' % age}
+    if cur != mp:
+        return {'error': 'BizHawk is in map %d, not map %d. Walk into this room first.' % (cur, mp)}
+    name = 'roompic_%d_%d' % (mp, int(time.time()))
+    r = bridge_send(['shot ' + name])
+    if 'error' in r:
+        return r
+    src = os.path.join(bridge_dir(), name + '.png')
+    for _ in range(50):
+        time.sleep(0.2)
+        if os.path.exists(src) and os.path.getsize(src) > 0:
+            time.sleep(0.2)
+            os.makedirs(PICS, exist_ok=True)
+            import shutil
+            shutil.copy(src, os.path.join(PICS, '%d.png' % mp))
+            try:
+                os.remove(src)
+            except OSError:
+                pass
+            STATE['cache'].pop(fid, None)
+            return {'ok': True}
+    return {'error': 'no screenshot came back (is a long bridge command still running?)'}
+
+
 def build():
     disc = STATE['cfg']['disc1']
     r = subprocess.run([sys.executable, '-m', 'csr.build', '--disc1', disc, '--out', 'build', '--no-disc'],
@@ -358,6 +404,9 @@ class H(BaseHTTPRequestHandler):
                 res = os.path.join(bd, 'results.txt')
                 tail = open(res, errors='replace').read().splitlines()[-25:] if os.path.exists(res) else []
                 return self.send({'status': st, 'results': tail, 'age': time.time() - os.path.getmtime(os.path.join(bd, 'status.txt')) if st else None})
+            if u.path.startswith('/api/roompic/'):
+                mp = int(os.path.basename(u.path).split('.')[0])
+                return self.send(open(os.path.join(PICS, '%d.png' % mp), 'rb').read(), ctype='image/png')
             if u.path.startswith('/api/bridge/shot/'):
                 name = os.path.basename(u.path.split('/')[-1])
                 return self.send(open(os.path.join(bridge_dir(), name + '.png'), 'rb').read(), ctype='image/png')
@@ -422,6 +471,8 @@ class H(BaseHTTPRequestHandler):
                             r['name'] = body.get('name', '')
                 edits_save(ed)
                 return self.send({'ok': True})
+            if p == '/api/roompic/capture':
+                return self.send(capture_room(int(body['file'])))
             if p == '/api/build':
                 return self.send(build())
             if p == '/api/bridge/send':
