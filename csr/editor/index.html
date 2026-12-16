@@ -82,6 +82,8 @@ pre{white-space:pre-wrap;margin:0}
   <span id="roomtitle" class="mute"></span>
   <span class="grow"></span>
   <span id="scan" class="mute"></span>
+  <span id="gitnote" style="display:none;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(230,160,30,.18);color:#d9921a">You have local changes not yet pushed</span>
+  <button id="gitbtn" style="display:none" onclick="openPR()" title="Copies your editor_patches.json and opens it on GitHub so you can propose the change as a pull request">Open PR on GitHub</button>
   <button onclick="openDrawer('unknowns')" title="Opcodes nobody has figured out yet">Unknowns</button>
   <button onclick="openDrawer('bridge')" title="Drive BizHawk">BizHawk</button>
   <button onclick="openDrawer('settings')">Settings</button>
@@ -113,7 +115,7 @@ let ROOMS=[], ROOM=null, SEL=null, CFG={};
 const $=s=>document.querySelector(s);
 const hx=(n,w=4)=>n.toString(16).toUpperCase().padStart(w,'0');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});return r.json();}
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const j=await r.json();if(body)setTimeout(refreshGit,300);return j;}
 
 // ---------- rooms
 async function loadRooms(){const r=await api('/api/rooms');ROOMS=r.rooms;CFG=r.cfg;
@@ -316,6 +318,28 @@ function closeModal(){$('#modal').style.display='none';}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
 
 loadRooms();
+
+let PR_URL='';
+async function refreshGit(){
+  try{
+    const g=await api('/api/git_status');
+    PR_URL=g.pr_url||'';
+    const show=!!(g.git&&g.changed);
+    $('#gitnote').style.display=show?'':'none';
+    $('#gitbtn').style.display=show?'':'none';
+  }catch(e){}
+}
+async function openPR(){
+  const w=window.open('about:blank','_blank');          // open first so popup blockers allow it
+  const t=await fetch('/api/edits_raw').then(r=>r.text());
+  try{await navigator.clipboard.writeText(t);}catch(e){}
+  w.location=PR_URL;
+  const n=$('#gitnote'),old=n.textContent;
+  n.textContent='Copied. On GitHub: select all, paste, then "Propose changes"';
+  setTimeout(()=>{n.textContent=old;},15000);
+}
+refreshGit();setInterval(refreshGit,30000);
+  
 </script>
 </body>
 </html>
