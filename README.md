@@ -34,6 +34,9 @@ Opens in your browser: browse every room's scripts with the dialogue
 shown, skip / remove / teleport with one click, see what each change would
 affect, build and send to BizHawk. See [docs/EDITOR.md](docs/EDITOR.md).
 
+**Your edits are saved only on your computer until you send them in as a
+pull request.** See [docs/COLLABORATING.md](docs/COLLABORATING.md).
+
 ## Building it yourself
 
 Needs Python 3.9+ and nothing else.
@@ -71,6 +74,7 @@ yourself.
 
 - [docs/PATCHING-GUIDE.md](docs/PATCHING-GUIDE.md): the full method for shortening a scene safely, every pitfall found so far, worked examples.
 - [docs/EDITOR.md](docs/EDITOR.md): the scene editor.
+- [docs/COLLABORATING.md](docs/COLLABORATING.md): how your local changes (names, patches) get shared: the PR button, personal branches.
 - [docs/CONTRIBUTING-FINDINGS.md](docs/CONTRIBUTING-FINDINGS.md): how to share an opcode or anything else you work out.
 - [docs/BRIDGE.md](docs/BRIDGE.md): driving BizHawk from scripts to test and compare against the original.
 - [docs/PROGRESS.md](docs/PROGRESS.md): what is done, room by room, and what is left alone on purpose.

@@ -100,5 +100,9 @@ paste anywhere. See [CONTRIBUTING-FINDINGS.md](CONTRIBUTING-FINDINGS.md).
 
 ## Sharing your patches
 
-Your patches are all in `csr/editor_patches.json`. Commit it (or send the
-file) to share them; someone else drops it into their `csr/` folder.
+Your names and patches are saved only on your computer, in
+`csr/editor_patches.json`. When that file has changes that are not on GitHub
+yet, the top bar shows **"You have local changes not yet pushed"** and an
+**Open PR on GitHub** button (it copies the file and opens it on GitHub so
+you can propose it as a pull request). Full steps, including making your own
+branch: [COLLABORATING.md](COLLABORATING.md).
