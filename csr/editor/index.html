@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chrono Cross (NA-PSX) CSR - Scene Editor</title>
+<style>
+:root{--bg:#f6f5f2;--panel:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e1dc;--acc:#2a5bd7;
+--text:#9a9a9a;--gen:#dbe7ff;--hand:#ffe3c7;--editor:#ead9ff;--movie:#d9f2f0;--mach:#dff3dc;--sel:#fff3a8;--warn:#b54708;--bad:#c4321f}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:10px;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:15px;margin:0 8px 0 0;white-space:nowrap}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],textarea{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#fff}
+button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:#bbb}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.small{padding:2px 7px;font-size:12px}
+.grow{flex:1}
+main{flex:1;display:flex;min-height:0}
+#side{width:230px;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:8px}
+#list{flex:1;overflow:auto;background:var(--panel)}
+#detail{width:380px;overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding:12px}
+.ent{margin-bottom:8px}
+.ent b{font-size:13px}
+.ent a{display:block;font-size:12px;color:var(--acc);cursor:pointer;padding-left:8px}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-left:4px;background:#eee;color:#333;vertical-align:1px}
+.t-text{background:#ececec;color:#777}.t-generated{background:var(--gen)}.t-hand{background:var(--hand)}
+.t-editor{background:var(--editor)}.t-movie{background:var(--movie)}.t-machinery{background:var(--mach)}
+.t-lasting{background:#fff0c2;color:#7a5200}.t-unknown{background:#ffd9d4;color:var(--bad)}.t-guessed{background:#f1f1f1;color:#666}
+.t-object{background:var(--mach)}.t-pc{background:#e6e6ff}.t-untouched{background:#ffd9d4}
+table{border-collapse:collapse;width:100%}
+td{padding:2px 8px;vertical-align:top;border-bottom:1px solid #f0efea;white-space:nowrap}
+td.hex{font:12px ui-monospace,Consolas,monospace;color:#999;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+td.off{font:12px ui-monospace,Consolas,monospace;color:var(--mute)}
+td.ins{font:12.5px ui-monospace,Consolas,monospace}
+td.note{white-space:normal;color:#333;max-width:420px}
+tr.head td{background:#f3f1ec;font-weight:600;padding:6px 8px;border-top:2px solid var(--line)}
+tr.row{cursor:pointer}
+tr.row:hover td{background:#fafaf7}
+tr.text td.ins{color:var(--text);text-decoration:line-through}
+tr.generated td.off{box-shadow:inset 4px 0 var(--gen)}
+tr.hand td.off{box-shadow:inset 4px 0 #f2a65a}
+tr.editor td.off{box-shadow:inset 4px 0 #a77de8}
+tr.machinery td.off{box-shadow:inset 4px 0 #6cbf62}
+tr.sel td{background:var(--sel)!important}
+.msg{font-style:italic;color:#444;white-space:pre-wrap}
+h2{font-size:14px;margin:14px 0 6px}
+h2:first-child{margin-top:0}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.mono{font:12px ui-monospace,Consolas,monospace;word-break:break-all}
+.warn{color:var(--warn);font-size:12.5px;margin:4px 0}
+.err{color:var(--bad)}
+.mute{color:var(--mute);font-size:12.5px}
+.row-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#drawer{position:fixed;right:0;top:46px;bottom:0;width:520px;background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.08);padding:12px;overflow:auto;display:none;z-index:5}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;z-index:9}
+#modal .card{background:#fff;border-radius:10px;padding:16px;width:620px;max-height:90vh;overflow:auto}
+label{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
+label input,label textarea{width:100%;color:var(--ink)}
+#roomlist{position:absolute;top:44px;left:250px;width:420px;max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:none;z-index:8}
+#roomlist div{padding:4px 10px;cursor:pointer}
+#roomlist div:hover{background:#f3f1ec}
+.legend span{margin-right:6px}
+pre{white-space:pre-wrap;margin:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>CC (NA-PSX) CSR · Scene Editor</h1>
+  <input id="roomq" type="text" placeholder="Map number or name…" style="width:220px" autocomplete="off">
+  <span id="roomtitle" class="mute"></span>
+  <span class="grow"></span>
+  <span id="scan" class="mute"></span>
+  <button onclick="openDrawer('unknowns')" title="Opcodes nobody has figured out yet">Unknowns</button>
+  <button onclick="openDrawer('bridge')" title="Drive BizHawk">BizHawk</button>
+  <button onclick="openDrawer('settings')">Settings</button>
+  <button class="primary" onclick="doBuild()" title="Rebuild the table, copy it to the Lua folder and tell BizHawk to reload">Build &amp; send</button>
+</header>
+<div id="roomlist"></div>
+<main>
+  <div id="side"><div class="mute">Pick a room above (e.g. <b>165</b>).</div></div>
+  <div id="list"></div>
+  <div id="detail"><div class="mute">
+    <h2>How to use</h2>
+    1. Pick a room. Every character's scripts are listed; dialogue is shown in italics.<br><br>
+    2. Click an instruction (shift-click to select a range).<br><br>
+    3. Use the buttons on the right: skip, remove, turn a walk into a teleport, or edit the bytes. The editor warns you if the selection changes something that lasts.<br><br>
+    4. <b>Build &amp; send</b>, then test in BizHawk (re-enter the room).<br><br>
+    <div class="legend">Markers:
+      <span class="tag t-text">text removed</span><span class="tag t-generated">auto skip</span>
+      <span class="tag t-hand">hand patch</span><span class="tag t-editor">your patch</span>
+      <span class="tag t-movie">movie</span><span class="tag t-machinery">machinery</span>
+      <span class="tag t-lasting">lasting</span><span class="tag t-unknown">unknown</span></div><br>
+    Unknown opcodes are labelled. If you work one out, use <b>Share a finding</b> so everyone gets it.
+  </div></div>
+</main>
+<div id="drawer"></div>
+<div id="modal"><div class="card" id="mcard"></div></div>
+
+<script>
+let ROOMS=[], ROOM=null, SEL=null, CFG={};
+const $=s=>document.querySelector(s);
+const hx=(n,w=4)=>n.toString(16).toUpperCase().padStart(w,'0');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});return r.json();}
+
+// ---------- rooms
+async function loadRooms(){const r=await api('/api/rooms');ROOMS=r.rooms;CFG=r.cfg;
+  $('#scan').textContent=r.scan<1?`reading disc… ${Math.round(r.scan*100)}%`:`${ROOMS.length} rooms`;
+  if(r.scan<1)setTimeout(loadRooms,1500);}
+$('#roomq').addEventListener('input',showRoomList);
+$('#roomq').addEventListener('focus',showRoomList);
+$('#roomq').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#roomlist div');if(f)f.click();}});
+document.addEventListener('click',e=>{if(!e.target.closest('#roomlist')&&e.target!==$('#roomq'))$('#roomlist').style.display='none';});
+function showRoomList(){const q=$('#roomq').value.trim().toLowerCase();
+  let rs=ROOMS.filter(r=>!q||String(r.map)===q||String(r.map).startsWith(q)||String(r.file)===q||(r.name||'').toLowerCase().includes(q)).slice(0,200);
+  $('#roomlist').innerHTML=rs.map(r=>`<div onclick="openRoom(${r.file})"><b>map ${r.map}</b> <span class="mute">file ${r.file} · ${r.entities} characters</span> ${esc(r.name)}</div>`).join('')||'<div class="mute">no match (still reading the disc?)</div>';
+  $('#roomlist').style.display='block';}
+
+async function openRoom(file,keepScroll){$('#roomlist').style.display='none';
+  const st=$('#list').scrollTop;
+  $('#list').innerHTML='<p class="mute" style="padding:12px">Loading…</p>';
+  ROOM=await api('/api/room?file='+file);
+  if(ROOM.error){$('#list').innerHTML=`<p class="err" style="padding:12px">${esc(ROOM.error)}</p>`;return;}
+  $('#roomtitle').innerHTML=`<b>map ${ROOM.map}</b> · file ${ROOM.file} ${ROOM.name?'· '+esc(ROOM.name):''} ${ROOM.off?'<span class="tag t-untouched">CSR off here</span>':''}`;
+  renderSide();renderList();
+  if(keepScroll)$('#list').scrollTop=st;
+  if(SEL&&SEL.file===file)renderDetail();else{SEL=null;renderRoomDetail();}}
+
+function renderSide(){let h='';
+  for(const e of ROOM.entities){
+    h+=`<div class="ent"><b>Entity ${e.id}</b>${e.pc?'<span class="tag t-pc">party</span>':''}${e.object?'<span class="tag t-object">object</span>':''}${e.untouched?'<span class="tag t-untouched">untouched</span>':''}`;
+    for(const s of e.slots)h+=`<a title="${esc(s.help)}" onclick="jumpTo(${s.off})">${esc(s.name)} · ${hx(s.off)}</a>`;
+    h+='</div>';}
+  $('#side').innerHTML=h;}
+
+function renderList(){const out=['<table>'];
+  for(const L of ROOM.lines){
+    if(L.slots){const lab=L.slots.map(([e,s])=>`Entity ${e} · ${['INIT','UPDATE','TALK','TOUCH'][s]||'script '+s}`).join(' / ');
+      out.push(`<tr class="head" id="h${L.off}"><td colspan="4">${lab}</td></tr>`);}
+    const cls=['row',...L.flags].join(' ');
+    let tags=L.flags.map(f=>`<span class="tag t-${f}">${{text:'text removed',generated:'auto skip',hand:'hand',editor:'yours',movie:'movie',machinery:'machinery'}[f]||f}</span>`).join('');
+    if(L.status==='unknown')tags+='<span class="tag t-unknown">unknown</span>';
+    if(L.lasting)tags+=`<span class="tag t-lasting" title="changes something that lasts">${esc(L.lasting)}</span>`;
+    const note=(L.msg?`<span class="msg">“${esc(L.msg)}”</span> `:'')+tags;
+    out.push(`<tr class="${cls}" id="r${L.off}" onclick="pick(event,${L.off})"><td class="off">${hx(L.off)}</td><td class="hex" title="${L.hex}">${L.hex}</td><td class="ins">${esc(L.text)}</td><td class="note">${note}</td></tr>`);}
+  out.push('</table>');$('#list').innerHTML=out.join('');markSel();}
+
+function jumpTo(off){const r=$('#r'+off);if(r)r.scrollIntoView({block:'center'});pick({},off);}
+
+function lineAt(off){return ROOM.lines.find(l=>l.off===off);}
+function pick(ev,off){
+  if(ev.shiftKey&&SEL&&SEL.file===ROOM.file){const a=Math.min(SEL.a,off),b=Math.max(SEL.a,off);SEL={file:ROOM.file,a:SEL.a,start:a,last:b};}
+  else SEL={file:ROOM.file,a:off,start:off,last:off};
+  const lastL=lineAt(SEL.last);SEL.end=SEL.last+lastL.len;
+  markSel();renderDetail();}
+function markSel(){document.querySelectorAll('tr.sel').forEach(t=>t.classList.remove('sel'));
+  if(!SEL||!ROOM||SEL.file!==ROOM.file)return;
+  for(const L of ROOM.lines)if(L.off>=SEL.start&&L.off<=SEL.last){const t=$('#r'+L.off);if(t)t.classList.add('sel');}}
+
+// ---------- detail panel
+function renderRoomDetail(){
+  const p=ROOM.patches;
+  let h=`<h2>Room</h2><div class="box">
+    <label>Name (for the room list)<input type="text" id="rname" value="${esc(ROOM.name)}" placeholder="e.g. Viper Manor library"></label>
+    <div class="row-btns"><button class="small" onclick="saveName()">Save name</button>
+    <button class="small" onclick="toggle('off_room',{})">${ROOM.off?'Turn CSR back on here':'Turn CSR off for this room'}</button></div></div>
+    <h2>Patches in this room (${p.length})</h2>`;
+  for(const x of p){h+=`<div class="box"><span class="tag t-${x.kind}">${x.kind}</span> <b class="mono">${hx(x.off)}</b>${x.end>x.off?'–'+hx(x.end):''}<div class="mute">${esc(x.note)}</div>
+    <div class="row-btns"><button class="small" onclick="jumpTo(${x.off})">Show</button>
+    ${x.kind==='editor'?`<button class="small" onclick="delPatch(${x.off})">Delete</button>`:''}
+    ${x.kind==='generated'||x.kind==='movie'?`<button class="small" onclick="toggle('disabled',{off:${x.off}})">Turn off</button>`:''}
+    ${x.kind==='hand'?'<span class="mute">in csr/hand_patches.py</span>':''}</div></div>`;}
+  if(ROOM.disabled.length)h+=`<h2>Turned off</h2>`+ROOM.disabled.map(o=>`<div class="box"><b class="mono">${hx(o)}</b> <button class="small" onclick="toggle('disabled',{off:${o}})">Turn back on</button></div>`).join('');
+  $('#detail').innerHTML=h;}
+
+function renderDetail(){
+  const L=lineAt(SEL.start);const n=SEL.end-SEL.start;
+  const lines=ROOM.lines.filter(l=>l.off>=SEL.start&&l.off<=SEL.last);
+  let h=`<div class="row-btns"><button class="small" onclick="SEL=null;markSel();renderRoomDetail()">← Room overview</button></div>
+  <h2>Selection ${hx(SEL.start)}${n>L.len?'–'+hx(SEL.end):''} <span class="mute">(${lines.length} instruction${lines.length>1?'s':''}, ${n} bytes)</span></h2>`;
+  // opcode info
+  h+=`<div class="box"><b>${esc(L.name)}</b> <span class="tag t-${L.status}">${L.status}</span> <span class="mute mono">op ${L.op}</span>
+     <div class="mute" id="opdesc">…</div>
+     <div class="row-btns"><button class="small" onclick="findingForm('${L.op}','${esc(L.name)}')">Share a finding about ${L.op}</button></div></div>`;
+  if(L.msg)h+=`<div class="box msg">“${esc(L.msg)}”</div>`;
+  const ent=ROOM.entities[L.ent];
+  if(ent)h+=`<div class="mute">Belongs to entity ${ent.id}${ent.object?' (object - machinery plays as original)':''}.
+    <button class="small" onclick="toggle('untouched',{entity:${ent.id}})">${ent.untouched?'Let the CSR change this character again':'Leave this character untouched'}</button></div>`;
+  // actions
+  h+=`<h2>Change it</h2><div class="row-btns">
+    <button onclick="propose('jump')" title="Write a JUMP over the selection: none of it runs">Skip these</button>
+    <button onclick="propose('nop')" title="Replace with do-nothing (0C)">Remove (NOP)</button>
+    <button onclick="propose('teleport')" title="Select a walk (and its wait): the character is placed where the walk ends">Walk → teleport</button>
+    <button onclick="editBytes()">Edit bytes…</button></div><div id="prop"></div>`;
+  const pin=ROOM.patches.filter(x=>x.off<=SEL.start&&SEL.start<x.end);
+  for(const x of pin){h+=`<div class="box"><span class="tag t-${x.kind}">${x.kind}</span> here: <span class="mute">${esc(x.note)}</span>
+     <div class="row-btns">${x.kind==='generated'||x.kind==='movie'?`<button class="small" onclick="toggle('disabled',{off:${x.off}})">Turn this automatic skip off</button>`:''}
+     ${x.kind==='editor'?`<button class="small" onclick="delPatch(${x.off})">Delete my patch</button>`:''}</div></div>`;}
+  if(L.from)h+=`<div class="mute">Jumped to from ${L.from.map(f=>`<a style="color:var(--acc);cursor:pointer" onclick="jumpTo(${f})">${hx(f)}</a>`).join(', ')}</div>`;
+  $('#detail').innerHTML=h;
+  opDesc(L);}
+
+async function opDesc(L){const d=await api('/api/op?op='+encodeURIComponent(L.op));
+  $('#opdesc').textContent=(d.desc||(L.status==='unknown'?'Nobody has worked this one out yet.':''))+(d.source?'  (source: '+d.source+')':'');}
+
+async function propose(kind){const r=await api('/api/propose',{file:ROOM.file,kind,start:SEL.start,end:SEL.end});showProposal(r);}
+function editBytes(){const orig=ROOM.lines.filter(l=>l.off>=SEL.start&&l.off<=SEL.last).map(l=>l.hex).join(' ');
+  showProposal({off:SEL.start,orig:orig.replace(/ /g,''),new:orig.replace(/ /g,''),warnings:[],manual:true});}
+function showProposal(r){
+  if(r.error){$('#prop').innerHTML=`<p class="err">${esc(r.error)}</p>`;return;}
+  $('#prop').innerHTML=`<div class="box"><div class="mute">Original</div><div class="mono">${r.orig.match(/../g).join(' ')}</div>
+   <label>New bytes (same length: ${r.orig.length/2})<textarea id="newb" rows="3" class="mono">${r.new.match(/../g).join(' ')}</textarea></label>
+   ${r.warnings.map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join('')}
+   <label>Note (what this does)<input type="text" id="pnote" placeholder="e.g. Lynx walks out -> placed at his fight spot"></label>
+   <div class="row-btns"><button class="primary" onclick="savePatch(${r.off},${r.orig.length/2})">Save patch</button></div>
+   <div class="mute">Saved to csr/editor_patches.json. Use “Build &amp; send” to try it.</div></div>`;}
+async function savePatch(off,len){const nb=$('#newb').value.replace(/\s+/g,'');
+  if(nb.length!==len*2){alert(`New bytes must be ${len} bytes (now ${nb.length/2}). Pad with 0c.`);return;}
+  const r=await api('/api/save_patch',{file:ROOM.file,off,new:nb,note:$('#pnote').value});
+  if(r.error){alert(r.error);return;}openRoom(ROOM.file,true);}
+async function delPatch(off){if(!confirm('Delete your patch at '+hx(off)+'?'))return;await api('/api/delete_patch',{file:ROOM.file,off});openRoom(ROOM.file,true);}
+async function toggle(what,extra){await api('/api/toggle',Object.assign({file:ROOM.file,what},extra));openRoom(ROOM.file,true);}
+async function saveName(){await api('/api/toggle',{file:ROOM.file,what:'name',name:$('#rname').value});openRoom(ROOM.file,true);}
+
+// ---------- build
+async function doBuild(){const b=event.target;b.disabled=true;b.textContent='Building…';
+  const r=await api('/api/build',{});b.disabled=false;b.textContent='Build & send';
+  modal(`<h2>${r.ok?'Built':'Build failed'}</h2><pre class="mono">${esc((r.log||[]).join('\n'))}</pre>
+   <p>${r.copied?'Copied to your Lua folder and asked BizHawk to reload. <b>Re-enter the room</b> (a savestate made inside it keeps the old script).':'Set your Lua folder in Settings to copy it there automatically; otherwise copy build/cc_csr_table.lua yourself.'}</p>
+   <button onclick="closeModal()">OK</button>`);}
+
+// ---------- drawers
+function openDrawer(which){const d=$('#drawer');if(d.dataset.w===which&&d.style.display==='block'){d.style.display='none';return;}
+  d.dataset.w=which;d.style.display='block';({bridge:drawBridge,unknowns:drawUnknowns,settings:drawSettings})[which]();}
+async function drawSettings(){const r=await api('/api/rooms');
+  $('#drawer').innerHTML=`<h2>Settings</h2><div class="box"><div class="mute">Disc</div><div class="mono">${esc(r.cfg.disc1)}</div>
+   <label>Lua folder (where cc_csr.lua, cc_bridge.lua and the bridge folder are)<input type="text" id="luadir" value="${esc(r.cfg.lua_dir||'')}" placeholder="D:\\Chrono Cross Stuff\\Lua"></label>
+   <div class="row-btns"><button class="primary" onclick="saveSettings()">Save</button></div></div>`;}
+async function saveSettings(){await api('/api/settings',{lua_dir:$('#luadir').value});drawSettings();}
+let SHOT=0;
+async function drawBridge(){const s=await api('/api/bridge/status');
+  if(s.error){$('#drawer').innerHTML=`<h2>BizHawk</h2><p>${esc(s.error)}. Set it in Settings, and run cc_csr.lua + cc_bridge.lua in BizHawk's Lua Console.</p>`;return;}
+  const alive=s.age!=null&&s.age<5;
+  $('#drawer').innerHTML=`<h2>BizHawk ${alive?'<span class="tag t-movie">connected</span>':'<span class="tag t-unknown">not running?</span>'}</h2>
+   <div class="box mono">${esc(s.status).replace(/  /g,' ').slice(0,900)}</div>
+   <div class="row-btns">Slot <input type="number" id="slot" value="0" min="0" max="9" style="width:60px">
+    <button onclick="br(['load '+$('#slot').value])">Load</button>
+    <button onclick="br(['tap Cross'])">Press X</button><button onclick="br(['tap Circle'])">Press O</button>
+    <button onclick="shot()">Screenshot</button><button onclick="br(['reload_csr'])">Reload table</button>
+    <button onclick="drawBridge()">Refresh</button></div>
+   <label>Commands (one per line; see docs/BRIDGE.md)<textarea id="bcmd" rows="5" class="mono" placeholder="load 4&#10;tap Cross&#10;wait 120&#10;shot test1"></textarea></label>
+   <div class="row-btns"><button class="primary" onclick="br($('#bcmd').value.split('\\n'))">Send</button></div>
+   <div id="shotimg"></div><h2>Last results</h2><pre class="mono" style="font-size:11px">${esc(s.results.join('\n'))}</pre>`;}
+async function br(lines){const r=await api('/api/bridge/send',{lines});if(r.error)alert(r.error);setTimeout(drawBridge,1500);}
+async function shot(){SHOT++;const name='editor_'+Date.now();await api('/api/bridge/send',{lines:['shot '+name]});
+  setTimeout(()=>{$('#shotimg').innerHTML=`<img src="/api/bridge/shot/${name}?t=${Date.now()}" style="width:100%;border-radius:6px;margin-top:8px" onerror="this.replaceWith('Screenshot not there yet - press Refresh')">`;},1200);}
+async function drawUnknowns(){const r=await api('/api/unknowns');
+  $('#drawer').innerHTML=`<h2>Unknown opcodes ${r.scan<1?'(still reading the disc…)':''}</h2>
+   <p class="mute">How often each unknown opcode appears in the game's room scripts. Working out a common one helps the most. Found something? Click it to share.</p>
+   <table>${r.ops.slice(0,80).map(o=>`<tr class="row" onclick="findingForm('${o.op}','')"><td class="mono">${o.op}</td><td>${o.count}×</td></tr>`).join('')}</table>`;}
+
+// ---------- findings
+function findingForm(op,name){modal(`<h2>Share a finding: opcode ${esc(op)}</h2>
+  <p class="mute">Fill in what you know; it becomes a GitHub issue (or text you can paste anywhere). See docs/CONTRIBUTING-FINDINGS.md.</p>
+  <label>Suggested name<input type="text" id="f_name" value="${esc(name&&!name.startsWith('op')?name:'')}"></label>
+  <label>What it does<textarea id="f_desc" rows="3"></textarea></label>
+  <label>Arguments / length<input type="text" id="f_args" placeholder="e.g. 3 bytes: entity, value (bit 15 = constant)"></label>
+  <label>Evidence: how do you know?<textarea id="f_ev" rows="3" placeholder="handler at 0x800..., bridge test, what changed in RAM..."></textarea></label>
+  <label>Rooms where you saw it<input type="text" id="f_rooms" value="${ROOM?'map '+ROOM.map+(SEL?' @ '+hx(SEL.start):''):''}"></label>
+  <label>How sure<select id="f_status"><option value="guessed">guessed (from how scripts use it)</option><option value="known">known (checked in game / handler read)</option></select></label>
+  <div class="row-btns"><button class="primary" onclick="sendFinding('${esc(op)}',true)">Open GitHub issue</button><button onclick="sendFinding('${esc(op)}',false)">Copy text</button><button onclick="closeModal()">Cancel</button></div><div id="f_out"></div>`);}
+async function sendFinding(op,gh){const r=await api('/api/finding',{op,name:$('#f_name').value,desc:$('#f_desc').value,args:$('#f_args').value,evidence:$('#f_ev').value,rooms:$('#f_rooms').value,status:$('#f_status').value});
+  if(gh)window.open(r.url,'_blank');else{navigator.clipboard.writeText(r.markdown).catch(()=>{});$('#f_out').innerHTML='<p>Copied. Paste it into an issue, a message, or straight into csr/knowledge.json.</p>';}}
+function modal(h){$('#mcard').innerHTML=h;$('#modal').style.display='flex';}
+function closeModal(){$('#modal').style.display='none';}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+loadRooms();
+</script>
+</body>
+</html>

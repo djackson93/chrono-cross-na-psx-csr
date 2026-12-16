@@ -1,0 +1,697 @@
+{
+ "_about": "Opcode knowledge. status: known (checked in game or handler disassembled), guessed (name from cc_fd or from how scripts use it, not checked), unknown. Add what you find; see docs/CONTRIBUTING-FINDINGS.md.",
+ "fe": {
+  "04": {
+   "desc": "Writes global field state.",
+   "name": "opFE04",
+   "source": "handler disassembly / scripts",
+   "status": "unknown"
+  },
+  "07": {
+   "desc": "Writes only the current actor (FE07 01 / 00 seen around teleports).",
+   "name": "opFE07",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "0E": {
+   "desc": "Writes only the current actor.",
+   "name": "opFE0E",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "11": {
+   "desc": "Writes global field state.",
+   "name": "opFE11",
+   "source": "handler disassembly / scripts",
+   "status": "unknown"
+  },
+  "14": {
+   "desc": "Writes global field state.",
+   "name": "opFE14",
+   "source": "handler disassembly / scripts",
+   "status": "unknown"
+  },
+  "19": {
+   "desc": "Handler writes nothing.",
+   "name": "opFE19",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "1D": {
+   "desc": "FE 1D frames 80 volume 80. The last one in a scene must stay (music silent otherwise).",
+   "name": "MUSIC_VOLUME_FADE",
+   "source": "project testing",
+   "status": "known"
+  },
+  "21": {
+   "desc": "Writes global field state.",
+   "name": "opFE21",
+   "source": "handler disassembly / scripts",
+   "status": "unknown"
+  },
+  "22": {
+   "desc": "Sound effect volume (CHANGE_FX_VOLUME).",
+   "name": "opFE22",
+   "source": "handler disassembly / scripts",
+   "status": "guessed"
+  },
+  "2B": {
+   "desc": "Writes global field state (room setup).",
+   "name": "opFE2B",
+   "source": "handler disassembly / scripts",
+   "status": "unknown"
+  },
+  "2D": {
+   "desc": "Writes only the current actor.",
+   "name": "opFE2D",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "31": {
+   "desc": "FE 31 entity: look at an entity; FE 32 stops.",
+   "name": "LOOK_AT_ENTITY",
+   "source": "project testing",
+   "status": "guessed"
+  },
+  "32": {
+   "desc": "Ends FE31.",
+   "name": "STOP_LOOKING",
+   "source": "project testing",
+   "status": "guessed"
+  },
+  "45": {
+   "desc": "FE 45 on entity mode: colour effect (Lynx fades in with it). Variable length.",
+   "name": "COLOUR_EFFECT",
+   "source": "project testing",
+   "status": "guessed"
+  },
+  "47": {
+   "desc": "Writes only the current actor.",
+   "name": "opFE47",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "49": {
+   "desc": "Writes global field state.",
+   "name": "opFE49",
+   "source": "handler disassembly / scripts",
+   "status": "unknown"
+  },
+  "4A": {
+   "desc": "Rename a character. Never skipped (recruitment rule).",
+   "name": "NAMING_SCREEN",
+   "source": "project testing",
+   "status": "known"
+  },
+  "5A": {
+   "desc": "Handler writes nothing.",
+   "name": "opFE5A",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "5B": {
+   "desc": "Open the party screen. Never skipped.",
+   "name": "PARTY_SCREEN",
+   "source": "project testing",
+   "status": "known"
+  },
+  "63": {
+   "desc": "Appears before song changes (\"stop script if some variable has been set\" per cc_fd).",
+   "name": "opFE63",
+   "source": "handler disassembly / scripts",
+   "status": "unknown"
+  },
+  "6E": {
+   "desc": "Saves the current song.",
+   "name": "opFE6E",
+   "source": "handler disassembly / scripts",
+   "status": "guessed"
+  },
+  "78": {
+   "desc": "Restores a saved song (FE78 03 80 7F 80).",
+   "name": "opFE78",
+   "source": "handler disassembly / scripts",
+   "status": "guessed"
+  }
+ },
+ "main": {
+  "00": {
+   "desc": "End of a script (the character rests here).",
+   "name": "STOP",
+   "source": "project testing",
+   "status": "known"
+  },
+  "01": {
+   "desc": "01 LL HH: continue at offset HHLL.",
+   "name": "JUMP",
+   "source": "project testing",
+   "status": "known"
+  },
+  "02": {
+   "desc": "Compare var with value; if false jump to the last u16.",
+   "name": "IF_JUMP",
+   "source": "project testing",
+   "status": "known"
+  },
+  "05": {
+   "desc": "Call a subroutine (returns with 0D).",
+   "name": "CALL",
+   "source": "project testing",
+   "status": "known"
+  },
+  "07": {
+   "desc": "07 entity 2s: start that character's script s and carry on. Starting a script on a character stops the one it was running.",
+   "name": "RUN_ENTITY_SCRIPT_ASYNC",
+   "source": "project testing",
+   "status": "known"
+  },
+  "09": {
+   "desc": "09 entity 2s: run it and wait for it to finish.",
+   "name": "RUN_ENTITY_SCRIPT_BLOCKING",
+   "source": "project testing",
+   "status": "known"
+  },
+  "0C": {
+   "desc": "Does nothing (handler only advances). Used for padding.",
+   "name": "NOP",
+   "source": "handler disassembly",
+   "status": "known"
+  },
+  "0D": {
+   "desc": "Return from CALL.",
+   "name": "RETURN",
+   "source": "project testing",
+   "status": "known"
+  },
+  "10": {
+   "desc": "var = value.",
+   "name": "SET_VAR",
+   "source": "project testing",
+   "status": "known"
+  },
+  "11": {
+   "desc": "var = 1.",
+   "name": "SET_VAR_TRUE",
+   "source": "project testing",
+   "status": "known"
+  },
+  "12": {
+   "desc": "var = 0.",
+   "name": "SET_VAR_FALSE",
+   "source": "project testing",
+   "status": "known"
+  },
+  "15": {
+   "desc": "var |= value (15 var var cc cc 40 with a constant).",
+   "name": "VAR_OR",
+   "source": "project testing",
+   "status": "known"
+  },
+  "25": {
+   "desc": "25 XX XX ZZ ZZ C0 00 80: put this character at X,Z on the floor.",
+   "name": "TELEPORT",
+   "source": "project testing",
+   "status": "known"
+  },
+  "26": {
+   "desc": "26 XX XX YY YY ZZ ZZ E0: put this character at X,Y,Z.",
+   "name": "TELEPORT_Y",
+   "source": "project testing",
+   "status": "known"
+  },
+  "28": {
+   "desc": "Writes only the current actor.",
+   "name": "op28",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "2A": {
+   "desc": "Writes only the current actor.",
+   "name": "op2A",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "2B": {
+   "desc": "Player can move again. Never skip.",
+   "name": "ENABLE_CONTROLS",
+   "source": "project testing",
+   "status": "known"
+  },
+  "2C": {
+   "desc": "Starts a cutscene: player can't move.",
+   "name": "DISABLE_CONTROLS",
+   "source": "project testing",
+   "status": "known"
+  },
+  "2D": {
+   "desc": "2D LL HH: wait frames (HH|0x80 = constant).",
+   "name": "WAIT",
+   "source": "project testing",
+   "status": "known"
+  },
+  "30": {
+   "desc": "30 LL HH|80: face a direction (4096 units). Angle = atan2(-(dz), dx).",
+   "name": "SET_ROTATION",
+   "source": "checked against Kid's walk at Cape Howl",
+   "status": "known"
+  },
+  "34": {
+   "desc": "34 01 hides the actor from display/collision (removed), 34 00 brings it back.",
+   "name": "ACTOR_DISPLAY_FLAG",
+   "source": "handler: actor-local flag",
+   "status": "guessed"
+  },
+  "35": {
+   "desc": "35 on entity: collision / interaction flags of another entity.",
+   "name": "ACTOR_FLAGS",
+   "source": "project testing",
+   "status": "guessed"
+  },
+  "36": {
+   "desc": "36 1/0 entity: show / hide that entity.",
+   "name": "SET_VISIBLE",
+   "source": "project testing",
+   "status": "known"
+  },
+  "37": {
+   "desc": "Appears in many INIT scripts (37 00). Meaning not worked out.",
+   "name": "op37",
+   "source": "script patterns",
+   "status": "unknown"
+  },
+  "3A": {
+   "desc": "Ends the frame inside per-frame loops (seen after a counter ++ before jumping back).",
+   "name": "YIELD_FRAME?",
+   "source": "script patterns",
+   "status": "guessed"
+  },
+  "3B": {
+   "desc": "Stop the running script (used after 5A room change).",
+   "name": "STOP_SCRIPT_EXEC",
+   "source": "project testing",
+   "status": "known"
+  },
+  "3C": {
+   "desc": "3C anim 80: set this character's animation.",
+   "name": "SET_ANIMATION",
+   "source": "project testing",
+   "status": "known"
+  },
+  "3D": {
+   "desc": "3D slot anim 80: walk/run animation for a slot; 3D xx 00 = none (objects).",
+   "name": "SET_WALK_ANIMATION",
+   "source": "project testing",
+   "status": "known"
+  },
+  "3F": {
+   "desc": "3F 00 X Y Z: walk to a point (with height); 3F 01: wait for it.",
+   "name": "WALK_TO",
+   "source": "project testing",
+   "status": "known"
+  },
+  "40": {
+   "desc": "40 00 X Y Z\u2026: walk; 40 01: wait.",
+   "name": "WALK_TO_2",
+   "source": "project testing",
+   "status": "known"
+  },
+  "41": {
+   "desc": "41 S 80: movement speed.",
+   "name": "SET_MOVEMENT_SPEED",
+   "source": "project testing",
+   "status": "known"
+  },
+  "42": {
+   "desc": "42 00 X Z\u2026: walk to X,Z; 42 01: wait.",
+   "name": "WALK_TO_POSITION",
+   "source": "project testing",
+   "status": "known"
+  },
+  "43": {
+   "desc": "43 00 X Z C0 speed 80 00 80: walk to X,Z; 43 01: wait.",
+   "name": "WALK_TO_POSITION_2",
+   "source": "project testing",
+   "status": "known"
+  },
+  "44": {
+   "desc": "3 bytes (cc_fd says 6). Seen at runtime: 44 00 80, 44 01 80. Meaning unknown.",
+   "name": "op44",
+   "source": "runtime",
+   "status": "guessed"
+  },
+  "47": {
+   "desc": "Handler writes only the scratchpad.",
+   "name": "op47",
+   "source": "handler disassembly",
+   "status": "guessed"
+  },
+  "48": {
+   "desc": "Writes script variables or global state (kept by the generator).",
+   "name": "op48",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "59": {
+   "desc": "Interpreter yield (gives the frame back).",
+   "name": "YIELD",
+   "source": "handler disassembly",
+   "status": "guessed"
+  },
+  "5A": {
+   "desc": "5A room 80 entrance 80: change room.",
+   "name": "SET_NEXT_ROOM",
+   "source": "project testing",
+   "status": "known"
+  },
+  "5B": {
+   "desc": "Writes only the current actor.",
+   "name": "op5B",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "5D": {
+   "desc": "5D 00 + 7 bytes: move the camera; 5D 01: wait. Duration 0 = instant.",
+   "name": "SET_CAMERA_POSITION",
+   "source": "verified length",
+   "status": "known"
+  },
+  "5E": {
+   "desc": "5E 00 dur: camera to the actor; 5E 01: hand the camera back / wait. Never skip 5E 01.",
+   "name": "SET_CAMERA_TO_ACTOR",
+   "source": "project testing",
+   "status": "known"
+  },
+  "60": {
+   "desc": "No arguments; appears next to camera moves and RUNs in scenes.",
+   "name": "op60",
+   "source": "project testing",
+   "status": "unknown"
+  },
+  "6C": {
+   "desc": "Story counter var[0] = value.",
+   "name": "SET_SCENARIO_FLAG",
+   "source": "handler (0x800B5B98)",
+   "status": "known"
+  },
+  "71": {
+   "desc": "Set a flag bit (bit index | 0x8000).",
+   "name": "SET_VAR_BIT",
+   "source": "scripts",
+   "status": "guessed"
+  },
+  "72": {
+   "desc": "Clear a flag bit.",
+   "name": "CLEAR_VAR_BIT",
+   "source": "scripts",
+   "status": "guessed"
+  },
+  "73": {
+   "desc": "73 bit LL HH: jump if the bit is clear.",
+   "name": "JUMP_IF_VAR_BIT_CLEAR",
+   "source": "scripts",
+   "status": "guessed"
+  },
+  "75": {
+   "desc": "Background animation control (kept/replayed by the generator).",
+   "name": "BG_ANIMATION",
+   "source": "project testing",
+   "status": "guessed"
+  },
+  "7B": {
+   "desc": "Add a character to the party.",
+   "name": "ADD_TO_PARTY",
+   "source": "project testing",
+   "status": "known"
+  },
+  "7E": {
+   "desc": "Start an FMV (table 1).",
+   "name": "PLAY_MOVIE",
+   "source": "project testing",
+   "status": "known"
+  },
+  "7F": {
+   "desc": "Waits only while a movie plays.",
+   "name": "WAIT_MOVIE",
+   "source": "handler",
+   "status": "known"
+  },
+  "80": {
+   "desc": "Turn a background layer on.",
+   "name": "ENABLE_BG_LAYER",
+   "source": "project testing",
+   "status": "known"
+  },
+  "81": {
+   "desc": "Turn a background layer off.",
+   "name": "DISABLE_BG_LAYER",
+   "source": "project testing",
+   "status": "known"
+  },
+  "82": {
+   "desc": "82 axis entity value: scale an entity on one axis (81 = party slot 1, FB = self).",
+   "name": "AXIS_CHARACTER_SCALE",
+   "source": "project testing",
+   "status": "guessed"
+  },
+  "84": {
+   "desc": "Party members walk to given positions (x,z pairs, then directions).",
+   "name": "PARTY_SPLIT",
+   "source": "project testing",
+   "status": "known"
+  },
+  "85": {
+   "desc": "Wait for 84.",
+   "name": "WAIT_PARTY_SPLIT",
+   "source": "project testing",
+   "status": "known"
+  },
+  "86": {
+   "desc": "86 00 / 86 01: regroup the party behind the leader.",
+   "name": "PARTY_REGROUP",
+   "source": "project testing",
+   "status": "known"
+  },
+  "88": {
+   "desc": "88 song 80 (FF = stop).",
+   "name": "PLAY_SONG",
+   "source": "project testing",
+   "status": "known"
+  },
+  "8A": {
+   "desc": "Waits for a song to load. Never skip (music stays silent).",
+   "name": "WAIT_SONG_LOADED",
+   "source": "project testing",
+   "status": "known"
+  },
+  "8C": {
+   "desc": "8C w 80 h 80 in NPC INIT next to 8D: probably the talk/touch area size.",
+   "name": "SET_TALK_SIZE?",
+   "source": "script patterns",
+   "status": "guessed"
+  },
+  "8D": {
+   "desc": "8D xx in NPC INIT next to 8C. Probably a collision/talk mode.",
+   "name": "op8D",
+   "source": "script patterns",
+   "status": "unknown"
+  },
+  "8E": {
+   "desc": "8E 01 in many INITs (objects and NPCs).",
+   "name": "op8E",
+   "source": "script patterns",
+   "status": "unknown"
+  },
+  "93": {
+   "desc": "93 01 / 93 00: lying/knocked-down state on/off (party fall in the Viper lab ends with 93 00).",
+   "name": "KNOCKED_DOWN",
+   "source": "project testing",
+   "status": "guessed"
+  },
+  "94": {
+   "desc": "94 char 80 LL HH: jump if that character isn't in the party.",
+   "name": "IF_CHARACTER_NOT_IN_PARTY",
+   "source": "project testing",
+   "status": "known"
+  },
+  "96": {
+   "desc": "Recruit a character.",
+   "name": "ADD_TO_ROSTER",
+   "source": "project testing",
+   "status": "known"
+  },
+  "9B": {
+   "desc": "Handler only calls sound code.",
+   "name": "SOUND_CALL",
+   "source": "handler disassembly",
+   "status": "guessed"
+  },
+  "9C": {
+   "desc": "Sound call with a 4-letter name (handler only calls sound code).",
+   "name": "SOUND_BY_NAME",
+   "source": "handler disassembly",
+   "status": "guessed"
+  },
+  "A1": {
+   "desc": "A1 entity R G B: colour of an entity (with FE45 effects).",
+   "name": "CHARACTER_RGB",
+   "source": "project testing",
+   "status": "guessed"
+  },
+  "A5": {
+   "desc": "Writes only the current actor.",
+   "name": "opA5",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "A8": {
+   "desc": "A8 01 n 80: fade out over n frames; A8 00 n 80: fade in.",
+   "name": "FADE",
+   "source": "project testing",
+   "status": "known"
+  },
+  "A9": {
+   "desc": "A9 entity anim 80: play an animation on another entity.",
+   "name": "PLAY_ANIMATION_ON",
+   "source": "project testing",
+   "status": "known"
+  },
+  "AA": {
+   "desc": "Rotate an object on an axis (statues). Machinery: never skip.",
+   "name": "SET_AXIS_ROTATION",
+   "source": "project testing",
+   "status": "guessed"
+  },
+  "B2": {
+   "desc": "B2 01 xx 80 (4 bytes) / B2 00 (2): party lineup override on/off.",
+   "name": "LINEUP_OVERRIDE",
+   "source": "runtime length",
+   "status": "known"
+  },
+  "B6": {
+   "desc": "Takes a 4-letter name like 9C (e.g. \"kemu\").",
+   "name": "EFFECT_BY_NAME?",
+   "source": "script patterns",
+   "status": "guessed"
+  },
+  "BB": {
+   "desc": "Give an item.",
+   "name": "RECEIVE_ITEM",
+   "source": "project testing",
+   "status": "known"
+  },
+  "C0": {
+   "desc": "C0 entity: release a loaded animation. Must balance C1, or a later party screen resets the game.",
+   "name": "RELEASE_ANIMATION",
+   "source": "project testing",
+   "status": "known"
+  },
+  "C1": {
+   "desc": "Load an animation set for an entity (pair with C0).",
+   "name": "LOAD_ANIMATION",
+   "source": "project testing",
+   "status": "known"
+  },
+  "C2": {
+   "desc": "Actor colour and room colour (0x800E0010).",
+   "name": "SET_COLOUR",
+   "source": "handler disassembly",
+   "status": "guessed"
+  },
+  "C4": {
+   "desc": "Wait for an entity's animation.",
+   "name": "WAIT_ANIMATION",
+   "source": "project testing",
+   "status": "known"
+  },
+  "C5": {
+   "desc": "Adds an entry to the room animation table at 0x800E5638.",
+   "name": "ROOM_ANIM_ADD",
+   "source": "handler disassembly",
+   "status": "guessed"
+  },
+  "C9": {
+   "desc": "Start a battle; result in var[0032].",
+   "name": "BATTLE",
+   "source": "project testing",
+   "status": "known"
+  },
+  "CA": {
+   "desc": "Interpreter yield.",
+   "name": "YIELD",
+   "source": "handler disassembly",
+   "status": "guessed"
+  },
+  "CC": {
+   "desc": "CC entity after 33/31 turns: probably waits for that entity to finish turning.",
+   "name": "WAIT_TURN?",
+   "source": "script patterns",
+   "status": "guessed"
+  },
+  "CE": {
+   "desc": "CE value LL HH: used to hide objects once the story is past a point (Harle hides after story 48).",
+   "name": "if SCENARIO_FLAG > value jump?",
+   "source": "script patterns",
+   "status": "guessed"
+  },
+  "D3": {
+   "desc": "Sound call with a 4-letter name.",
+   "name": "SOUND_BY_NAME_2",
+   "source": "handler disassembly",
+   "status": "guessed"
+  },
+  "D4": {
+   "desc": "Start an FMV (table 2).",
+   "name": "PLAY_MOVIE_2",
+   "source": "project testing",
+   "status": "known"
+  },
+  "D6": {
+   "desc": "Writes only the current actor.",
+   "name": "opD6",
+   "source": "handler disassembly",
+   "status": "unknown"
+  },
+  "D9": {
+   "desc": "Set a party slot's model (disguises).",
+   "name": "SETUP_CHARACTER_MODEL",
+   "source": "project testing",
+   "status": "known"
+  },
+  "DC": {
+   "desc": "Room to go to after the movie.",
+   "name": "SET_ROOM_AFTER_MOVIE",
+   "source": "handler",
+   "status": "known"
+  },
+  "E0": {
+   "desc": "Show a message.",
+   "name": "DIALOG",
+   "source": "project testing",
+   "status": "known"
+  },
+  "E1": {
+   "desc": "The message before it is a choice box; answer in var[0004].",
+   "name": "CHOICE",
+   "source": "project testing",
+   "status": "known"
+  },
+  "E2": {
+   "desc": "Wait for the player to close the box.",
+   "name": "WAIT_DIALOG",
+   "source": "project testing",
+   "status": "known"
+  },
+  "E3": {
+   "desc": "Message with a speaker.",
+   "name": "CHARACTER_DIALOG",
+   "source": "project testing",
+   "status": "known"
+  },
+  "E4": {
+   "desc": "Writes global state; dialog-related (appears before a choice).",
+   "name": "opE4",
+   "source": "handler disassembly",
+   "status": "unknown"
+  }
+ }
+}

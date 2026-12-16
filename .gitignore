@@ -7,3 +7,4 @@ build/
 *.7z*
 __pycache__/
 csr_text_log.txt
+csr/editor/config.json

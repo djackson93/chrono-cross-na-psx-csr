@@ -218,3 +218,30 @@ DISABLED = {
     842: {0x07AD},   # map 158 elevator (entity 8 s6): keep its original descent, sounds and lighting
     # example: 434: {0x0218},
 }
+
+
+# ---------------------------------------------------------------------------
+# Patches made with the scene editor (python -m csr.editor) live in
+# csr/editor_patches.json and are merged in here, so the editor never has to
+# rewrite this file. Same meaning as above; offsets are hex strings.
+#   {"hand": {"863": [["011D", "<orig hex>", "<new hex>", "note"]]},
+#    "disabled": {"842": ["07AD"]}, "untouched": {"830": [4]}, "off_rooms": [818]}
+def _merge_editor_patches():
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'editor_patches.json')
+    if not os.path.exists(path):
+        return
+    ed = json.load(open(path))
+    for f, lst in ed.get('hand', {}).items():
+        cur = HAND.setdefault(int(f), [])
+        mine = {int(o, 16) for o, *_ in lst}
+        cur[:] = [x for x in cur if x[0] not in mine]      # an editor patch replaces a hand patch at the same offset
+        cur.extend((int(o, 16), a, b, 'editor: ' + n) for o, a, b, n in lst)
+    for f, offs in ed.get('disabled', {}).items():
+        DISABLED.setdefault(int(f), set()).update(int(o, 16) for o in offs)
+    for f, ents in ed.get('untouched', {}).items():
+        UNTOUCHED.setdefault(int(f), set()).update(ents)
+    OFF_ROOMS.update(ed.get('off_rooms', []))
+
+
+_merge_editor_patches()

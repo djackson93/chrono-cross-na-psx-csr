@@ -108,6 +108,42 @@ def pretty(code, p):
         if op == 0x88: return 'PLAY_SONG(%s)' % val(u16(code, p + 1))
         if op == 0x7B: return 'ADD_CHARACTER_TO_PARTY(%s)' % val(u16(code, p + 1))
         if op == 0x96: return 'ADD_CHARACTER_TO_ROSTER(%s)' % val(u16(code, p + 1))
+        s16 = lambda q: (lambda v: v - 0x10000 if v & 0x8000 else v)(u16(code, q))
+        if op == 0x25: return 'TELEPORT(x=%d, z=%d)' % (s16(p + 1), s16(p + 3))
+        if op == 0x26: return 'TELEPORT(x=%d, y=%d, z=%d)' % (s16(p + 1), s16(p + 3), s16(p + 5))
+        if op in (0x42, 0x43):
+            if code[p + 1] == 1: return 'WAIT_FOR_WALK'
+            return 'WALK_TO(x=%d, z=%d)' % (s16(p + 2), s16(p + 4))
+        if op in (0x3F, 0x40):
+            if code[p + 1] == 1: return 'WAIT_FOR_WALK'
+            return 'WALK_TO(x=%d, y=%d, z=%d)' % (s16(p + 2), s16(p + 4), s16(p + 6))
+        if op == 0x30: return 'FACE(%s)' % (hex(u16(code, p + 1) & 0x7FFF) if code[p + 2] & 0x80 else val(u16(code, p + 1)))
+        if op == 0x36: return '%s(entity %02X)' % ('SHOW' if code[p + 1] else 'HIDE', code[p + 2])
+        if op == 0x41: return 'SET_MOVEMENT_SPEED(%s)' % val(u16(code, p + 1))
+        if op == 0x3C: return 'SET_ANIMATION(%s)' % val(u16(code, p + 1))
+        if op == 0xA8: return '%s(%s frames)' % ('FADE_OUT' if code[p + 1] else 'FADE_IN', val(u16(code, p + 2)))
+        if op == 0xA9: return 'PLAY_ANIMATION(entity %02X, anim %s)' % (code[p + 1], val(u16(code, p + 2)))
+        if op == 0xC0: return 'RELEASE_ANIMATION(entity %02X)' % code[p + 1]
+        if op == 0xC4: return 'WAIT_ANIMATION(entity %02X)' % code[p + 1]
+        if op == 0x2B: return 'ENABLE_CONTROLS'
+        if op == 0x2C: return 'DISABLE_CONTROLS'
+        if op == 0x3B: return 'STOP_SCRIPT_EXEC'
+        if op == 0x00: return 'STOP'
+        if op == 0x0D: return 'RETURN'
+        if op == 0x0C: return 'NOP'
+        if op == 0x85: return 'WAIT_PARTY_SPLIT'
+        if op == 0x86: return 'PARTY_REGROUP(%d)' % code[p + 1]
+        if op == 0x94: return 'if character %s not in party jump %04X' % (val(u16(code, p + 1)), u16(code, p + 3))
+        if op == 0x15: return 'var[%04X] |= %s' % (u16(code, p + 1), val(u16(code, p + 3)))
+        if op == 0x13: return 'var[%04X] += %s' % (u16(code, p + 1), val(u16(code, p + 3)))
+        if op == 0x14: return 'var[%04X] -= %s' % (u16(code, p + 1), val(u16(code, p + 3)))
+        if op == 0x17: return 'var[%04X]++' % u16(code, p + 1)
+        if op == 0x18: return 'var[%04X]--' % u16(code, p + 1)
+        if op == 0x5E and code[p + 1] == 1: return 'CAMERA_BACK_TO_PLAYER / WAIT'
+        if op == 0x5E: return 'CAMERA_TO_ACTOR(%s frames)' % val(u16(code, p + 2))
+        if op == 0x5D and code[p + 1] == 1: return 'WAIT_CAMERA'
+        if op == 0xFE and code[p + 1] == 0x1D: return 'MUSIC_VOLUME(to %s over %s frames)' % (val(u16(code, p + 4)), val(u16(code, p + 2)))
+        if op == 0xB2: return 'LINEUP_OVERRIDE_%s' % ('ON' if code[p + 1] else 'OFF')
         if op in (0x07, 0x08, 0x09):
             return '%s(entity %02X, script %d)' % ({7: 'RUN_ENTITY_SCRIPT_ASYNC', 8: 'RUN_ENTITY_SCRIPT_UNKMODE', 9: 'RUN_ENTITY_SCRIPT_BLOCKING'}[op], code[p + 1], code[p + 2] & 0x1F)
     except IndexError:

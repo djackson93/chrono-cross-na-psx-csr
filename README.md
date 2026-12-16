@@ -24,6 +24,16 @@ included; the tools read your disc.
 The disc must be the USA release as a raw `.bin` (2352-byte sectors). Disc 2
 is not done yet.
 
+## Scene editor
+
+```
+python -m csr.editor --disc1 "path/to/Chrono Cross (Disc 1).bin" --lua-dir "path/to/your/Lua folder"
+```
+
+Opens in your browser: browse every room's scripts with the dialogue
+shown, skip / remove / teleport with one click, see what each change would
+affect, build and send to BizHawk. See [docs/EDITOR.md](docs/EDITOR.md).
+
 ## Building it yourself
 
 Needs Python 3.9+ and nothing else.
@@ -41,6 +51,9 @@ for in-emulator testing and `event_skips.csv` (one line per cutscene skip).
 | Path | What it is |
 |---|---|
 | `csr/` | The tools (Python package). Start with `patches.py` and `hand_patches.py`. |
+| `csr/editor/` | The scene editor (`python -m csr.editor`). |
+| `csr/editor_patches.json` | Patches made in the editor (merged with hand_patches.py by the build). |
+| `csr/knowledge.json` | What is known about each opcode (known / guessed / unknown). |
 | `csr/hand_patches.py` | **The file to edit by hand**: hand-made skips and switches to turn off one skip. |
 | `csr/opcodes.json` | Opcode names and lengths for the field-script language. |
 | `lua/cc_csr.lua` | BizHawk script: applies the same patches live and logs any text that gets through. |
@@ -57,6 +70,8 @@ then **[docs/PATCHING-GUIDE.md](docs/PATCHING-GUIDE.md)** to patch a scene
 yourself.
 
 - [docs/PATCHING-GUIDE.md](docs/PATCHING-GUIDE.md): the full method for shortening a scene safely, every pitfall found so far, worked examples.
+- [docs/EDITOR.md](docs/EDITOR.md): the scene editor.
+- [docs/CONTRIBUTING-FINDINGS.md](docs/CONTRIBUTING-FINDINGS.md): how to share an opcode or anything else you work out.
 - [docs/BRIDGE.md](docs/BRIDGE.md): driving BizHawk from scripts to test and compare against the original.
 - [docs/PROGRESS.md](docs/PROGRESS.md): what is done, room by room, and what is left alone on purpose.
 - [docs/HOW-PATCHES-WORK.md](docs/HOW-PATCHES-WORK.md): the three kinds of patch and the safety rules.
@@ -81,9 +96,8 @@ the file formats: [Chrono Compendium](https://chronocompendium.com).
 ## Roadmap
 
 1. Splits 2-7 (disc 1), then disc 2.
-2. Scene editor (in the spirit of Hades Workshop for FFIX): browse a room's
-   characters and scripts with text inline, select instructions and apply
-   "jump past", "teleport to where this walk ends" or "NOP", preview live in
-   BizHawk through the bridge, export to `hand_patches.py` / the disc.
+2. Scene editor: first version done (docs/EDITOR.md). Next: facing helper
+   (compute the rotation a walk ends with), "place character here" from the
+   BizHawk position, testing straight from a savestate taken in the room.
 3. Text editing (needs re-encoding and size handling for the compressed
    script and message files).

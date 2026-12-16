@@ -17,11 +17,13 @@ text; skip everything else; scenes start visibly and land on their end state.
 python -m csr.build --disc1 D1.bin --out build --no-disc        # Lua table + CSV (seconds)
 python -m csr.build --disc1 D1.bin --out build                  # + disc, .ppf, patcher (milestones only)
 python -m csr.decompile --disc1 D1.bin --file F --range A-B     # read a script
+python -m csr.editor --disc1 D1.bin --lua-dir LUA           # scene editor in the browser
 python -m csr.bridge_poke --disc1 D1.bin --state S --slot N --id I --out cmd.txt [--orig]
 ```
 
 `file = 368 + 3 × map`. Hand patches: `csr/hand_patches.py` (`HAND`,
-`DISABLED`, `UNTOUCHED`, `OFF_ROOMS`). Generator: `csr/events.py`.
+`DISABLED`, `UNTOUCHED`, `OFF_ROOMS`) + `csr/editor_patches.json` (editor).
+Generator: `csr/events.py`. Opcode knowledge: `csr/knowledge.json`.
 
 ## RAM (PS1 addresses)
 
