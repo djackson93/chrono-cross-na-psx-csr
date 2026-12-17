@@ -27,6 +27,7 @@ CSR = os.path.dirname(HERE)
 REPO = os.path.dirname(CSR)
 CONFIG = os.path.join(HERE, 'config.json')
 EDITS = os.path.join(CSR, 'editor_patches.json')
+LABELS = os.path.join(CSR, 'labels.json')     # shared who's-who: entity + script labels
 GITHUB = 'https://github.com/djackson93/chrono-cross-na-psx-csr'
 PICS = os.path.join(HERE, 'room_pics')      # screenshots of rooms (local only, not in git)
 BGS = os.path.join(HERE, 'backgrounds')     # backgrounds rendered from the disc (local only, not in git)
@@ -53,6 +54,42 @@ def room_bg(mp):
     return path
 
 
+def save_label(body):
+    """Set (or clear, with an empty name) an entity's label and its scripts' labels."""
+    fid, e = str(int(body['file'])), int(body['entity'])
+    lab = labels_load()
+    room = lab.setdefault('rooms', {}).setdefault(fid, {})
+    ents, scr = room.setdefault('entities', {}), room.setdefault('scripts', {})
+    name = (body.get('name') or '').strip()
+    if name:
+        ents[str(e)] = {'name': name, 'status': body.get('status') if body.get('status') in ('confirmed', 'guessed') else 'guessed',
+                        'note': (body.get('note') or '').strip()}
+    else:
+        ents.pop(str(e), None)
+    for slot, v in (body.get('scripts') or {}).items():
+        key = '%d.%d' % (e, int(slot))
+        n = (v.get('name') or '').strip()
+        if n:
+            note = v['note'] if 'note' in v else scr.get(key, {}).get('note', '')
+            scr[key] = {'name': n, 'note': (note or '').strip()}
+        else:
+            scr.pop(key, None)
+    for k in ('entities', 'scripts'):
+        if not room[k]:
+            del room[k]
+    if not room:
+        del lab['rooms'][fid]
+    labels_save(lab)
+    for r in STATE['rooms']:
+        if r['file'] == int(fid):
+            r['labels'] = label_text(int(fid))
+    return {'ok': True}
+
+
+LOCKED_MSG = ('Room file %d is locked: it passed a play-test, so the build uses its tested patches and '
+              'ignores changes. To change it: python -m csr.lock --unlock FILE, then rebuild and re-test.')
+
+
 def _safe_bg(mp):
     try:
         return room_bg(mp) is not None
@@ -60,7 +97,7 @@ def _safe_bg(mp):
         return False
 
 
-from .. import knowledge, msgtext
+from .. import knowledge, locks, msgtext
 from ..disc import Disc
 from ..script import RoomScript, length, pretty, u16
 from ..sszl import decompress
@@ -86,6 +123,33 @@ LASTING_FE = {0x4A: 'naming screen', 0x5B: 'party screen', 0x1D: 'music volume'}
 # ---------------------------------------------------------------- helpers
 def cfg_save():
     json.dump(STATE['cfg'], open(CONFIG, 'w'), indent=1)
+
+
+def labels_load():
+    if os.path.exists(LABELS):
+        try:
+            return json.load(open(LABELS, encoding='utf-8'))
+        except ValueError:
+            pass
+    return {'rooms': {}}
+
+
+def labels_save(lab):
+    # one line per field, sorted: keeps merges between people simple
+    with open(LABELS, 'w', encoding='utf-8') as f:
+        json.dump(lab, f, indent=1, sort_keys=True, ensure_ascii=False)
+        f.write('\n')
+
+
+def room_labels(fid):
+    return labels_load().get('rooms', {}).get(str(fid), {})
+
+
+def label_text(fid):
+    """All label names of a room in one string, for the room search."""
+    r = room_labels(fid)
+    return ' '.join([e.get('name', '') for e in r.get('entities', {}).values()] +
+                    [x.get('name', '') for x in r.get('scripts', {}).values()])
 
 
 def edits_load():
@@ -138,7 +202,7 @@ def scan_rooms():
                 if i['status'] == 'unknown':
                     key = ('FE ' if i['table'] == 'fe' else '') + i['op']
                     unk[key] = unk.get(key, 0) + 1
-        out.append({'map': m, 'file': fid, 'entities': rs.ne, 'name': names.get(str(fid), '')})
+        out.append({'map': m, 'file': fid, 'entities': rs.ne, 'name': names.get(str(fid), ''), 'labels': label_text(fid)})
         STATE['scan'] = m / 1300.0
     with LOCK:
         STATE['rooms'] = out
@@ -237,17 +301,23 @@ def room_view(fid):
             lines.append(it)
             p += n
     ents = []
+    rl = room_labels(fid)
     for e, t in enumerate(rs.tabs):
+        lab = rl.get('entities', {}).get(str(e), {})
         ents.append({'id': e, 'object': e in room.object_entities, 'pc': e in room.pc_entities,
+                     'label': lab.get('name', ''), 'label_status': lab.get('status', ''), 'label_note': lab.get('note', ''),
                      'untouched': e in hand_patches.UNTOUCHED.get(fid, set()),
                      'slots': [{'slot': s, 'name': SLOTS[s] if s < 4 else 'script %d' % s,
-                                'help': SLOT_HELP[s] if s < 4 else 'started by other scripts (07/09)', 'off': p}
+                                'help': SLOT_HELP[s] if s < 4 else 'started by other scripts (07/09)', 'off': p,
+                                'label': rl.get('scripts', {}).get('%d.%d' % (e, s), {}).get('name', ''),
+                                'label_note': rl.get('scripts', {}).get('%d.%d' % (e, s), {}).get('note', '')}
                                for s, p in enumerate(t) if p]})
     v = {'file': fid, 'map': (fid - 368) // 3, 'entities': ents, 'lines': lines, 'patches': plist,
          'disabled': sorted(hand_patches.DISABLED.get(fid, set())), 'off': fid in hand_patches.OFF_ROOMS,
          'name': ed.get('room_names', {}).get(str(fid), ''),
          'pic': os.path.exists(os.path.join(PICS, '%d.png' % ((fid - 368) // 3))),
-         'bg': _safe_bg((fid - 368) // 3)}
+         'bg': _safe_bg((fid - 368) // 3),
+         'locked': locks.locked_rooms().get(fid)}
     STATE['cache'][fid] = v
     return v
 
@@ -487,6 +557,8 @@ class H(BaseHTTPRequestHandler):
             if p == '/api/propose':
                 return self.send(proposal(int(body['file']), body['kind'], int(body['start']), int(body['end'])))
             if p == '/api/save_patch':
+                if int(body['file']) in locks.locked_rooms():
+                    return self.send({'error': LOCKED_MSG % int(body['file'])})
                 fid, off = int(body['file']), int(body['off'])
                 _, _, data = room_files(fid)
                 code = RoomScript(data).code
@@ -504,11 +576,16 @@ class H(BaseHTTPRequestHandler):
                 edits_save(ed)
                 return self.send({'ok': True})
             if p == '/api/delete_patch':
+                if int(body['file']) in locks.locked_rooms():
+                    return self.send({'error': LOCKED_MSG % int(body['file'])})
                 fid, off = str(int(body['file'])), int(body['off'])
                 ed = edits_load()
                 ed.get('hand', {})[fid] = [x for x in ed.get('hand', {}).get(fid, []) if int(x[0], 16) != off]
                 edits_save(ed)
                 return self.send({'ok': True})
+            if p == '/api/toggle' and body.get('what') != 'name':
+                if int(body['file']) in locks.locked_rooms():
+                    return self.send({'error': LOCKED_MSG % int(body['file'])})
             if p == '/api/toggle':
                 fid = str(int(body['file']))
                 ed = edits_load()
@@ -533,6 +610,8 @@ class H(BaseHTTPRequestHandler):
                             r['name'] = body.get('name', '')
                 edits_save(ed)
                 return self.send({'ok': True})
+            if p == '/api/label':
+                return self.send(save_label(body))
             if p == '/api/roompic/capture':
                 return self.send(capture_room(int(body['file'])))
             if p == '/api/build':

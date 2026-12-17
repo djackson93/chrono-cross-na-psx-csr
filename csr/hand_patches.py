@@ -172,10 +172,22 @@ HAND = {
     # loading (sound/disc wait). This keeps Serge's walk to the door, the camera
     # and FE22 (sound volume) like the earlier build that worked, and skips only
     # the waits and the heartbeat loop.
+    # Dream arrival (map 26): each party member's UPDATE drops them from the sky,
+    # kneels in pose 132 and fades in (Dakota: 'Kid kneeling down before the
+    # 2nd FMV'). Character animation only, so it goes; the end state is kept.
     446: [
         (0x0345, '2d0a80', '014904', 'Kid scene: skip to B2 00 (restores the party lineup), then the regroup'),
         (0x04C1, '2d1e80', '01c404', 'teleporter: skip 30-frame wait'),
         (0x04DA, '2d7880', '015805', 'teleporter: skip heartbeats, go to the (skipped) FMV'),
+        (0x0095, '5ffbbf00fbbf012d3c8047013d01018048fb0204040406042602040404983a202d1e803400fe0ffb008a3f0002040404d007203f0134013f00020404040000203f013400d3656c763325020404040000803c8480c60043810580c600448106802d1480020004800043120159170004a1fb0004000400042d008001f800fe4500fb93002d3c80fe0ffb50803d01038047003c01802d0880c0fb',
+         '5ffbbf00fbbf0147013d01018048fb0204040406043400fe0ffb008ad3656c76332502040404000080c60043810580c600448106803400100004800040a1fb000400040004fe4500fb9300fe0ffb50803d01038047003c01802d0880c0fb0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c',
+         'dream arrival, party slot 1 (Serge): no sky drop, kneel (pose 132), fade-in loop or waits - straight to the spot from op48, colour var = 128 + one CHARACTER_RGB, final flags/walk anim, pose 1, release; the sound commands stay: D3/9C el.., and the C6 sounds of Serge on channels 5/6, which replace the beam loop map 23 starts on those channels (without them it played forever)'),
+        (0x0198, 'bf00fbbf012d3c8047013d01018048fb0a040c040e04260a040c04983a202d28803400fe0ffb008a3f000a040c04d007203f0134013f000a040c040000203f013400250a040c040000803c84802d0a80020804800043020259170804a1fb0804080408042d008001e801fe4500fb93002d3c80fe0ffb50803d01038047003c01802d0880c0fb',
+         'bf00fbbf0147013d01018048fb0a040c040e043400fe0ffb008a250a040c040000803400100804800040a1fb080408040804fe4500fb9300fe0ffb50803d01038047003c01802d0880c0fb0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c',
+         'dream arrival, party slot 2: no sky drop, kneel (pose 132), fade-in loop or waits - straight to the spot from op48, colour var = 128 + one CHARACTER_RGB, final flags/walk anim, pose 1, release; the sound commands stay: D3/9C el.., and the C6 sounds of Serge on channels 5/6, which replace the beam loop map 23 starts on those channels (without them it played forever)'),
+        (0x0260, 'bf00fbbf012d3c8047013d01018048fb1204140416042612041404983a202d32803400fe0ffb008a3f0012041404d007203f0134013f00120414040000203f01340025120414040000803c84809c656c30319c656c30329c656c3033021004800043d60259171004a1fb1004100410042d008001bc02fe4500fb93002d3c80fe0ffb50803d01038047003c01802d0880c0fb',
+         'bf00fbbf0147013d01018048fb1204140416043400fe0ffb008a25120414040000809c656c30319c656c30329c656c30333400101004800040a1fb100410041004fe4500fb9300fe0ffb50803d01038047003c01802d0880c0fb0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c',
+         'dream arrival, party slot 3 (Kid; its end still sets var[0418], which starts the Kid scene): no sky drop, kneel (pose 132), fade-in loop or waits - straight to the spot from op48, colour var = 128 + one CHARACTER_RGB, final flags/walk anim, pose 1, release; the sound commands stay: D3/9C el.., and the C6 sounds of Serge on channels 5/6, which replace the beam loop map 23 starts on those channels (without them it played forever)'),
     ],
     # Radius event, Arni (map 29): talk to Serge's mom -> straight to the
     # Radius fight -> rename + party screens as normal -> SCENARIO_FLAG 116.

@@ -40,12 +40,12 @@ def movie_patches(rs):
     return out
 
 
-def text_patches(rs):
+def text_patches(rs, msgs=None):
     """Plain text boxes: DIALOG (E0) or CHARACTER_DIALOG (E3) immediately
     followed by WAIT_DIALOG (E2). Choice boxes have E1 in between and are kept,
     and so is the text right before/after an item or money give (events.item_text)."""
     code = rs.code; out = []
-    keep = item_text(code, list(rs.segments()))
+    keep = item_text(code, list(rs.segments()), msgs)
     # Prompt rule (for now): text in a touch script (an entity's script 3,
     # started by walking into something - e.g. the "jump down?" box at a
     # cliff) is kept, unless that script is a story scene. Text you get by
@@ -83,10 +83,10 @@ def walk_check(new_hex):
     (5D/5E with literal duration 0) step 2 bytes further than their length."""
     from .events import camera_duration
     n = bytes.fromhex(new_hex); pos = 0
-    ends_in_jump = len(n) >= 3 and n[-3] == 0x01
+    # Walk it exactly as the game does. A JUMP may only be the last instruction;
+    # anything else must end exactly on the last byte. (The old "third-last byte
+    # is 01, so it ends in a JUMP" guess misfired on endings like 3C 01 80 00.)
     while pos < len(n):
-        if ends_in_jump and pos > len(n) - 3:
-            return 'steps past the final JUMP (+%d, JUMP at +%d)' % (pos, len(n) - 3)
         step = length(n, pos)
         if step <= 0: return 'unknown instruction %02X at +%d' % (n[pos], pos)
         if n[pos] in (0x5D, 0x5E) and pos + 1 < len(n) and n[pos + 1] == 0x00 \
@@ -95,8 +95,6 @@ def walk_check(new_hex):
         if n[pos] == 0x01:
             return None if pos + 3 == len(n) else 'JUMP before the end (+%d)' % pos
         pos += step
-    if ends_in_jump:
-        return 'never reaches the final JUMP'
     return None if pos == len(n) else 'runs past the end (+%d of %d)' % (pos, len(n))
 
 
@@ -163,7 +161,7 @@ def room_patches(fid, data, msgs=None):
             end = max(end, n[-2] | n[-1] << 8)
         return off, end
     hspans = [span(h['off'], h['new']) for h in hand]
-    _, gen, _ = gen_room(rs)
+    _, gen, _ = gen_room(rs, msgs=msgs)
     gen = [x for x in gen if x['off'] not in disabled
            and not any(x['off'] < b and a < max(x['K'], x['off'] + len(bytes.fromhex(x['new'])))
                        for a, b in hspans)]
@@ -188,7 +186,7 @@ def room_patches(fid, data, msgs=None):
                              '(recruitment rule, see csr/events.py KEEP)'
                              % (fid, e['off'], ', '.join('%04X' % k for k in hit)))
     spans = [(e['off'], e['off'] + len(bytes.fromhex(e['new']))) for e in events]
-    text = [(p, l) for p, l in text_patches(rs)
+    text = [(p, l) for p, l in text_patches(rs, msgs)
             if p not in disabled and not any(a < p + l + 1 and p < b for a, b in spans)]
     if keep_ents:
         text = [(p, l) for p, l in text if room.entity_at(p) not in keep_ents]

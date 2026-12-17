@@ -74,8 +74,28 @@ def leads_to_exit(room, seg, j):
 GIVES = {0xBB, 0xBD}
 GIVE_GAP = {0x62, 0x9E, 0x9F, 0x3A, 0x2D} | SOUNDS
 
-def item_text(code, segs):
+# Item notice rule: a box whose message starts with control code 1C (item
+# name) or 1B is the game's "received X" notice. Some items are given by a
+# story bit, not BB/BD (Lizard Rock, map 50/52/54: the Komodo scale box after
+# the pup fight), so these boxes are kept and skips stop on them too.
+NOTICE_CODES = (0x1B, 0x1C)
+
+def notice_text(code, segs, msgs):
+    if not msgs:
+        return set()
+    from . import msgtext
+    _, M = msgtext.messages(msgs)
     keep = set()
+    for seg in segs:
+        for p in seg:
+            if code[p] == 0xE0:
+                m = code[p + 1] | code[p + 2] << 8
+                if m < len(M) and M[m][:1] and M[m][0] in NOTICE_CODES:
+                    keep.add(p)
+    return keep
+
+def item_text(code, segs, msgs=None):
+    keep = notice_text(code, segs, msgs)
     for seg in segs:
         for i, p in enumerate(seg):
             if code[p] not in GIVES: continue
@@ -117,6 +137,10 @@ REPLAY_FE = {0x22, 0x1D}
 # loaded animation. A skip that jumped over it left Glenn's animation loaded
 # (Termina) and the party screen (FE5B) later reset the game to the title.
 # So the last C0 per character in a skipped stretch is replayed.
+# The original always switches the pose back first (3C SET_ANIMATION, often a
+# short 2D wait, then C0). Releasing while the special pose is still the active
+# one never finishes: Leena froze on the Arni pier (map 37, after the choice)
+# on the patched disc. So a replayed C0 brings the 3C (+ wait) right before it.
 REPLAY = {0x88, 0x36, 0x80, 0x81, 0xA8, 0x75, 0x35, 0x5D, 0x5E, 0xC0}
 
 # Character rule (Lizard Rock push in map 50: the rock's walks and final
@@ -154,7 +178,7 @@ def jump_target(code, p):
     return None
 
 class Room:
-    def __init__(self, script):
+    def __init__(self, script, msgs=None):
         rs = script if isinstance(script, RoomScript) else RoomScript(script)
         self.ne, self.base, self.code, self.tabs = rs.ne, rs.base, rs.code, rs.tabs
         ptrs = sorted(set(p for t in self.tabs for p in t if p))
@@ -184,7 +208,7 @@ class Room:
             q = starts[k + 1][0] if k + 1 < len(starts) else len(self.code)
             self.owner_ranges.append((p, q, e))
         self._localcache = {}
-        self.keep_text = item_text(self.code, self.segs)
+        self.keep_text = item_text(self.code, self.segs, msgs)
         self._party_cache = {}
         self.no_compact = set()     # called scripts that must not be shortened
         self.compact_runs = set()   # RUN instructions accepted because their script can be shortened
@@ -213,6 +237,32 @@ class Room:
             moves_bg = any(self.code[q] in (0xAA, 0x80, 0x81, 0x75) for q in mine)
             if static or moves_bg: out.append(e)
         return out
+
+    def non_characters(self):
+        """Entities that never act like a character: not a party member, never
+        speaks (E3) or gets an animation played on it (A9), and its own scripts
+        have no dialogue, face, animation load or character pose (3C other than
+        0), and has a model (SETUP_NPC). Doors, lifts, cages, effects. Object rule (Dakota: the
+        pillar, stairs, statue - and the dream elevator doors - stay original):
+        their scripts are never shortened."""
+        if not hasattr(self, '_nonchar'):
+            c = self.code
+            speakers = {c[q + 1] for q in self.ins if c[q] == 0xE3}
+            targets = {c[q + 1] for q in self.ins if c[q] == 0xA9}
+            out = set()
+            for e in range(self.ne):
+                if e in self.pc_entities or e in speakers or e in targets: continue
+                mine = [q for q in self.ins if self.entity_at_fast(q) == e]
+                if not mine: continue
+                if any(c[q] in (0x9E, 0xE0, 0xE3, 0xA9, 0xC1, 0xBF) for q in mine): continue
+                if any(c[q] == 0x3C and c[q + 1] != 0 for q in mine): continue
+                # something you can see: it sets up a model (0F SETUP_NPC). A
+                # camera controller has none (Cape Howl entity 13, a pan) and
+                # stays a normal scene script.
+                if not any(c[q] == 0x0F for q in mine): continue
+                out.add(e)
+            self._nonchar = out
+        return self._nonchar
 
     def entity_at_fast(self, p):
         if not hasattr(self, '_own'):
@@ -362,8 +412,11 @@ class Room:
         character setting, presentation replays, final animation), then STOP.
         Returns (original bytes, new bytes) or None if it can't be done safely:
         branches/calls/var writes, walks we can't convert, kept text, a script
-        the engine starts by itself (index 0-3), or a jump into its middle."""
+        the engine starts by itself (index 0-3), or a jump into its middle.
+        Never for an object (see non_characters): its movement plays as in the
+        original (map 22 elevator doors popped open/shut when compacted)."""
         if T in self.no_compact: return None
+        if self.entity_at_fast(T) in self.non_characters(): return None
         ids = self.script_ids(T)
         if not ids or any(si < 4 for e, si in ids) or any(e in self.pc_entities for e, si in ids):
             return None
@@ -450,6 +503,28 @@ def instant_camera(code, p):
     return bytes(b) + CAMERA_PAD
 
 
+def _prev_ins(room, p):
+    for q in range(p - 1, max(-1, p - 12), -1):
+        if q in room.ins and q + room.ins[q] == p:
+            return q
+    return None
+
+
+def pose_before_release(room, p):
+    """The pose change (and its wait of up to 8 frames) directly before a C0
+    release, as the original does it; b'' if the C0 has none. The pose change
+    is the character's own 3C SET_ANIMATION, or an A9 PLAY_ANIMATION aimed at
+    the character being released (Cape Howl, map 62: A9 04 01 80, wait 8, C0 04)."""
+    q = _prev_ins(room, p); wait = b''
+    if q is not None and room.code[q] == 0x2D and room.ins[q] == 3 and room.code[q + 1] <= 8:
+        wait = bytes(room.code[q:q + 3]); q = _prev_ins(room, q)
+    if q is None:
+        return b''
+    if room.code[q] == 0x3C or (room.code[q] == 0xA9 and room.code[q + 1] == room.code[p + 1]):
+        return bytes(room.code[q:q + room.ins[q]]) + wait
+    return b''
+
+
 def replay_bytes(room, rep):
     # keep the last of each kind, in order of last occurrence
     last = {}
@@ -475,6 +550,8 @@ def replay_bytes(room, rep):
     for k, p in sorted(last.items(), key=lambda kv: kv[1]):
         if room.code[p] in (0x42, 0x3F):
             out += room.walk_teleport(p); continue
+        if room.code[p] == 0xC0:
+            out += pose_before_release(room, p)
         out += room.code[p:p + room.ins[p]]
         if k == ('camera',):
             out = out[:len(out) - room.ins[p]] + instant_camera(room.code, p)
@@ -516,10 +593,10 @@ def starts_disabled(room, seg):
         if room.code[p] == 0x2B: return True
     return False
 
-def gen_room(script, min_frames=20):
+def gen_room(script, min_frames=20, msgs=None):
     """Wrapper: generate, then make sure every RUN of a shortened script is
     inside a skip; if not, don't shorten that script and generate again."""
-    room = Room(script)
+    room = Room(script, msgs)
     while True:      # ends: each round adds at least one script to no_compact
         room.compact_runs = set()
         room_, patches, notes = _gen_room(room, min_frames)

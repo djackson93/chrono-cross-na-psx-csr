@@ -16,6 +16,7 @@ from .sszl import decompress, compress
 from .edcecc import fix_mode2_form1
 from .script import RoomScript
 from . import patches as P
+from . import locks
 from . import msgtext
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,10 +63,7 @@ def write_lua_table(rooms, plan, path):
             sent = (rp['events'][0]['off'], rp['events'][0]['expect'])
         else:
             continue
-        trims = []
-        if rooms[fid].get('msgs'):
-            from .events import Room
-            trims = msgtext.choice_trims(Room(rs), rooms[fid]['msgs'], P.UNTOUCHED.get(fid, ()))
+        trims = msg_trims(rooms, fid)
         mt = ','.join('{%d,"%s","%s"}' % (m, o.hex(), n.hex()) for m, o, n in trims)
         ev = ','.join('{%d,"%s","%s"}' % (e['off'], e['expect'], e['new']) for e in rp['events'])
         patched = RoomScript(P.apply(data, rp)[0]).code
@@ -97,22 +95,63 @@ def crc32_file(path):
     return c & 0xFFFFFFFF
 
 
+_LOCKS = {}      # filled by main(): room file -> locked entry (csr/locked.json)
+
+
+def msg_trims(rooms, fid, current=False):
+    """Choice messages trimmed to their question page (cc_csr.lua does this in RAM).
+    A locked room keeps its locked trims unless current=True."""
+    if fid in _LOCKS and not current:
+        return locks.as_trims(_LOCKS[fid])
+    return _rule_trims(rooms, fid)
+
+
+def _rule_trims(rooms, fid):
+    if not rooms[fid].get('msgs'):
+        return []
+    from .events import Room
+    return msgtext.choice_trims(Room(RoomScript(rooms[fid]['script'])), rooms[fid]['msgs'], P.UNTOUCHED.get(fid, ()))
+
+
+def trimmed_section(sec, trims):
+    """Message section with the trims written in place (same size), and how many applied."""
+    out = bytearray(sec); offs, _ = msgtext.messages(sec); n = 0
+    for m, o, nw in trims:
+        at = offs[m]
+        if bytes(out[at:at + len(o)]) == o and len(nw) <= len(o):
+            out[at:at + len(nw)] = nw; n += 1
+    return bytes(out), n
+
+
+def _replace_sub(full, offs, k, new_data, what, fid):
+    orig = bytes(full[offs[k]:offs[k + 1]])
+    comp = compress(new_data, orig[8:12])
+    if len(comp) > len(orig):
+        raise SystemExit('room file %d: recompressed %s is larger than the original slot' % (fid, what))
+    full[offs[k]:offs[k + 1]] = comp + b'\0' * (len(orig) - len(comp))
+
+
 def build_disc(disc, rooms, plan, out_bin):
     shutil.copyfile(disc.path, out_bin)
-    out = open(out_bin, 'r+b'); changed = 0; expected = {}; counts = {'events': 0, 'text': 0, 'mismatch': 0}
+    out = open(out_bin, 'r+b'); changed = 0; expected = {}
+    counts = {'events': 0, 'text': 0, 'mismatch': 0, 'choices': 0}
     for fid in sorted(plan):
         r = rooms[fid]
         new_script, c = P.apply(r['script'], plan[fid])
-        for k in counts: counts[k] += c[k]
-        if new_script == r['script']:
+        for k in c: counts[k] += c[k]
+        new_msgs, nm = (None, 0)
+        trims = msg_trims(rooms, fid)
+        if trims:
+            new_msgs, nm = trimmed_section(r['msgs'], trims)
+            counts['choices'] += nm
+        if new_script == r['script'] and not nm:
             continue
         full = bytearray(r['archive']); offs = r['offs']
-        orig = bytes(full[offs[3]:offs[4]])
-        comp = compress(new_script, orig[8:12])
-        if len(comp) > len(orig):
-            raise SystemExit('room file %d: recompressed script is larger than the original slot' % fid)
-        full[offs[3]:offs[4]] = comp + b'\0' * (len(orig) - len(comp))
-        expected[fid] = new_script
+        if new_script != r['script']:
+            _replace_sub(full, offs, 3, new_script, 'script', fid)
+        if nm:
+            _replace_sub(full, offs, 8, new_msgs, 'message text', fid)
+        expected[fid] = (new_script, new_msgs if nm else None)
         lba, nsec = disc.file_extent(fid)
         for s in range(nsec):
             chunk = bytes(full[s * 2048:(s + 1) * 2048])
@@ -128,7 +167,12 @@ def build_disc(disc, rooms, plan, out_bin):
 def verify_disc(out_bin, expected):
     d = Disc(out_bin); bad = 0
     for fid, full, offs in d.room_archives():
-        if fid in expected and decompress(full[offs[3]:offs[4]]) != expected[fid]:
+        if fid not in expected:
+            continue
+        scr, msgs = expected[fid]
+        if decompress(full[offs[3]:offs[4]]) != scr:
+            bad += 1
+        elif msgs is not None and decompress(full[offs[8]:offs[9]]) != msgs:
             bad += 1
     return bad
 
@@ -174,6 +218,28 @@ def write_patcher(configs, path):
     open(path, 'w').write(tpl.replace('__CFG__', cfg))
 
 
+def write_changes(rooms, plan, out):
+    """CHANGES.txt: rooms whose patches differ from the previous build in this folder."""
+    path = os.path.join(out, 'room_digests.json')
+    old = json.load(open(path)) if os.path.exists(path) else None
+    new = {str(fid): locks.digest(locks.snapshot(plan[fid], msg_trims(rooms, fid))) for fid in plan}
+    lines = []
+    if old is None:
+        lines.append('(first build in this folder - nothing to compare with)')
+    else:
+        for fid in sorted(set(old) | set(new), key=int):
+            if old.get(fid) != new.get(fid):
+                state = 'added' if fid not in old else 'removed' if fid not in new else 'changed'
+                lines.append('map %4d  room file %4s  %s%s' % (map_id(int(fid)), fid, state,
+                                                              '  (LOCKED)' if int(fid) in _LOCKS else ''))
+    with open(os.path.join(out, 'CHANGES.txt'), 'w') as f:
+        f.write('Rooms whose patches changed since the previous build (re-test these):\n\n')
+        f.write('\n'.join(lines or ['(no changes)']) + '\n')
+    json.dump(new, open(path, 'w'), indent=0, sort_keys=True)
+    if old is not None:
+        print('  %d room(s) changed since the previous build - see CHANGES.txt' % len(lines))
+
+
 def main():
     ap = argparse.ArgumentParser(description='Build the Chrono Cross CSR patch from your own disc image.')
     ap.add_argument('--disc1', required=True, help='Chrono Cross (USA) disc 1 .bin (2352-byte sectors)')
@@ -190,6 +256,27 @@ def main():
         rp = P.room_patches(fid, rooms[fid]['script'], rooms[fid].get('msgs'))
         if rp:
             plan[fid] = rp
+    # Locked rooms (csr/locked.json): use the tested bytes, report what the
+    # current rules would change instead of changing it.
+    _LOCKS.clear(); _LOCKS.update(locks.locked_rooms())
+    drift_lines = []
+    for fid, entry in sorted(_LOCKS.items()):
+        if fid in plan:
+            cur = locks.snapshot(plan[fid], msg_trims(rooms, fid, current=True))
+            d = locks.drift(entry, cur)
+            if d:
+                drift_lines.append('map %d (room file %d, locked %s):' % (entry.get('map', map_id(fid)), fid, entry.get('locked', '?')))
+                drift_lines += ['    ' + x for x in d]
+        plan[fid] = locks.as_plan(entry)
+    print('%d rooms locked (tested patches used as-is)' % len(_LOCKS))
+    with open(os.path.join(a.out, 'LOCKED-DRIFT.txt'), 'w') as f:
+        f.write('Locked rooms where the current rules would make different patches.\n'
+                'Nothing here was applied. To take a change: python -m csr.lock --unlock FILE, rebuild, re-test, lock again.\n\n')
+        f.write('\n'.join(drift_lines) + '\n' if drift_lines else '(none)\n')
+    if drift_lines:
+        print('  %d locked room(s) differ from the current rules - see LOCKED-DRIFT.txt (not applied)'
+              % sum(1 for x in drift_lines if not x.startswith(' ')))
+    write_changes(rooms, plan, a.out)
     n_ev = sum(len(p['events']) for p in plan.values()); n_tx = sum(len(p['text']) for p in plan.values())
     print('%d rooms, %d cutscene/movie patches, %d text boxes' % (len(plan), n_ev, n_tx))
     write_lua_table(rooms, plan, os.path.join(a.out, 'cc_csr_table.lua'))
@@ -202,7 +289,7 @@ def main():
     print('building patched disc...')
     expected, changed, counts = build_disc(disc, rooms, plan, out_bin)
     open(os.path.join(a.out, name + '.cue'), 'w').write('FILE "%s.bin" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n' % name)
-    print('  applied %(events)d cutscene/movie patches, %(text)d text boxes, %(mismatch)d mismatches' % counts)
+    print('  applied %(events)d cutscene/movie patches, %(text)d text boxes, %(choices)d choice messages trimmed, %(mismatch)d mismatches' % counts)
     print('  %d rooms changed, %d sectors rewritten' % (len(expected), changed))
     bad = verify_disc(out_bin, expected)
     print('  verify: %d rooms read back wrong' % bad)

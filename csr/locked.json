@@ -1,0 +1,12611 @@
+{
+ "_about": "Rooms that passed a play-test. The build uses these exact patches for them. How it works and how to unlock: see csr/locks.py.",
+ "rooms": {
+  "1124": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 252,
+   "text": [],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "1127": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 253,
+   "text": [],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "392": {
+   "events": [
+    {
+     "expect": "d4018008827f",
+     "new": "0c0c0c0c0c0c",
+     "note": "movie 1 removed",
+     "off": 203
+    },
+    {
+     "expect": "d4008008827f",
+     "new": "0c0c0c0c0c0c",
+     "note": "movie 0 removed",
+     "off": 212
+    },
+    {
+     "expect": "d4018008827f",
+     "new": "0c0c0c0c0c0c",
+     "note": "movie 1 removed",
+     "off": 248
+    },
+    {
+     "expect": "d4018008827f",
+     "new": "0c0c0c0c0c0c",
+     "note": "movie 1 removed",
+     "off": 316
+    },
+    {
+     "expect": "d4008008827f",
+     "new": "0c0c0c0c0c0c",
+     "note": "movie 0 removed",
+     "off": 325
+    },
+    {
+     "expect": "dc16800080d4028008827f",
+     "new": "5a168000800c0c0c0c0c0c",
+     "note": "movie 2 -> SET_NEXT_ROOM",
+     "off": 836
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 8,
+   "text": [],
+   "trims": [],
+   "why": "ISO run 2026-12-17 (build DE3F2D61)"
+  },
+  "434": {
+   "events": [
+    {
+     "expect": "c600018000802d5a80c60002800080",
+     "new": "c60001800080c60002800080012b02",
+     "note": "cutscene 021C->022B (90 frames)",
+     "off": 540
+    },
+    {
+     "expect": "2d0a80c60003800080",
+     "new": "c60003800080014c02",
+     "note": "cutscene 0240->024C (20 frames)",
+     "off": 576
+    },
+    {
+     "expect": "629680c8800080008000",
+     "new": "c100800081c10101e302",
+     "note": "cutscene 026A->02E3 (15 frames)",
+     "off": 618
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 22,
+   "text": [
+    [
+     629,
+     5
+    ],
+    [
+     635,
+     5
+    ],
+    [
+     676,
+     5
+    ],
+    [
+     693,
+     5
+    ],
+    [
+     722,
+     5
+    ],
+    [
+     1732,
+     4
+    ],
+    [
+     1747,
+     4
+    ],
+    [
+     1866,
+     4
+    ],
+    [
+     2440,
+     4
+    ],
+    [
+     2537,
+     4
+    ],
+    [
+     2634,
+     4
+    ],
+    [
+     2737,
+     4
+    ],
+    [
+     2924,
+     4
+    ],
+    [
+     2983,
+     4
+    ],
+    [
+     3042,
+     4
+    ],
+    [
+     3211,
+     4
+    ],
+    [
+     3288,
+     4
+    ],
+    [
+     3365,
+     4
+    ],
+    [
+     3539,
+     4
+    ],
+    [
+     3627,
+     4
+    ],
+    [
+     3715,
+     4
+    ],
+    [
+     4043,
+     4
+    ],
+    [
+     4183,
+     4
+    ],
+    [
+     4200,
+     4
+    ],
+    [
+     4394,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 (build DE3F2D61)"
+  },
+  "437": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 23,
+   "text": [
+    [
+     1614,
+     4
+    ],
+    [
+     1629,
+     4
+    ],
+    [
+     1748,
+     4
+    ],
+    [
+     2322,
+     4
+    ],
+    [
+     2419,
+     4
+    ],
+    [
+     2516,
+     4
+    ],
+    [
+     2619,
+     4
+    ],
+    [
+     2806,
+     4
+    ],
+    [
+     2865,
+     4
+    ],
+    [
+     2924,
+     4
+    ],
+    [
+     3093,
+     4
+    ],
+    [
+     3170,
+     4
+    ],
+    [
+     3247,
+     4
+    ],
+    [
+     3421,
+     4
+    ],
+    [
+     3509,
+     4
+    ],
+    [
+     3597,
+     4
+    ],
+    [
+     3925,
+     4
+    ],
+    [
+     4065,
+     4
+    ],
+    [
+     4082,
+     4
+    ],
+    [
+     4276,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 (build DE3F2D61)"
+  },
+  "440": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 24,
+   "text": [
+    [
+     552,
+     4
+    ],
+    [
+     567,
+     4
+    ],
+    [
+     686,
+     4
+    ],
+    [
+     1260,
+     4
+    ],
+    [
+     1357,
+     4
+    ],
+    [
+     1454,
+     4
+    ],
+    [
+     1557,
+     4
+    ],
+    [
+     1744,
+     4
+    ],
+    [
+     1803,
+     4
+    ],
+    [
+     1862,
+     4
+    ],
+    [
+     2031,
+     4
+    ],
+    [
+     2108,
+     4
+    ],
+    [
+     2185,
+     4
+    ],
+    [
+     2359,
+     4
+    ],
+    [
+     2447,
+     4
+    ],
+    [
+     2535,
+     4
+    ],
+    [
+     2863,
+     4
+    ],
+    [
+     3003,
+     4
+    ],
+    [
+     3020,
+     4
+    ],
+    [
+     3214,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 (build DE3F2D61)"
+  },
+  "443": {
+   "events": [
+    {
+     "expect": "3180d88a3181d88a31fdd88acc",
+     "new": "c081c0fd5e0000800c0c015e01",
+     "note": "cutscene 00F3->015E (76 frames)",
+     "off": 243
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 25,
+   "text": [
+    [
+     289,
+     5
+    ],
+    [
+     305,
+     5
+    ],
+    [
+     916,
+     4
+    ],
+    [
+     931,
+     4
+    ],
+    [
+     1050,
+     4
+    ],
+    [
+     1624,
+     4
+    ],
+    [
+     1721,
+     4
+    ],
+    [
+     1818,
+     4
+    ],
+    [
+     1921,
+     4
+    ],
+    [
+     2108,
+     4
+    ],
+    [
+     2167,
+     4
+    ],
+    [
+     2226,
+     4
+    ],
+    [
+     2395,
+     4
+    ],
+    [
+     2472,
+     4
+    ],
+    [
+     2549,
+     4
+    ],
+    [
+     2723,
+     4
+    ],
+    [
+     2811,
+     4
+    ],
+    [
+     2899,
+     4
+    ],
+    [
+     3227,
+     4
+    ],
+    [
+     3367,
+     4
+    ],
+    [
+     3384,
+     4
+    ],
+    [
+     3578,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 (build DE3F2D61)"
+  },
+  "446": {
+   "events": [
+    {
+     "expect": "2d0a80",
+     "new": "014904",
+     "note": "Kid scene: skip to B2 00 (restores the party lineup), then the regroup",
+     "off": 837
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01c404",
+     "note": "teleporter: skip 30-frame wait",
+     "off": 1217
+    },
+    {
+     "expect": "2d7880",
+     "new": "015805",
+     "note": "teleporter: skip heartbeats, go to the (skipped) FMV",
+     "off": 1242
+    },
+    {
+     "expect": "5ffbbf00fbbf012d3c8047013d01018048fb0204040406042602040404983a202d1e803400fe0ffb008a3f0002040404d007203f0134013f00020404040000203f013400d3656c763325020404040000803c8480c60043810580c600448106802d1480020004800043120159170004a1fb0004000400042d008001f800fe4500fb93002d3c80fe0ffb50803d01038047003c01802d0880c0fb",
+     "new": "5ffbbf00fbbf0147013d01018048fb0204040406043400fe0ffb008ad3656c76332502040404000080c60043810580c600448106803400100004800040a1fb000400040004fe4500fb9300fe0ffb50803d01038047003c01802d0880c0fb0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "dream arrival, party slot 1 (Serge): no sky drop, kneel (pose 132), fade-in loop or waits - straight to the spot from op48, colour var = 128 + one CHARACTER_RGB, final flags/walk anim, pose 1, release; the sound commands stay: D3/9C el.., and the C6 sounds of Serge on channels 5/6, which replace the beam loop map 23 starts on those channels (without them it played forever)",
+     "off": 149
+    },
+    {
+     "expect": "bf00fbbf012d3c8047013d01018048fb0a040c040e04260a040c04983a202d28803400fe0ffb008a3f000a040c04d007203f0134013f000a040c040000203f013400250a040c040000803c84802d0a80020804800043020259170804a1fb0804080408042d008001e801fe4500fb93002d3c80fe0ffb50803d01038047003c01802d0880c0fb",
+     "new": "bf00fbbf0147013d01018048fb0a040c040e043400fe0ffb008a250a040c040000803400100804800040a1fb080408040804fe4500fb9300fe0ffb50803d01038047003c01802d0880c0fb0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "dream arrival, party slot 2: no sky drop, kneel (pose 132), fade-in loop or waits - straight to the spot from op48, colour var = 128 + one CHARACTER_RGB, final flags/walk anim, pose 1, release; the sound commands stay: D3/9C el.., and the C6 sounds of Serge on channels 5/6, which replace the beam loop map 23 starts on those channels (without them it played forever)",
+     "off": 408
+    },
+    {
+     "expect": "bf00fbbf012d3c8047013d01018048fb1204140416042612041404983a202d32803400fe0ffb008a3f0012041404d007203f0134013f00120414040000203f01340025120414040000803c84809c656c30319c656c30329c656c3033021004800043d60259171004a1fb1004100410042d008001bc02fe4500fb93002d3c80fe0ffb50803d01038047003c01802d0880c0fb",
+     "new": "bf00fbbf0147013d01018048fb1204140416043400fe0ffb008a25120414040000809c656c30319c656c30329c656c30333400101004800040a1fb100410041004fe4500fb9300fe0ffb50803d01038047003c01802d0880c0fb0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "dream arrival, party slot 3 (Kid; its end still sets var[0418], which starts the Kid scene): no sky drop, kneel (pose 132), fade-in loop or waits - straight to the spot from op48, colour var = 128 + one CHARACTER_RGB, final flags/walk anim, pose 1, release; the sound commands stay: D3/9C el.., and the C6 sounds of Serge on channels 5/6, which replace the beam loop map 23 starts on those channels (without them it played forever)",
+     "off": 608
+    },
+    {
+     "expect": "7e03807f",
+     "new": "0c0c0c0c",
+     "note": "movie 3 removed",
+     "off": 1368
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 26,
+   "text": [
+    [
+     857,
+     5
+    ],
+    [
+     880,
+     5
+    ],
+    [
+     917,
+     5
+    ],
+    [
+     954,
+     5
+    ],
+    [
+     982,
+     5
+    ],
+    [
+     1002,
+     5
+    ],
+    [
+     1047,
+     5
+    ],
+    [
+     1446,
+     4
+    ],
+    [
+     1576,
+     4
+    ],
+    [
+     1591,
+     4
+    ],
+    [
+     1710,
+     4
+    ],
+    [
+     2284,
+     4
+    ],
+    [
+     2381,
+     4
+    ],
+    [
+     2478,
+     4
+    ],
+    [
+     2581,
+     4
+    ],
+    [
+     2768,
+     4
+    ],
+    [
+     2827,
+     4
+    ],
+    [
+     2886,
+     4
+    ],
+    [
+     3055,
+     4
+    ],
+    [
+     3132,
+     4
+    ],
+    [
+     3209,
+     4
+    ],
+    [
+     3383,
+     4
+    ],
+    [
+     3471,
+     4
+    ],
+    [
+     3559,
+     4
+    ],
+    [
+     3887,
+     4
+    ],
+    [
+     4027,
+     4
+    ],
+    [
+     4044,
+     4
+    ],
+    [
+     4238,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "449": {
+   "events": [
+    {
+     "expect": "9e1680",
+     "new": "019900",
+     "note": "cutscene 0093->0099 (60 frames)",
+     "off": 147
+    },
+    {
+     "expect": "2d7880",
+     "new": "01a200",
+     "note": "cutscene 009F->00A2 (120 frames)",
+     "off": 159
+    },
+    {
+     "expect": "620080",
+     "new": "01b900",
+     "note": "cutscene 00A5->00B9 (30 frames)",
+     "off": 165
+    },
+    {
+     "expect": "2d2880",
+     "new": "01c500",
+     "note": "cutscene 00BC->00C5 (40 frames)",
+     "off": 188
+    },
+    {
+     "expect": "2d1480",
+     "new": "01e600",
+     "note": "cutscene 00E3->00E6 (20 frames)",
+     "off": 227
+    },
+    {
+     "expect": "09016e",
+     "new": "016203",
+     "note": "cutscene 035C->0362 (30 frames)",
+     "off": 860
+    },
+    {
+     "expect": "e2090a",
+     "new": "017503",
+     "note": "cutscene 0371->0375 (20 frames)",
+     "off": 881
+    },
+    {
+     "expect": "2d1e80",
+     "new": "019903",
+     "note": "cutscene 0396->0399 (30 frames)",
+     "off": 918
+    },
+    {
+     "expect": "2e80e0",
+     "new": "010304",
+     "note": "cutscene 03E9->0403 (20 frames)",
+     "off": 1001
+    },
+    {
+     "expect": "2d1480",
+     "new": "010904",
+     "note": "cutscene 0406->0409 (20 frames)",
+     "off": 1030
+    },
+    {
+     "expect": "2e962d",
+     "new": "011c04",
+     "note": "cutscene 040C->041C (20 frames)",
+     "off": 1036
+    },
+    {
+     "expect": "2d1e802e80",
+     "new": "470001fb05",
+     "note": "cutscene 05E3->05FB (70 frames)",
+     "off": 1507
+    },
+    {
+     "expect": "339608",
+     "new": "011106",
+     "note": "cutscene 060B->0611 (30 frames)",
+     "off": 1547
+    },
+    {
+     "expect": "3c0180",
+     "new": "012a06",
+     "note": "cutscene 061D->062A (20 frames)",
+     "off": 1565
+    },
+    {
+     "expect": "2d0a80",
+     "new": "01c906",
+     "note": "cutscene 06A9->06C9 (20 frames)",
+     "off": 1705
+    },
+    {
+     "expect": "e02200",
+     "new": "01fd06",
+     "note": "cutscene 06D8->06FD (60 frames)",
+     "off": 1752
+    },
+    {
+     "expect": "e0270000e2",
+     "new": "4700017707",
+     "note": "cutscene 0758->0777 (50 frames)",
+     "off": 1880
+    },
+    {
+     "expect": "2e012d",
+     "new": "011308",
+     "note": "cutscene 07F8->0813 (90 frames)",
+     "off": 2040
+    },
+    {
+     "expect": "2d1e80",
+     "new": "012108",
+     "note": "cutscene 081E->0821 (30 frames)",
+     "off": 2078
+    },
+    {
+     "expect": "339680",
+     "new": "012c08",
+     "note": "cutscene 0826->082C (20 frames)",
+     "off": 2086
+    },
+    {
+     "expect": "e3962e",
+     "new": "013f08",
+     "note": "cutscene 082F->083F (30 frames)",
+     "off": 2095
+    },
+    {
+     "expect": "3c0180",
+     "new": "01f408",
+     "note": "cutscene 08E1->08F4 (20 frames)",
+     "off": 2273
+    },
+    {
+     "expect": "2e012d",
+     "new": "012109",
+     "note": "cutscene 0904->0921 (30 frames)",
+     "off": 2308
+    },
+    {
+     "expect": "2e012d",
+     "new": "015509",
+     "note": "cutscene 094B->0955 (30 frames)",
+     "off": 2379
+    },
+    {
+     "expect": "2e012d",
+     "new": "018609",
+     "note": "cutscene 097C->0986 (30 frames)",
+     "off": 2428
+    },
+    {
+     "expect": "2e012d",
+     "new": "01c809",
+     "note": "cutscene 09BE->09C8 (30 frames)",
+     "off": 2494
+    },
+    {
+     "expect": "2e012d",
+     "new": "01eb09",
+     "note": "cutscene 09E1->09EB (30 frames)",
+     "off": 2529
+    },
+    {
+     "expect": "2d1e808e01",
+     "new": "8e0101d20b",
+     "note": "cutscene 0BCD->0BD2 (30 frames)",
+     "off": 3021
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01000c",
+     "note": "cutscene 0BD8->0C00 (70 frames)",
+     "off": 3032
+    },
+    {
+     "expect": "2e013c",
+     "new": "011a0d",
+     "note": "cutscene 0D07->0D1A (20 frames)",
+     "off": 3335
+    },
+    {
+     "expect": "e05a00",
+     "new": "01350d",
+     "note": "cutscene 0D20->0D35 (40 frames)",
+     "off": 3360
+    },
+    {
+     "expect": "300088",
+     "new": "016b0d",
+     "note": "cutscene 0D44->0D6B (40 frames)",
+     "off": 3396
+    },
+    {
+     "expect": "e05f00",
+     "new": "01930d",
+     "note": "cutscene 0D76->0D93 (60 frames)",
+     "off": 3446
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01b00d",
+     "note": "cutscene 0DAD->0DB0 (30 frames)",
+     "off": 3501
+    },
+    {
+     "expect": "2d5080090d64",
+     "new": "090d6401580f",
+     "note": "cutscene 0F52->0F58 (80 frames)",
+     "off": 3922
+    },
+    {
+     "expect": "33990f",
+     "new": "01830f",
+     "note": "cutscene 0F69->0F83 (120 frames)",
+     "off": 3945
+    },
+    {
+     "expect": "620080",
+     "new": "019d0f",
+     "note": "cutscene 0F8F->0F9D (20 frames)",
+     "off": 3983
+    },
+    {
+     "expect": "2d2880",
+     "new": "01b70f",
+     "note": "cutscene 0FB4->0FB7 (40 frames)",
+     "off": 4020
+    },
+    {
+     "expect": "090e67",
+     "new": "01c30f",
+     "note": "cutscene 0FBD->0FC3 (70 frames)",
+     "off": 4029
+    },
+    {
+     "expect": "e2c6001b8105802d1e",
+     "new": "c6001b81058001df0f",
+     "note": "cutscene 0FD2->0FDF (30 frames)",
+     "off": 4050
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01e40f",
+     "note": "cutscene 0FE1->0FE4 (30 frames)",
+     "off": 4065
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01eb0f",
+     "note": "cutscene 0FE8->0FEB (30 frames)",
+     "off": 4072
+    },
+    {
+     "expect": "8e0100",
+     "new": "8e0100",
+     "note": "cutscene 0C77->0C77 (0 frames)",
+     "off": 3191
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 27,
+   "text": [
+    [
+     176,
+     5
+    ],
+    [
+     191,
+     5
+    ],
+    [
+     611,
+     4
+    ],
+    [
+     636,
+     4
+    ],
+    [
+     646,
+     4
+    ],
+    [
+     789,
+     4
+    ],
+    [
+     1016,
+     4
+    ],
+    [
+     1041,
+     4
+    ],
+    [
+     1083,
+     4
+    ],
+    [
+     1102,
+     4
+    ],
+    [
+     1122,
+     4
+    ],
+    [
+     1141,
+     4
+    ],
+    [
+     1152,
+     4
+    ],
+    [
+     1244,
+     4
+    ],
+    [
+     1252,
+     4
+    ],
+    [
+     1287,
+     4
+    ],
+    [
+     1333,
+     4
+    ],
+    [
+     1356,
+     4
+    ],
+    [
+     1470,
+     4
+    ],
+    [
+     1517,
+     4
+    ],
+    [
+     1534,
+     4
+    ],
+    [
+     1556,
+     5
+    ],
+    [
+     1573,
+     4
+    ],
+    [
+     1600,
+     4
+    ],
+    [
+     1616,
+     4
+    ],
+    [
+     1627,
+     4
+    ],
+    [
+     1638,
+     4
+    ],
+    [
+     1687,
+     4
+    ],
+    [
+     1724,
+     4
+    ],
+    [
+     1732,
+     4
+    ],
+    [
+     1770,
+     4
+    ],
+    [
+     1843,
+     4
+    ],
+    [
+     1889,
+     4
+    ],
+    [
+     1900,
+     4
+    ],
+    [
+     1931,
+     4
+    ],
+    [
+     2030,
+     4
+    ],
+    [
+     2045,
+     4
+    ],
+    [
+     2070,
+     4
+    ],
+    [
+     2106,
+     4
+    ],
+    [
+     2120,
+     4
+    ],
+    [
+     2148,
+     4
+    ],
+    [
+     2168,
+     4
+    ],
+    [
+     2179,
+     4
+    ],
+    [
+     2218,
+     4
+    ],
+    [
+     2237,
+     4
+    ],
+    [
+     2321,
+     4
+    ],
+    [
+     2329,
+     4
+    ],
+    [
+     2352,
+     4
+    ],
+    [
+     2368,
+     4
+    ],
+    [
+     2384,
+     4
+    ],
+    [
+     2403,
+     4
+    ],
+    [
+     2433,
+     4
+    ],
+    [
+     2447,
+     4
+    ],
+    [
+     2467,
+     4
+    ],
+    [
+     2483,
+     4
+    ],
+    [
+     2499,
+     4
+    ],
+    [
+     2518,
+     4
+    ],
+    [
+     2534,
+     4
+    ],
+    [
+     2587,
+     4
+    ],
+    [
+     2609,
+     4
+    ],
+    [
+     2637,
+     4
+    ],
+    [
+     2704,
+     4
+    ],
+    [
+     2724,
+     4
+    ],
+    [
+     2752,
+     4
+    ],
+    [
+     2798,
+     4
+    ],
+    [
+     2860,
+     4
+    ],
+    [
+     2877,
+     4
+    ],
+    [
+     2905,
+     4
+    ],
+    [
+     3001,
+     4
+    ],
+    [
+     3009,
+     4
+    ],
+    [
+     3055,
+     4
+    ],
+    [
+     3090,
+     4
+    ],
+    [
+     3109,
+     4
+    ],
+    [
+     3167,
+     4
+    ],
+    [
+     3258,
+     4
+    ],
+    [
+     3272,
+     4
+    ],
+    [
+     3311,
+     4
+    ],
+    [
+     3371,
+     4
+    ],
+    [
+     3402,
+     4
+    ],
+    [
+     3413,
+     4
+    ],
+    [
+     3457,
+     4
+    ],
+    [
+     3470,
+     4
+    ],
+    [
+     3569,
+     4
+    ],
+    [
+     3578,
+     4
+    ],
+    [
+     3603,
+     4
+    ],
+    [
+     3609,
+     4
+    ],
+    [
+     3620,
+     4
+    ],
+    [
+     3962,
+     5
+    ],
+    [
+     4662,
+     4
+    ],
+    [
+     4677,
+     4
+    ],
+    [
+     4796,
+     4
+    ],
+    [
+     5370,
+     4
+    ],
+    [
+     5467,
+     4
+    ],
+    [
+     5564,
+     4
+    ],
+    [
+     5667,
+     4
+    ],
+    [
+     5854,
+     4
+    ],
+    [
+     5913,
+     4
+    ],
+    [
+     5972,
+     4
+    ],
+    [
+     6141,
+     4
+    ],
+    [
+     6218,
+     4
+    ],
+    [
+     6295,
+     4
+    ],
+    [
+     6469,
+     4
+    ],
+    [
+     6557,
+     4
+    ],
+    [
+     6645,
+     4
+    ],
+    [
+     6973,
+     4
+    ],
+    [
+     7113,
+     4
+    ],
+    [
+     7130,
+     4
+    ],
+    [
+     7324,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "452": {
+   "events": [
+    {
+     "expect": "2d0a80",
+     "new": "01cd02",
+     "note": "cutscene 02AD->02CD (20 frames)",
+     "off": 685
+    },
+    {
+     "expect": "3c0180",
+     "new": "01f403",
+     "note": "cutscene 03BC->03F4 (20 frames)",
+     "off": 956
+    },
+    {
+     "expect": "2e012d",
+     "new": "012804",
+     "note": "cutscene 041E->0428 (30 frames)",
+     "off": 1054
+    },
+    {
+     "expect": "2e012d",
+     "new": "015904",
+     "note": "cutscene 044F->0459 (30 frames)",
+     "off": 1103
+    },
+    {
+     "expect": "2e013c",
+     "new": "015506",
+     "note": "cutscene 0642->0655 (20 frames)",
+     "off": 1602
+    },
+    {
+     "expect": "e39424",
+     "new": "017e06",
+     "note": "cutscene 066B->067E (50 frames)",
+     "off": 1643
+    },
+    {
+     "expect": "2d1e80",
+     "new": "018406",
+     "note": "cutscene 0681->0684 (30 frames)",
+     "off": 1665
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 28,
+   "text": [
+    [
+     424,
+     4
+    ],
+    [
+     435,
+     4
+    ],
+    [
+     517,
+     4
+    ],
+    [
+     553,
+     4
+    ],
+    [
+     627,
+     4
+    ],
+    [
+     638,
+     4
+    ],
+    [
+     649,
+     4
+    ],
+    [
+     704,
+     4
+    ],
+    [
+     712,
+     4
+    ],
+    [
+     731,
+     4
+    ],
+    [
+     818,
+     4
+    ],
+    [
+     826,
+     4
+    ],
+    [
+     852,
+     4
+    ],
+    [
+     900,
+     4
+    ],
+    [
+     908,
+     4
+    ],
+    [
+     991,
+     4
+    ],
+    [
+     999,
+     4
+    ],
+    [
+     1007,
+     4
+    ],
+    [
+     1027,
+     4
+    ],
+    [
+     1043,
+     4
+    ],
+    [
+     1059,
+     4
+    ],
+    [
+     1078,
+     4
+    ],
+    [
+     1108,
+     4
+    ],
+    [
+     1153,
+     4
+    ],
+    [
+     1189,
+     4
+    ],
+    [
+     1197,
+     4
+    ],
+    [
+     1269,
+     4
+    ],
+    [
+     1297,
+     4
+    ],
+    [
+     1326,
+     4
+    ],
+    [
+     1390,
+     4
+    ],
+    [
+     1418,
+     4
+    ],
+    [
+     1491,
+     4
+    ],
+    [
+     1581,
+     4
+    ],
+    [
+     1624,
+     4
+    ],
+    [
+     1657,
+     4
+    ],
+    [
+     1706,
+     4
+    ],
+    [
+     1731,
+     4
+    ],
+    [
+     1750,
+     4
+    ],
+    [
+     1761,
+     4
+    ],
+    [
+     2608,
+     4
+    ],
+    [
+     2623,
+     4
+    ],
+    [
+     2742,
+     4
+    ],
+    [
+     3316,
+     4
+    ],
+    [
+     3413,
+     4
+    ],
+    [
+     3510,
+     4
+    ],
+    [
+     3613,
+     4
+    ],
+    [
+     3800,
+     4
+    ],
+    [
+     3859,
+     4
+    ],
+    [
+     3918,
+     4
+    ],
+    [
+     4087,
+     4
+    ],
+    [
+     4164,
+     4
+    ],
+    [
+     4241,
+     4
+    ],
+    [
+     4415,
+     4
+    ],
+    [
+     4503,
+     4
+    ],
+    [
+     4591,
+     4
+    ],
+    [
+     4919,
+     4
+    ],
+    [
+     5059,
+     4
+    ],
+    [
+     5076,
+     4
+    ],
+    [
+     5270,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "455": {
+   "events": [
+    {
+     "expect": "2c3301052e80cb2d0a8086",
+     "new": "2c86008601fe6b00014605",
+     "note": "Radius: talk -> battle; keep DISABLE_CONTROLS, the party regroup (86) and FE6B 00, skip mom, flashback room 49, Radius entrance",
+     "off": 1151
+    },
+    {
+     "expect": "88ff80fe1d00800080881980fe1d00",
+     "new": "88ff80881780fe1d0080008001ca05",
+     "note": "Radius: skip post-fight scene; stop battle music, start song 23 like the real scene, then land on ADD_CHARACTER_TO_PARTY",
+     "off": 1392
+    },
+    {
+     "expect": "2d1e80fe1d1e8000802d3280880480",
+     "new": "fe1d1e800080880480360108013206",
+     "note": "Radius in party: skip waits + last dialogue; keep fade, PLAY_SONG(4), visibility -> SCENARIO_FLAG = 116",
+     "off": 1511
+    },
+    {
+     "expect": "2d1e80fe1d1e8000802d3280880480",
+     "new": "fe1d1e800080880480360108012f06",
+     "note": "Radius not in party: skip waits; keep fade, PLAY_SONG(4), visibility, his exit script",
+     "off": 1562
+    },
+    {
+     "expect": "3600082db480",
+     "new": "360008017400",
+     "note": "cutscene 004C->0074 (195 frames)",
+     "off": 76
+    },
+    {
+     "expect": "2d1e80",
+     "new": "015501",
+     "note": "cutscene 0152->0155 (30 frames)",
+     "off": 338
+    },
+    {
+     "expect": "2d50802e802d1e80e0020000e2c100041081c1013c81",
+     "new": "c100041081c101360008fe1d0a80008088178001e301",
+     "note": "cutscene 0181->01E3 (390 frames)",
+     "off": 385
+    },
+    {
+     "expect": "34018e012d1e80fe1d1e8000802d3280880480",
+     "new": "34018e01fe1d1e800080880480360108014102",
+     "note": "cutscene 020A->0241 (110 frames)",
+     "off": 522
+    },
+    {
+     "expect": "fe1d1e8000802d32808804802d32803601086200803c8000800080",
+     "new": "fe1d1e8000808804803601088e0125fb049fffc000803401017b02",
+     "note": "cutscene 0244->027B (140 frames)",
+     "off": 580
+    },
+    {
+     "expect": "2d1e80",
+     "new": "018b02",
+     "note": "cutscene 0288->028B (30 frames)",
+     "off": 648
+    },
+    {
+     "expect": "2d1e80",
+     "new": "016405",
+     "note": "cutscene 0561->0564 (30 frames)",
+     "off": 1377
+    },
+    {
+     "expect": "2d1e80",
+     "new": "014206",
+     "note": "cutscene 063F->0642 (30 frames)",
+     "off": 1599
+    },
+    {
+     "expect": "2d0180",
+     "new": "01eb06",
+     "note": "cutscene 06D4->06EB (31 frames)",
+     "off": 1748
+    },
+    {
+     "expect": "3c0480",
+     "new": "010507",
+     "note": "cutscene 06FA->0705 (20 frames)",
+     "off": 1786
+    },
+    {
+     "expect": "3c0480",
+     "new": "011b07",
+     "note": "cutscene 0710->071B (20 frames)",
+     "off": 1808
+    },
+    {
+     "expect": "340042003a039fffc0008042012e802d1e806200803c80008000800080e00a0000e2c100041081c101bf0004bf013c80802d1e80e00b0000e200",
+     "new": "3400253a039fffc00080c100041081c101bf0004bf013c80800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 0295->0295 (0 frames)",
+     "off": 661
+    },
+    {
+     "expect": "e00d0000e2c100041081c1013c81802d1e80e00e0000e23000842d1e80c100041081c1013c82802d3c80e00f0000e22e803c01802d3c80e0100000e200",
+     "new": "c100041081c1013c01800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 02DB->02DB (0 frames)",
+     "off": 731
+    },
+    {
+     "expect": "6200803c80008000800080e0110000e23000802d28808e014200fb049fffc000804201340100",
+     "new": "8e0125fb049fffc0008034010c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 0318->0318 (0 frames)",
+     "off": 792
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 29,
+   "text": [
+    [
+     93,
+     4
+    ],
+    [
+     306,
+     4
+    ],
+    [
+     411,
+     4
+    ],
+    [
+     435,
+     4
+    ],
+    [
+     448,
+     4
+    ],
+    [
+     459,
+     5
+    ],
+    [
+     568,
+     5
+    ],
+    [
+     609,
+     4
+    ],
+    [
+     725,
+     4
+    ],
+    [
+     1176,
+     4
+    ],
+    [
+     1190,
+     4
+    ],
+    [
+     1230,
+     4
+    ],
+    [
+     1280,
+     4
+    ],
+    [
+     1291,
+     4
+    ],
+    [
+     1341,
+     5
+    ],
+    [
+     1442,
+     5
+    ],
+    [
+     1553,
+     5
+    ],
+    [
+     1630,
+     4
+    ],
+    [
+     1653,
+     4
+    ],
+    [
+     1670,
+     4
+    ],
+    [
+     1678,
+     4
+    ],
+    [
+     1701,
+     4
+    ],
+    [
+     1727,
+     4
+    ],
+    [
+     1760,
+     4
+    ],
+    [
+     1792,
+     4
+    ],
+    [
+     1814,
+     4
+    ],
+    [
+     1842,
+     4
+    ],
+    [
+     1853,
+     4
+    ],
+    [
+     1905,
+     4
+    ],
+    [
+     2257,
+     5
+    ],
+    [
+     2379,
+     4
+    ],
+    [
+     2509,
+     4
+    ],
+    [
+     2524,
+     4
+    ],
+    [
+     2643,
+     4
+    ],
+    [
+     3217,
+     4
+    ],
+    [
+     3314,
+     4
+    ],
+    [
+     3411,
+     4
+    ],
+    [
+     3514,
+     4
+    ],
+    [
+     3701,
+     4
+    ],
+    [
+     3760,
+     4
+    ],
+    [
+     3819,
+     4
+    ],
+    [
+     3988,
+     4
+    ],
+    [
+     4065,
+     4
+    ],
+    [
+     4142,
+     4
+    ],
+    [
+     4316,
+     4
+    ],
+    [
+     4404,
+     4
+    ],
+    [
+     4492,
+     4
+    ],
+    [
+     4820,
+     4
+    ],
+    [
+     4960,
+     4
+    ],
+    [
+     4977,
+     4
+    ],
+    [
+     5171,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "458": {
+   "events": [
+    {
+     "expect": "0800652d3c806200803280008000800080e3040a0000e2080466090165860086012d0a80940c8058040284000010465204098068015504098c67015b040980682d0a800904672d1e80940c807d04028400001046770409806a017a04098c6901800409806a2d1e80cfff0080cffe0080cffd00800904682d1e8008086509046909046a2d1480",
+     "new": "8600860109806acfff0080cffe0080cffd008009086509046909046a0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c01a104",
+     "note": "Map 30 leave-my-house: after the man walks in: skip camera, talk and reactions; party regroup, CF x3, then (blocking) party split + Serge to final spot, man to his final spot -> end of scene",
+     "off": 1051
+    },
+    {
+     "expect": "2d148084e102dfff38020900b50235fffc648400849c8b000000852d2880cfff8080cffe8080cffd80803301043302043303042d328009016d00",
+     "new": "84e102dfff38020900b50235fffc648400849c8b00000085cfff8080cffe8080cffd808033010433020433030409016d0c0c0c0c0c0c0c0c0c00",
+     "note": "Map 30 leave-my-house: entity 8 script 5 (only run by this scene): party split + wait for it, CF, turns, Serge walk script - no waits",
+     "off": 1266
+    },
+    {
+     "expect": "42007302c0ffc00080420130008800",
+     "new": "257302c0ffc000803000883c048000",
+     "note": "Map 30 leave-my-house: party script 13 (only run by entity 8 script 5): Serge placed at the end of his walk",
+     "off": 427
+    },
+    {
+     "expect": "42005001bbffc000804201fe318000",
+     "new": "fe31800c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Map 30 leave-my-house: man script 9 (only run here): keep FE31, drop the walk (replaced by his final spot)",
+     "off": 676
+    },
+    {
+     "expect": "fe322d0a8042004cffa000c0008042013000823c05808e0000",
+     "new": "fe32254cffa000c000803000823c05808e000c0c0c0c0c0c00",
+     "note": "Map 30 leave-my-house: man script 10 (only run here): his final spot/facing/anim, 8E 00",
+     "off": 691
+    },
+    {
+     "expect": "2d2880",
+     "new": "01b904",
+     "note": "cutscene 04B6->04B9 (40 frames)",
+     "off": 1206
+    },
+    {
+     "expect": "62008032800080008000804200d00390ffc00080420100",
+     "new": "25d00390ffc000800c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 0278->0278 (0 frames)",
+     "off": 632
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 30,
+   "text": [
+    [
+     227,
+     4
+    ],
+    [
+     339,
+     4
+    ],
+    [
+     361,
+     4
+    ],
+    [
+     402,
+     4
+    ],
+    [
+     413,
+     4
+    ],
+    [
+     577,
+     4
+    ],
+    [
+     588,
+     4
+    ],
+    [
+     606,
+     4
+    ],
+    [
+     658,
+     4
+    ],
+    [
+     670,
+     4
+    ],
+    [
+     1363,
+     4
+    ],
+    [
+     1493,
+     4
+    ],
+    [
+     1508,
+     4
+    ],
+    [
+     1627,
+     4
+    ],
+    [
+     2201,
+     4
+    ],
+    [
+     2298,
+     4
+    ],
+    [
+     2395,
+     4
+    ],
+    [
+     2498,
+     4
+    ],
+    [
+     2685,
+     4
+    ],
+    [
+     2744,
+     4
+    ],
+    [
+     2803,
+     4
+    ],
+    [
+     2972,
+     4
+    ],
+    [
+     3049,
+     4
+    ],
+    [
+     3126,
+     4
+    ],
+    [
+     3300,
+     4
+    ],
+    [
+     3388,
+     4
+    ],
+    [
+     3476,
+     4
+    ],
+    [
+     3804,
+     4
+    ],
+    [
+     3944,
+     4
+    ],
+    [
+     3961,
+     4
+    ],
+    [
+     4155,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "461": {
+   "events": [
+    {
+     "expect": "2d01805d00000087000000e05d012d7880",
+     "new": "5d00000087000000e00c0c88048001a700",
+     "note": "cutscene 0062->00A7 (311 frames)",
+     "off": 98
+    },
+    {
+     "expect": "2dfa802d3c80080b670904652d5a",
+     "new": "5d000000daff0000e00c0c01c100",
+     "note": "cutscene 00B2->00C1 (400 frames)",
+     "off": 178
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01c700",
+     "note": "cutscene 00C4->00C7 (30 frames)",
+     "off": 196
+    },
+    {
+     "expect": "2d2880360109",
+     "new": "36010901df00",
+     "note": "cutscene 00D9->00DF (40 frames)",
+     "off": 217
+    },
+    {
+     "expect": "2d1480",
+     "new": "01f500",
+     "note": "cutscene 00F2->00F5 (20 frames)",
+     "off": 242
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 31,
+   "text": [
+    [
+     126,
+     4
+    ],
+    [
+     134,
+     4
+    ],
+    [
+     142,
+     4
+    ],
+    [
+     2137,
+     4
+    ],
+    [
+     2267,
+     4
+    ],
+    [
+     2282,
+     4
+    ],
+    [
+     2401,
+     4
+    ],
+    [
+     2975,
+     4
+    ],
+    [
+     3072,
+     4
+    ],
+    [
+     3169,
+     4
+    ],
+    [
+     3272,
+     4
+    ],
+    [
+     3459,
+     4
+    ],
+    [
+     3518,
+     4
+    ],
+    [
+     3577,
+     4
+    ],
+    [
+     3746,
+     4
+    ],
+    [
+     3823,
+     4
+    ],
+    [
+     3900,
+     4
+    ],
+    [
+     4074,
+     4
+    ],
+    [
+     4162,
+     4
+    ],
+    [
+     4250,
+     4
+    ],
+    [
+     4578,
+     4
+    ],
+    [
+     4718,
+     4
+    ],
+    [
+     4735,
+     4
+    ],
+    [
+     4929,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "464": {
+   "events": [
+    {
+     "expect": "2d148036010b883780fe1d7f8078802d508009026c3301022d288009026d2d1e8036000bfe1d0a8000802d14808816802d1e80",
+     "new": "09026c33010209026d36000bfe1d0a8000808816802d1e800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c01a107",
+     "note": "Map 32 wake-up: Leena+Poshul: recruits end poses, song 22 for rename",
+     "off": 1902
+    },
+    {
+     "expect": "2d1e800903733303012d14803301036200802880008000800080e38c170000e22d1480",
+     "new": "0903733303013301030c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c01da07",
+     "note": "Map 32 wake-up: between renames",
+     "off": 1975
+    },
+    {
+     "expect": "0903652d1e80fe1d1e8000802d328088378036010b2d1e801584000c0040016508",
+     "new": "090365fe1d1e80008088378036010b1584000c00400c0c0c0c0c0c0c0c0c016508",
+     "note": "Map 32 wake-up: after renames: music back to 55, var0084|=0C -> ending",
+     "off": 2032
+    },
+    {
+     "expect": "2d148036010b883780fe1d7f8078802d50800903703302032d0a803301032d28800903712d1e8036000bfe1d0a8000802d14808816802d1e80",
+     "new": "09037033020333010309037136000bfe1d0a8000808816802d1e800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c01c206",
+     "note": "Map 32 wake-up: one recruit: end pose, song 22 for rename",
+     "off": 1673
+    },
+    {
+     "expect": "2d1e80fe1d1e8000802d328088378036010b2d1e80",
+     "new": "fe1d1e80008088378036010b0c0c0c0c0c0c01ed06",
+     "note": "Map 32 wake-up: after rename: music back to 55 -> ending",
+     "off": 1752
+    },
+    {
+     "expect": "098167",
+     "new": "019d08",
+     "note": "Map 32 wake-up: ending - skip the talk and turns (rotations/anims only) to the Kid item check",
+     "off": 2149
+    },
+    {
+     "expect": "3381802d1e800981696200800080008000800090e3811d0008e23380812d1e80098165",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c01e108",
+     "note": "Map 32 wake-up: ending: skip Kid talk, keep item text + item",
+     "off": 2238
+    },
+    {
+     "expect": "fe5a01256b0143fec0008030008a2d048034002d46804200c800dafec0008042012d0a802e023c0480fe5a0000",
+     "new": "fe5a0125c800dafec0008034002e023c0480fe5a000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Map 32 wake-up: Poshul walk-in (entity 3 script 18) -> end state",
+     "off": 1219
+    },
+    {
+     "expect": "fe5a0125530191fec0008030008a2d048034002d3c80420061009dffc0008042014200d6ffbf01c00080420130008a00",
+     "new": "fe5a0125d6ffbf01c00080340030008a0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Map 32 wake-up: single recruit walk-in (entity 3 script 10) -> end state",
+     "off": 866
+    },
+    {
+     "expect": "fe5a01251e01c8fec0008030008a2d048034000803722d3c80420061009dffc0008042014200d6ffbf01c00080420130008a00",
+     "new": "fe5a0125d6ffbf01c00080340008037230008a0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Map 32 wake-up: Leena walk-in (entity 2 script 10) -> end state, no walk/wait",
+     "off": 557
+    },
+    {
+     "expect": "3000842d1e803c0480e0000000e200",
+     "new": "3000843c04800c0c0c0c0c0c0c0c00",
+     "note": "Map 32 wake-up: entity 2 script 12 end state",
+     "off": 674
+    },
+    {
+     "expect": "3c0180e0010000e2bf0002bf013c8280c4fb2d1e80e0020000e22e803c01802d1480bf0002bf013c8080c4fbe0030000e23c0480300c862d1e806200800080008000800880e0040000e22e803c01802d1e80bf0002bf013c8080c4fbe0050000e2fe5a0000",
+     "new": "300c86bf0002bf013c8080fe5a000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Map 32 wake-up: entity 2 script 13 end state",
+     "off": 689
+    },
+    {
+     "expect": "3000842d1e803c0480e00b0000e200",
+     "new": "3000843c04800c0c0c0c0c0c0c0c00",
+     "note": "Map 32 wake-up: entity 3 script 16 end state",
+     "off": 1103
+    },
+    {
+     "expect": "3c0180e00c0000e2bf0003bf013c8280c4fb2d1e80e00d0000e22e803c01802d1480bf0003bf013c8080c4fbe00e0000e23c0480300c862d1e806200800080008000800880e00f0000e22e803c01802d1e80bf0003bf013c8080c4fbe0100000e2fe5a0000",
+     "new": "300c86bf0003bf013c8080fe5a000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Map 32 wake-up: entity 3 script 17 end state",
+     "off": 1118
+    },
+    {
+     "expect": "2d5a80",
+     "new": "017405",
+     "note": "cutscene 056E->0574 (90 frames)",
+     "off": 1390
+    },
+    {
+     "expect": "2d5a80",
+     "new": "018c05",
+     "note": "cutscene 0589->058C (90 frames)",
+     "off": 1417
+    },
+    {
+     "expect": "2d1480",
+     "new": "01ad05",
+     "note": "cutscene 05AA->05AD (20 frames)",
+     "off": 1450
+    },
+    {
+     "expect": "2d148036010b883780fe1d7f807880",
+     "new": "36010b883780fe1d7f80788001fa05",
+     "note": "cutscene 05D1->05FA (130 frames)",
+     "off": 1489
+    },
+    {
+     "expect": "2d1e80",
+     "new": "011106",
+     "note": "cutscene 05FD->0611 (30 frames)",
+     "off": 1533
+    },
+    {
+     "expect": "3501032d5a80",
+     "new": "350103013806",
+     "note": "cutscene 0632->0638 (90 frames)",
+     "off": 1586
+    },
+    {
+     "expect": "2d1e80",
+     "new": "013e06",
+     "note": "cutscene 063B->063E (30 frames)",
+     "off": 1595
+    },
+    {
+     "expect": "2d1480",
+     "new": "016506",
+     "note": "cutscene 0662->0665 (20 frames)",
+     "off": 1634
+    },
+    {
+     "expect": "3501032d5a80",
+     "new": "350103010607",
+     "note": "cutscene 0700->0706 (90 frames)",
+     "off": 1792
+    },
+    {
+     "expect": "2d1e80",
+     "new": "012307",
+     "note": "cutscene 0720->0723 (30 frames)",
+     "off": 1824
+    },
+    {
+     "expect": "2d1480",
+     "new": "014a07",
+     "note": "cutscene 0747->074A (20 frames)",
+     "off": 1863
+    },
+    {
+     "expect": "2d2880",
+     "new": "01fe08",
+     "note": "cutscene 08FB->08FE (40 frames)",
+     "off": 2299
+    },
+    {
+     "expect": "2d1480",
+     "new": "011109",
+     "note": "cutscene 090E->0911 (20 frames)",
+     "off": 2318
+    },
+    {
+     "expect": "2d5a80",
+     "new": "015309",
+     "note": "cutscene 0950->0953 (90 frames)",
+     "off": 2384
+    },
+    {
+     "expect": "2d1e80",
+     "new": "016a09",
+     "note": "cutscene 0956->096A (30 frames)",
+     "off": 2390
+    },
+    {
+     "expect": "2e012d",
+     "new": "01ad09",
+     "note": "cutscene 0978->09AD (20 frames)",
+     "off": 2424
+    },
+    {
+     "expect": "2d1480",
+     "new": "012a0a",
+     "note": "cutscene 0A27->0A2A (20 frames)",
+     "off": 2599
+    },
+    {
+     "expect": "2d148036010b883780fe1d7f807880",
+     "new": "36010b883780fe1d7f80788001720a",
+     "note": "cutscene 0A4B->0A72 (80 frames)",
+     "off": 2635
+    },
+    {
+     "expect": "2d2880",
+     "new": "01a90a",
+     "note": "cutscene 0A83->0AA9 (40 frames)",
+     "off": 2691
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 32,
+   "text": [
+    [
+     986,
+     4
+    ],
+    [
+     1008,
+     4
+    ],
+    [
+     1053,
+     4
+    ],
+    [
+     1068,
+     4
+    ],
+    [
+     1090,
+     4
+    ],
+    [
+     1350,
+     4
+    ],
+    [
+     1524,
+     5
+    ],
+    [
+     1547,
+     5
+    ],
+    [
+     1570,
+     5
+    ],
+    [
+     2158,
+     5
+    ],
+    [
+     2164,
+     5
+    ],
+    [
+     2199,
+     5
+    ],
+    [
+     2224,
+     5
+    ],
+    [
+     2404,
+     5
+    ],
+    [
+     2453,
+     4
+    ],
+    [
+     2461,
+     4
+    ],
+    [
+     2472,
+     4
+    ],
+    [
+     2492,
+     4
+    ],
+    [
+     2661,
+     4
+    ],
+    [
+     2669,
+     4
+    ],
+    [
+     2705,
+     4
+    ],
+    [
+     2721,
+     4
+    ],
+    [
+     2751,
+     4
+    ],
+    [
+     3880,
+     4
+    ],
+    [
+     4010,
+     4
+    ],
+    [
+     4025,
+     4
+    ],
+    [
+     4144,
+     4
+    ],
+    [
+     4718,
+     4
+    ],
+    [
+     4815,
+     4
+    ],
+    [
+     4912,
+     4
+    ],
+    [
+     5015,
+     4
+    ],
+    [
+     5202,
+     4
+    ],
+    [
+     5261,
+     4
+    ],
+    [
+     5320,
+     4
+    ],
+    [
+     5489,
+     4
+    ],
+    [
+     5566,
+     4
+    ],
+    [
+     5643,
+     4
+    ],
+    [
+     5817,
+     4
+    ],
+    [
+     5905,
+     4
+    ],
+    [
+     5993,
+     4
+    ],
+    [
+     6321,
+     4
+    ],
+    [
+     6461,
+     4
+    ],
+    [
+     6478,
+     4
+    ],
+    [
+     6672,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "479": {
+   "events": [
+    {
+     "expect": "2e802d14803c01802d1e",
+     "new": "c100041481c101014b02",
+     "note": "cutscene 022C->024B (80 frames)",
+     "off": 556
+    },
+    {
+     "expect": "2e8c2d1480c100041481",
+     "new": "c100041481c101017a02",
+     "note": "cutscene 025B->027A (50 frames)",
+     "off": 603
+    },
+    {
+     "expect": "8e012e802d",
+     "new": "8e01014403",
+     "note": "cutscene 0335->0344 (20 frames)",
+     "off": 821
+    },
+    {
+     "expect": "338008",
+     "new": "01ac03",
+     "note": "cutscene 03A6->03AC (30 frames)",
+     "off": 934
+    },
+    {
+     "expect": "2d2880",
+     "new": "01ce03",
+     "note": "cutscene 03B2->03CE (60 frames)",
+     "off": 946
+    },
+    {
+     "expect": "2d7880c100041481c1013c8180c4fb2d1480",
+     "new": "3c04802d0880c004c100041481c101013204",
+     "note": "cutscene 03D1->0432 (296 frames)",
+     "off": 977
+    },
+    {
+     "expect": "3c04802d0880c0042d14803000",
+     "new": "3c04802d0880c0048e00019604",
+     "note": "cutscene 0486->0496 (28 frames)",
+     "off": 1158
+    },
+    {
+     "expect": "2e943c",
+     "new": "01de04",
+     "note": "cutscene 04D6->04DE (20 frames)",
+     "off": 1238
+    },
+    {
+     "expect": "e01500",
+     "new": "010d05",
+     "note": "cutscene 04FD->050D (50 frames)",
+     "off": 1277
+    },
+    {
+     "expect": "2d1e80",
+     "new": "014406",
+     "note": "cutscene 063C->0644 (30 frames)",
+     "off": 1596
+    },
+    {
+     "expect": "2d1e80",
+     "new": "015d06",
+     "note": "cutscene 0655->065D (30 frames)",
+     "off": 1621
+    },
+    {
+     "expect": "2d1e80",
+     "new": "017006",
+     "note": "cutscene 0668->0670 (30 frames)",
+     "off": 1640
+    },
+    {
+     "expect": "2d1e80",
+     "new": "018707",
+     "note": "cutscene 077E->0787 (80 frames)",
+     "off": 1918
+    },
+    {
+     "expect": "2d1e80",
+     "new": "019207",
+     "note": "cutscene 078A->0792 (30 frames)",
+     "off": 1930
+    },
+    {
+     "expect": "2d1e80",
+     "new": "019707",
+     "note": "cutscene 0794->0797 (30 frames)",
+     "off": 1940
+    },
+    {
+     "expect": "e03000",
+     "new": "01b307",
+     "note": "cutscene 07A6->07B3 (60 frames)",
+     "off": 1958
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 37,
+   "text": [
+    [
+     481,
+     4
+    ],
+    [
+     579,
+     4
+    ],
+    [
+     623,
+     4
+    ],
+    [
+     637,
+     5
+    ],
+    [
+     753,
+     4
+    ],
+    [
+     761,
+     4
+    ],
+    [
+     769,
+     4
+    ],
+    [
+     792,
+     4
+    ],
+    [
+     831,
+     4
+    ],
+    [
+     969,
+     4
+    ],
+    [
+     1003,
+     4
+    ],
+    [
+     1030,
+     4
+    ],
+    [
+     1054,
+     4
+    ],
+    [
+     1101,
+     4
+    ],
+    [
+     1130,
+     4
+    ],
+    [
+     1216,
+     4
+    ],
+    [
+     1224,
+     4
+    ],
+    [
+     1254,
+     4
+    ],
+    [
+     1268,
+     5
+    ],
+    [
+     1288,
+     4
+    ],
+    [
+     1304,
+     4
+    ],
+    [
+     1362,
+     4
+    ],
+    [
+     1407,
+     4
+    ],
+    [
+     1420,
+     4
+    ],
+    [
+     1428,
+     4
+    ],
+    [
+     1462,
+     4
+    ],
+    [
+     1491,
+     4
+    ],
+    [
+     1499,
+     4
+    ],
+    [
+     1558,
+     4
+    ],
+    [
+     1588,
+     4
+    ],
+    [
+     1599,
+     4
+    ],
+    [
+     1624,
+     4
+    ],
+    [
+     1632,
+     4
+    ],
+    [
+     1643,
+     4
+    ],
+    [
+     1685,
+     4
+    ],
+    [
+     1722,
+     4
+    ],
+    [
+     1877,
+     4
+    ],
+    [
+     1893,
+     4
+    ],
+    [
+     1901,
+     4
+    ],
+    [
+     1910,
+     4
+    ],
+    [
+     1933,
+     4
+    ],
+    [
+     1966,
+     4
+    ],
+    [
+     1982,
+     4
+    ],
+    [
+     2003,
+     5
+    ],
+    [
+     3161,
+     4
+    ],
+    [
+     3193,
+     4
+    ],
+    [
+     3210,
+     4
+    ],
+    [
+     3674,
+     5
+    ],
+    [
+     3681,
+     4
+    ],
+    [
+     3811,
+     4
+    ],
+    [
+     3826,
+     4
+    ],
+    [
+     3945,
+     4
+    ],
+    [
+     4519,
+     4
+    ],
+    [
+     4616,
+     4
+    ],
+    [
+     4713,
+     4
+    ],
+    [
+     4816,
+     4
+    ],
+    [
+     5003,
+     4
+    ],
+    [
+     5062,
+     4
+    ],
+    [
+     5121,
+     4
+    ],
+    [
+     5290,
+     4
+    ],
+    [
+     5367,
+     4
+    ],
+    [
+     5444,
+     4
+    ],
+    [
+     5618,
+     4
+    ],
+    [
+     5706,
+     4
+    ],
+    [
+     5794,
+     4
+    ],
+    [
+     6122,
+     4
+    ],
+    [
+     6262,
+     4
+    ],
+    [
+     6279,
+     4
+    ],
+    [
+     6473,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "482": {
+   "events": [
+    {
+     "expect": "940c80",
+     "new": "01ad02",
+     "note": "cutscene 025D->02AD (60 frames)",
+     "off": 605
+    },
+    {
+     "expect": "338008",
+     "new": "011203",
+     "note": "cutscene 030C->0312 (30 frames)",
+     "off": 780
+    },
+    {
+     "expect": "2d2880",
+     "new": "013403",
+     "note": "cutscene 0318->0334 (60 frames)",
+     "off": 792
+    },
+    {
+     "expect": "2d7880c100041481c1013c8180c4fb2d14803c01802d0880",
+     "new": "3c01802d0880c004c100041481c101fe1ddc800080018303",
+     "note": "cutscene 0337->0383 (258 frames)",
+     "off": 823
+    },
+    {
+     "expect": "2d1e80",
+     "new": "018903",
+     "note": "cutscene 0386->0389 (30 frames)",
+     "off": 902
+    },
+    {
+     "expect": "fe1d008000803afe1d78807f802d2880",
+     "new": "fe1d78807f80c100041481c101011804",
+     "note": "cutscene 03D9->0418 (340 frames)",
+     "off": 985
+    },
+    {
+     "expect": "2d2880",
+     "new": "011e04",
+     "note": "cutscene 041B->041E (40 frames)",
+     "off": 1051
+    },
+    {
+     "expect": "e29e14802e80c1000414",
+     "new": "c100041481c101013704",
+     "note": "cutscene 0424->0437 (20 frames)",
+     "off": 1060
+    },
+    {
+     "expect": "3c0480",
+     "new": "017404",
+     "note": "cutscene 0463->0474 (120 frames)",
+     "off": 1123
+    },
+    {
+     "expect": "2d2880",
+     "new": "018404",
+     "note": "cutscene 0479->0484 (80 frames)",
+     "off": 1145
+    },
+    {
+     "expect": "2d1e803c01802e802d2880e01a0000e2",
+     "new": "c100041481c1015e0000800c0c01c604",
+     "note": "cutscene 0486->04C6 (210 frames)",
+     "off": 1158
+    },
+    {
+     "expect": "2d1480",
+     "new": "01d604",
+     "note": "cutscene 04D3->04D6 (20 frames)",
+     "off": 1235
+    },
+    {
+     "expect": "2d1e80",
+     "new": "019205",
+     "note": "cutscene 058A->0592 (30 frames)",
+     "off": 1418
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 38,
+   "text": [
+    [
+     395,
+     4
+    ],
+    [
+     403,
+     4
+    ],
+    [
+     436,
+     4
+    ],
+    [
+     456,
+     4
+    ],
+    [
+     464,
+     4
+    ],
+    [
+     484,
+     4
+    ],
+    [
+     513,
+     4
+    ],
+    [
+     616,
+     5
+    ],
+    [
+     644,
+     4
+    ],
+    [
+     657,
+     4
+    ],
+    [
+     676,
+     5
+    ],
+    [
+     815,
+     4
+    ],
+    [
+     849,
+     4
+    ],
+    [
+     862,
+     4
+    ],
+    [
+     894,
+     4
+    ],
+    [
+     926,
+     4
+    ],
+    [
+     961,
+     4
+    ],
+    [
+     1007,
+     4
+    ],
+    [
+     1030,
+     4
+    ],
+    [
+     1043,
+     4
+    ],
+    [
+     1087,
+     4
+    ],
+    [
+     1109,
+     4
+    ],
+    [
+     1132,
+     4
+    ],
+    [
+     1148,
+     4
+    ],
+    [
+     1190,
+     4
+    ],
+    [
+     1258,
+     4
+    ],
+    [
+     1290,
+     4
+    ],
+    [
+     1317,
+     4
+    ],
+    [
+     1388,
+     4
+    ],
+    [
+     1410,
+     4
+    ],
+    [
+     1421,
+     4
+    ],
+    [
+     1446,
+     4
+    ],
+    [
+     1458,
+     4
+    ],
+    [
+     1481,
+     4
+    ],
+    [
+     1491,
+     4
+    ],
+    [
+     1503,
+     5
+    ],
+    [
+     2375,
+     4
+    ],
+    [
+     2407,
+     4
+    ],
+    [
+     2424,
+     4
+    ],
+    [
+     2922,
+     4
+    ],
+    [
+     3052,
+     4
+    ],
+    [
+     3067,
+     4
+    ],
+    [
+     3186,
+     4
+    ],
+    [
+     3760,
+     4
+    ],
+    [
+     3857,
+     4
+    ],
+    [
+     3954,
+     4
+    ],
+    [
+     4057,
+     4
+    ],
+    [
+     4244,
+     4
+    ],
+    [
+     4303,
+     4
+    ],
+    [
+     4362,
+     4
+    ],
+    [
+     4531,
+     4
+    ],
+    [
+     4608,
+     4
+    ],
+    [
+     4685,
+     4
+    ],
+    [
+     4859,
+     4
+    ],
+    [
+     4947,
+     4
+    ],
+    [
+     5035,
+     4
+    ],
+    [
+     5363,
+     4
+    ],
+    [
+     5503,
+     4
+    ],
+    [
+     5520,
+     4
+    ],
+    [
+     5714,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "518": {
+   "events": [
+    {
+     "expect": "34012d1e80",
+     "new": "340101f204",
+     "note": "cutscene 04ED->04F2 (30 frames)",
+     "off": 1261
+    },
+    {
+     "expect": "2d2d80",
+     "new": "012a05",
+     "note": "cutscene 0527->052A (45 frames)",
+     "off": 1319
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 50,
+   "text": [
+    [
+     310,
+     4
+    ],
+    [
+     549,
+     4
+    ],
+    [
+     788,
+     4
+    ],
+    [
+     5806,
+     4
+    ],
+    [
+     5821,
+     4
+    ],
+    [
+     5940,
+     4
+    ],
+    [
+     6514,
+     4
+    ],
+    [
+     6611,
+     4
+    ],
+    [
+     6708,
+     4
+    ],
+    [
+     6811,
+     4
+    ],
+    [
+     6998,
+     4
+    ],
+    [
+     7057,
+     4
+    ],
+    [
+     7116,
+     4
+    ],
+    [
+     7285,
+     4
+    ],
+    [
+     7362,
+     4
+    ],
+    [
+     7439,
+     4
+    ],
+    [
+     7613,
+     4
+    ],
+    [
+     7701,
+     4
+    ],
+    [
+     7789,
+     4
+    ],
+    [
+     8117,
+     4
+    ],
+    [
+     8257,
+     4
+    ],
+    [
+     8274,
+     4
+    ],
+    [
+     8468,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "521": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 51,
+   "text": [
+    [
+     1765,
+     4
+    ],
+    [
+     1780,
+     4
+    ],
+    [
+     1899,
+     4
+    ],
+    [
+     2473,
+     4
+    ],
+    [
+     2570,
+     4
+    ],
+    [
+     2667,
+     4
+    ],
+    [
+     2770,
+     4
+    ],
+    [
+     2957,
+     4
+    ],
+    [
+     3016,
+     4
+    ],
+    [
+     3075,
+     4
+    ],
+    [
+     3244,
+     4
+    ],
+    [
+     3321,
+     4
+    ],
+    [
+     3398,
+     4
+    ],
+    [
+     3572,
+     4
+    ],
+    [
+     3660,
+     4
+    ],
+    [
+     3748,
+     4
+    ],
+    [
+     4076,
+     4
+    ],
+    [
+     4216,
+     4
+    ],
+    [
+     4233,
+     4
+    ],
+    [
+     4427,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "524": {
+   "events": [
+    {
+     "expect": "2d1e80",
+     "new": "010506",
+     "note": "cutscene 0602->0605 (30 frames)",
+     "off": 1538
+    },
+    {
+     "expect": "2d2d80",
+     "new": "013d06",
+     "note": "cutscene 063A->063D (45 frames)",
+     "off": 1594
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 52,
+   "text": [
+    [
+     300,
+     4
+    ],
+    [
+     617,
+     4
+    ],
+    [
+     934,
+     4
+    ],
+    [
+     5498,
+     4
+    ],
+    [
+     5513,
+     4
+    ],
+    [
+     5632,
+     4
+    ],
+    [
+     6206,
+     4
+    ],
+    [
+     6303,
+     4
+    ],
+    [
+     6400,
+     4
+    ],
+    [
+     6503,
+     4
+    ],
+    [
+     6690,
+     4
+    ],
+    [
+     6749,
+     4
+    ],
+    [
+     6808,
+     4
+    ],
+    [
+     6977,
+     4
+    ],
+    [
+     7054,
+     4
+    ],
+    [
+     7131,
+     4
+    ],
+    [
+     7305,
+     4
+    ],
+    [
+     7393,
+     4
+    ],
+    [
+     7481,
+     4
+    ],
+    [
+     7809,
+     4
+    ],
+    [
+     7949,
+     4
+    ],
+    [
+     7966,
+     4
+    ],
+    [
+     8160,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "530": {
+   "events": [
+    {
+     "expect": "2d1e80",
+     "new": "01d708",
+     "note": "cutscene 08D4->08D7 (30 frames)",
+     "off": 2260
+    },
+    {
+     "expect": "2d2d80",
+     "new": "011109",
+     "note": "cutscene 090E->0911 (45 frames)",
+     "off": 2318
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 54,
+   "text": [
+    [
+     541,
+     4
+    ],
+    [
+     555,
+     4
+    ],
+    [
+     852,
+     4
+    ],
+    [
+     866,
+     4
+    ],
+    [
+     1163,
+     4
+    ],
+    [
+     1177,
+     4
+    ],
+    [
+     4616,
+     4
+    ],
+    [
+     4631,
+     4
+    ],
+    [
+     4750,
+     4
+    ],
+    [
+     5324,
+     4
+    ],
+    [
+     5421,
+     4
+    ],
+    [
+     5518,
+     4
+    ],
+    [
+     5621,
+     4
+    ],
+    [
+     5808,
+     4
+    ],
+    [
+     5867,
+     4
+    ],
+    [
+     5926,
+     4
+    ],
+    [
+     6095,
+     4
+    ],
+    [
+     6172,
+     4
+    ],
+    [
+     6249,
+     4
+    ],
+    [
+     6423,
+     4
+    ],
+    [
+     6511,
+     4
+    ],
+    [
+     6599,
+     4
+    ],
+    [
+     6927,
+     4
+    ],
+    [
+     7067,
+     4
+    ],
+    [
+     7084,
+     4
+    ],
+    [
+     7278,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "533": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 55,
+   "text": [
+    [
+     2182,
+     4
+    ],
+    [
+     2201,
+     4
+    ],
+    [
+     2655,
+     4
+    ],
+    [
+     2670,
+     4
+    ],
+    [
+     2789,
+     4
+    ],
+    [
+     3363,
+     4
+    ],
+    [
+     3460,
+     4
+    ],
+    [
+     3557,
+     4
+    ],
+    [
+     3660,
+     4
+    ],
+    [
+     3847,
+     4
+    ],
+    [
+     3906,
+     4
+    ],
+    [
+     3965,
+     4
+    ],
+    [
+     4134,
+     4
+    ],
+    [
+     4211,
+     4
+    ],
+    [
+     4288,
+     4
+    ],
+    [
+     4462,
+     4
+    ],
+    [
+     4550,
+     4
+    ],
+    [
+     4638,
+     4
+    ],
+    [
+     4966,
+     4
+    ],
+    [
+     5106,
+     4
+    ],
+    [
+     5123,
+     4
+    ],
+    [
+     5317,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "536": {
+   "events": [
+    {
+     "expect": "088064",
+     "new": "01d417",
+     "note": "Opassa beach: trigger -> skip Serge walk and waits; keep lineup save, dialog setup + face, var[0082] story bit",
+     "off": 6088
+    },
+    {
+     "expect": "098c6c",
+     "new": "011518",
+     "note": "Opassa beach: (character in party) skip to the shared part",
+     "off": 6131
+    },
+    {
+     "expect": "080065110a042d1480088065088c6d420017fffdfec0008042",
+     "new": "2517fffdfec0008030c8886200803280008000800880018619",
+     "note": "Opassa beach: place her where her walk ends (25, floor) with its final facing, then straight to choice 1",
+     "off": 6165
+    },
+    {
+     "expect": "09806a",
+     "new": "01cb19",
+     "note": "Opassa beach: choice 1 answer 2 -> skip to the shared part",
+     "off": 6549
+    },
+    {
+     "expect": "09806b",
+     "new": "01c219",
+     "note": "Opassa beach: choice 1 answer 3 -> keep its var[0086] bit",
+     "off": 6573
+    },
+    {
+     "expect": "2d5a80",
+     "new": "01e619",
+     "note": "Opassa beach: straight to choice 2 (\"I wonder what to make of this day...?\")",
+     "off": 6603
+    },
+    {
+     "expect": "2d2880fe1d8c8000802d328008006bfe35000080e0a10000e20980672d788008006c62f08050",
+     "new": "88ff80fe220180b4800080fe220280b4800080fe220380b4800080fe220480b480008001031b",
+     "note": "Opassa beach: after choice 2 (its var[0086] bit already ran): stop music, final ambient volume, -> lineup restore + movie 4 (skipped to map 57)",
+     "off": 6700
+    },
+    {
+     "expect": "620080",
+     "new": "01a711",
+     "note": "cutscene 115D->11A7 (270 frames)",
+     "off": 4445
+    },
+    {
+     "expect": "620080",
+     "new": "013e12",
+     "note": "cutscene 121B->123E (90 frames)",
+     "off": 4635
+    },
+    {
+     "expect": "2e8133",
+     "new": "01b412",
+     "note": "cutscene 12A7->12B4 (30 frames)",
+     "off": 4775
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01c812",
+     "note": "cutscene 12C0->12C8 (30 frames)",
+     "off": 4800
+    },
+    {
+     "expect": "620080",
+     "new": "011613",
+     "note": "cutscene 12E0->1316 (130 frames)",
+     "off": 4832
+    },
+    {
+     "expect": "2e812d",
+     "new": "012813",
+     "note": "cutscene 131B->1328 (30 frames)",
+     "off": 4891
+    },
+    {
+     "expect": "e38182",
+     "new": "013f13",
+     "note": "cutscene 132B->133F (0 frames)",
+     "off": 4907
+    },
+    {
+     "expect": "300088",
+     "new": "017013",
+     "note": "cutscene 134A->1370 (170 frames)",
+     "off": 4938
+    },
+    {
+     "expect": "940180",
+     "new": "018413",
+     "note": "cutscene 1376->1384 (40 frames)",
+     "off": 4982
+    },
+    {
+     "expect": "330106",
+     "new": "01ad13",
+     "note": "cutscene 13A7->13AD (20 frames)",
+     "off": 5031
+    },
+    {
+     "expect": "2d1480",
+     "new": "01be13",
+     "note": "cutscene 13B1->13BE (50 frames)",
+     "off": 5041
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01d213",
+     "note": "cutscene 13C9->13D2 (30 frames)",
+     "off": 5065
+    },
+    {
+     "expect": "330106",
+     "new": "01fa13",
+     "note": "cutscene 13F4->13FA (20 frames)",
+     "off": 5108
+    },
+    {
+     "expect": "2d1480",
+     "new": "011b14",
+     "note": "cutscene 13FE->141B (50 frames)",
+     "off": 5118
+    },
+    {
+     "expect": "2d6480",
+     "new": "01f214",
+     "note": "cutscene 14EF->14F2 (100 frames)",
+     "off": 5359
+    },
+    {
+     "expect": "9c777030319c777030329c777030339c777030349c777030352da080",
+     "new": "9c777030319c777030329c777030339c777030349c77703035011315",
+     "note": "cutscene 14F7->1513 (160 frames)",
+     "off": 5367
+    },
+    {
+     "expect": "2d1e80",
+     "new": "015415",
+     "note": "cutscene 1551->1554 (30 frames)",
+     "off": 5457
+    },
+    {
+     "expect": "2d2880",
+     "new": "015a15",
+     "note": "cutscene 1557->155A (40 frames)",
+     "off": 5463
+    },
+    {
+     "expect": "33fe07",
+     "new": "016615",
+     "note": "cutscene 155D->1566 (20 frames)",
+     "off": 5469
+    },
+    {
+     "expect": "2d2880",
+     "new": "016c15",
+     "note": "cutscene 1569->156C (40 frames)",
+     "off": 5481
+    },
+    {
+     "expect": "339a07",
+     "new": "018015",
+     "note": "cutscene 1577->1580 (40 frames)",
+     "off": 5495
+    },
+    {
+     "expect": "2d1480",
+     "new": "01aa15",
+     "note": "cutscene 15A7->15AA (20 frames)",
+     "off": 5543
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01ba15",
+     "note": "cutscene 15B7->15BA (30 frames)",
+     "off": 5559
+    },
+    {
+     "expect": "2d2880",
+     "new": "019e28",
+     "note": "cutscene 289B->289E (40 frames)",
+     "off": 10395
+    },
+    {
+     "expect": "2d1480",
+     "new": "01c628",
+     "note": "cutscene 28C3->28C6 (20 frames)",
+     "off": 10435
+    },
+    {
+     "expect": "9e5b80",
+     "new": "01f828",
+     "note": "cutscene 28CE->28F8 (30 frames)",
+     "off": 10446
+    },
+    {
+     "expect": "2d1e80",
+     "new": "010129",
+     "note": "cutscene 28FE->2901 (30 frames)",
+     "off": 10494
+    },
+    {
+     "expect": "2d1480",
+     "new": "010c29",
+     "note": "cutscene 2909->290C (20 frames)",
+     "off": 10505
+    },
+    {
+     "expect": "a8001e802d1e80",
+     "new": "a8001e80015c29",
+     "note": "cutscene 2955->295C (30 frames)",
+     "off": 10581
+    },
+    {
+     "expect": "2d5a803500ff3500fe3500fda1ff120414041604a1fe",
+     "new": "c60109809080408006803500ff3500fe3500fd01ce29",
+     "note": "cutscene 299A->29CE (130 frames)",
+     "off": 10650
+    },
+    {
+     "expect": "2d2880",
+     "new": "01d92a",
+     "note": "cutscene 2AD6->2AD9 (40 frames)",
+     "off": 10966
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01e82a",
+     "note": "cutscene 2AE5->2AE8 (30 frames)",
+     "off": 10981
+    },
+    {
+     "expect": "dc39800180d4088008827f",
+     "new": "5a398001800c0c0c0c0c0c",
+     "note": "movie 8 -> SET_NEXT_ROOM",
+     "off": 5883
+    },
+    {
+     "expect": "dc398001807e04807f",
+     "new": "5a398001800c0c0c0c",
+     "note": "movie 4 -> SET_NEXT_ROOM",
+     "off": 6917
+    },
+    {
+     "expect": "7e0c807f",
+     "new": "0c0c0c0c",
+     "note": "movie 12 removed",
+     "off": 11030
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 56,
+   "text": [
+    [
+     742,
+     5
+    ],
+    [
+     1038,
+     4
+    ],
+    [
+     1078,
+     4
+    ],
+    [
+     1106,
+     4
+    ],
+    [
+     1154,
+     4
+    ],
+    [
+     1196,
+     4
+    ],
+    [
+     1267,
+     4
+    ],
+    [
+     1300,
+     4
+    ],
+    [
+     1702,
+     4
+    ],
+    [
+     1743,
+     4
+    ],
+    [
+     1771,
+     4
+    ],
+    [
+     1820,
+     4
+    ],
+    [
+     1866,
+     4
+    ],
+    [
+     1941,
+     4
+    ],
+    [
+     1978,
+     4
+    ],
+    [
+     2313,
+     4
+    ],
+    [
+     2341,
+     4
+    ],
+    [
+     2389,
+     4
+    ],
+    [
+     2435,
+     4
+    ],
+    [
+     2510,
+     4
+    ],
+    [
+     2543,
+     4
+    ],
+    [
+     2822,
+     4
+    ],
+    [
+     2831,
+     4
+    ],
+    [
+     2923,
+     4
+    ],
+    [
+     2947,
+     4
+    ],
+    [
+     2983,
+     4
+    ],
+    [
+     2999,
+     4
+    ],
+    [
+     3015,
+     4
+    ],
+    [
+     3031,
+     4
+    ],
+    [
+     3047,
+     4
+    ],
+    [
+     3063,
+     4
+    ],
+    [
+     3079,
+     4
+    ],
+    [
+     3095,
+     4
+    ],
+    [
+     3111,
+     4
+    ],
+    [
+     3127,
+     4
+    ],
+    [
+     3143,
+     4
+    ],
+    [
+     3159,
+     4
+    ],
+    [
+     3175,
+     4
+    ],
+    [
+     3191,
+     4
+    ],
+    [
+     3207,
+     4
+    ],
+    [
+     3223,
+     4
+    ],
+    [
+     3239,
+     4
+    ],
+    [
+     3255,
+     4
+    ],
+    [
+     3271,
+     4
+    ],
+    [
+     3287,
+     4
+    ],
+    [
+     3303,
+     4
+    ],
+    [
+     3319,
+     4
+    ],
+    [
+     3335,
+     4
+    ],
+    [
+     3351,
+     4
+    ],
+    [
+     3367,
+     4
+    ],
+    [
+     3383,
+     4
+    ],
+    [
+     3399,
+     4
+    ],
+    [
+     3415,
+     4
+    ],
+    [
+     3431,
+     4
+    ],
+    [
+     3447,
+     4
+    ],
+    [
+     3463,
+     4
+    ],
+    [
+     3479,
+     4
+    ],
+    [
+     3495,
+     4
+    ],
+    [
+     3511,
+     4
+    ],
+    [
+     3527,
+     4
+    ],
+    [
+     3543,
+     4
+    ],
+    [
+     3559,
+     4
+    ],
+    [
+     3575,
+     4
+    ],
+    [
+     3591,
+     4
+    ],
+    [
+     3607,
+     4
+    ],
+    [
+     3623,
+     4
+    ],
+    [
+     3639,
+     4
+    ],
+    [
+     3647,
+     4
+    ],
+    [
+     3681,
+     4
+    ],
+    [
+     3697,
+     4
+    ],
+    [
+     3713,
+     4
+    ],
+    [
+     3729,
+     4
+    ],
+    [
+     3745,
+     4
+    ],
+    [
+     3761,
+     4
+    ],
+    [
+     3777,
+     4
+    ],
+    [
+     3793,
+     4
+    ],
+    [
+     3809,
+     4
+    ],
+    [
+     3825,
+     4
+    ],
+    [
+     3841,
+     4
+    ],
+    [
+     3857,
+     4
+    ],
+    [
+     3873,
+     4
+    ],
+    [
+     3889,
+     4
+    ],
+    [
+     3905,
+     4
+    ],
+    [
+     3921,
+     4
+    ],
+    [
+     3937,
+     4
+    ],
+    [
+     3953,
+     4
+    ],
+    [
+     3969,
+     4
+    ],
+    [
+     3985,
+     4
+    ],
+    [
+     4001,
+     4
+    ],
+    [
+     4017,
+     4
+    ],
+    [
+     4033,
+     4
+    ],
+    [
+     4049,
+     4
+    ],
+    [
+     4065,
+     4
+    ],
+    [
+     4081,
+     4
+    ],
+    [
+     4097,
+     4
+    ],
+    [
+     4113,
+     4
+    ],
+    [
+     4129,
+     4
+    ],
+    [
+     4145,
+     4
+    ],
+    [
+     4161,
+     4
+    ],
+    [
+     4177,
+     4
+    ],
+    [
+     4193,
+     4
+    ],
+    [
+     4209,
+     4
+    ],
+    [
+     4225,
+     4
+    ],
+    [
+     4241,
+     4
+    ],
+    [
+     4257,
+     4
+    ],
+    [
+     4273,
+     4
+    ],
+    [
+     4289,
+     4
+    ],
+    [
+     4305,
+     4
+    ],
+    [
+     4321,
+     4
+    ],
+    [
+     4337,
+     4
+    ],
+    [
+     4345,
+     4
+    ],
+    [
+     4429,
+     4
+    ],
+    [
+     4459,
+     4
+    ],
+    [
+     4475,
+     4
+    ],
+    [
+     4489,
+     4
+    ],
+    [
+     4500,
+     4
+    ],
+    [
+     4514,
+     4
+    ],
+    [
+     4616,
+     4
+    ],
+    [
+     4654,
+     4
+    ],
+    [
+     4665,
+     4
+    ],
+    [
+     4780,
+     4
+    ],
+    [
+     4791,
+     5
+    ],
+    [
+     4803,
+     4
+    ],
+    [
+     4813,
+     4
+    ],
+    [
+     4843,
+     4
+    ],
+    [
+     4853,
+     4
+    ],
+    [
+     4867,
+     4
+    ],
+    [
+     4878,
+     4
+    ],
+    [
+     4896,
+     4
+    ],
+    [
+     4913,
+     4
+    ],
+    [
+     4918,
+     5
+    ],
+    [
+     4930,
+     4
+    ],
+    [
+     4947,
+     4
+    ],
+    [
+     4961,
+     4
+    ],
+    [
+     4971,
+     4
+    ],
+    [
+     4990,
+     5
+    ],
+    [
+     5049,
+     4
+    ],
+    [
+     5068,
+     5
+    ],
+    [
+     5126,
+     4
+    ],
+    [
+     6068,
+     4
+    ],
+    [
+     6126,
+     4
+    ],
+    [
+     6152,
+     4
+    ],
+    [
+     6160,
+     4
+    ],
+    [
+     6227,
+     4
+    ],
+    [
+     6268,
+     4
+    ],
+    [
+     6307,
+     4
+    ],
+    [
+     6342,
+     4
+    ],
+    [
+     6361,
+     4
+    ],
+    [
+     6515,
+     4
+    ],
+    [
+     6529,
+     4
+    ],
+    [
+     6557,
+     4
+    ],
+    [
+     6576,
+     4
+    ],
+    [
+     6589,
+     4
+    ],
+    [
+     6606,
+     4
+    ],
+    [
+     6622,
+     4
+    ],
+    [
+     6670,
+     4
+    ],
+    [
+     6686,
+     4
+    ],
+    [
+     6814,
+     4
+    ],
+    [
+     6862,
+     4
+    ],
+    [
+     7409,
+     4
+    ],
+    [
+     7539,
+     4
+    ],
+    [
+     7554,
+     4
+    ],
+    [
+     7673,
+     4
+    ],
+    [
+     8247,
+     4
+    ],
+    [
+     8344,
+     4
+    ],
+    [
+     8441,
+     4
+    ],
+    [
+     8544,
+     4
+    ],
+    [
+     8731,
+     4
+    ],
+    [
+     8790,
+     4
+    ],
+    [
+     8849,
+     4
+    ],
+    [
+     9018,
+     4
+    ],
+    [
+     9095,
+     4
+    ],
+    [
+     9172,
+     4
+    ],
+    [
+     9346,
+     4
+    ],
+    [
+     9434,
+     4
+    ],
+    [
+     9522,
+     4
+    ],
+    [
+     9850,
+     4
+    ],
+    [
+     9990,
+     4
+    ],
+    [
+     10007,
+     4
+    ],
+    [
+     10201,
+     4
+    ],
+    [
+     10460,
+     4
+    ],
+    [
+     10472,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "539": {
+   "events": [
+    {
+     "expect": "c60100",
+     "new": "01d201",
+     "note": "Opassa (map 57) wake-up: skip sounds/fades/waits",
+     "off": 393
+    },
+    {
+     "expect": "6200800080008000801d82e0020000e22d4680fe22018064807f80fe22028064807f80fe22038064807f80fe22048064807f8062008000800080008000806802800080008000",
+     "new": "36010ffe22018064807f80fe22028064807f80fe22038064807f80fe22048064807f806802800080008000800a8009017c09017e0905653600056c18805e0000800c0c018202",
+     "note": "Opassa (map 57) wake-up: visibility, final ambient volume, quick fade-in, Serge script 28 (shortened) + 30, villager script 5 (shortened: pup script, teleport, hide), SCENARIO 24, camera back -> lineup restore, controls on",
+     "off": 466
+    },
+    {
+     "expect": "3c8a80c4fb0804652d0a803c04802d0880c0012d3280fe070130008200",
+     "new": "2702800804653c04802d0880c0012d3280fe07013000820c0c0c0c0c00",
+     "note": "Serge script 28 (only used by the two wake-up scenes): keep what lasts, in the original order and timing - op27 end value (+0x20 = 2, the end of script 27 countdown), start entity 4 script 5, standing anim, C0 01, WAIT(50), FE07 01, final facing. Without the WAIT, FE07 ran mid-transition and broke his walk facing (+0x24E)",
+     "off": 1796
+    },
+    {
+     "expect": "fe490000e0fcc02d2880fe32e04b0000e2fe3504fc802d1e80fe323c04802d1480e04c0000e22d14803c09803064802d3280080664cacb4200ee02bffcc000804201340100",
+     "new": "08066425ee02bffcc0008034010c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "villager script 5 (only RUN from the wake-up scene): start the pup script, teleport to where his walk ends, hide him (34 01)",
+     "off": 4831
+    },
+    {
+     "expect": "2d28803000802d148011140400",
+     "new": "34013600061114040c0c0c0c00",
+     "note": "pup script 4 (only called by the villager script above): hide him now (34 01, 36 00 06), then var[0414] = true like the original",
+     "off": 4970
+    },
+    {
+     "expect": "c6010080bf8000800180c6010180408000800280fe22018078802a80fe22028078802a80fe22038078802a80fe22048078802a8036010f2ddc80",
+     "new": "c6010080bf8000800180c601018040800080028036010ffe22018064804080fe22028064804080fe22038064804080fe22048064804080011601",
+     "note": "cutscene 0084->0116 (500 frames)",
+     "off": 132
+    },
+    {
+     "expect": "2d7880",
+     "new": "012401",
+     "note": "cutscene 0121->0124 (120 frames)",
+     "off": 289
+    },
+    {
+     "expect": "2d3c80",
+     "new": "013301",
+     "note": "cutscene 0130->0133 (60 frames)",
+     "off": 304
+    },
+    {
+     "expect": "2d1e80",
+     "new": "014801",
+     "note": "cutscene 0145->0148 (30 frames)",
+     "off": 325
+    },
+    {
+     "expect": "2d28805d005a001800c800e05d01",
+     "new": "5d005a0018000000e00c0c015901",
+     "note": "cutscene 014B->0159 (40 frames)",
+     "off": 331
+    },
+    {
+     "expect": "6a6480da0202c6",
+     "new": "a8001e8001da02",
+     "note": "cutscene 02BF->02DA (30 frames)",
+     "off": 703
+    },
+    {
+     "expect": "2d5a803500fe3500fda1fe0e0410041204a1fd",
+     "new": "c60109809080408006803500fe3500fd014103",
+     "note": "cutscene 0318->0341 (130 frames)",
+     "off": 792
+    },
+    {
+     "expect": "2d2880",
+     "new": "012d04",
+     "note": "cutscene 042A->042D (40 frames)",
+     "off": 1066
+    },
+    {
+     "expect": "2d1e8036010d",
+     "new": "36010d015904",
+     "note": "cutscene 0453->0459 (30 frames)",
+     "off": 1107
+    },
+    {
+     "expect": "2d1480",
+     "new": "015f04",
+     "note": "cutscene 045C->045F (20 frames)",
+     "off": 1116
+    },
+    {
+     "expect": "2d14806200803c80008000800080e307520000e2330107080066090764",
+     "new": "5d0060ffd1ff0000e00c0c090764080864080964080a6409076501d016",
+     "note": "cutscene 169B->16D0 (88 frames)",
+     "off": 5787
+    },
+    {
+     "expect": "6200803280008000800080e308530000e22d288008",
+     "new": "080866080966080a66080865080965090a65014917",
+     "note": "cutscene 16DF->1749 (550 frames)",
+     "off": 5855
+    },
+    {
+     "expect": "620080",
+     "new": "017d17",
+     "note": "cutscene 174C->177D (180 frames)",
+     "off": 5964
+    },
+    {
+     "expect": "2d1e80",
+     "new": "018917",
+     "note": "cutscene 1786->1789 (30 frames)",
+     "off": 6022
+    },
+    {
+     "expect": "2d2880",
+     "new": "01bf17",
+     "note": "cutscene 1792->17BF (390 frames)",
+     "off": 6034
+    },
+    {
+     "expect": "fe2207803c8000802d5a80c60000800780",
+     "new": "c60000800780fe2207803c80008001e217",
+     "note": "cutscene 17D1->17E2 (90 frames)",
+     "off": 6097
+    },
+    {
+     "expect": "2d5a80",
+     "new": "01fd17",
+     "note": "cutscene 17EB->17FD (150 frames)",
+     "off": 6123
+    },
+    {
+     "expect": "2d5a80",
+     "new": "010918",
+     "note": "cutscene 1806->1809 (90 frames)",
+     "off": 6150
+    },
+    {
+     "expect": "2d1e80",
+     "new": "011518",
+     "note": "cutscene 1812->1815 (30 frames)",
+     "off": 6162
+    },
+    {
+     "expect": "2d1e80",
+     "new": "012118",
+     "note": "cutscene 181E->1821 (30 frames)",
+     "off": 6174
+    },
+    {
+     "expect": "2d2880fe4100",
+     "new": "36010d014518",
+     "note": "cutscene 183C->1845 (40 frames)",
+     "off": 6204
+    },
+    {
+     "expect": "2d1480",
+     "new": "014b18",
+     "note": "cutscene 1848->184B (20 frames)",
+     "off": 6216
+    },
+    {
+     "expect": "2d2880fe2201803c800080fe2202803c800080fe2203803c800080fe2204803c80008036000f",
+     "new": "fe2201803c800080fe2202803c800080fe2203803c800080fe2204803c80008036000f01591a",
+     "note": "cutscene 1A33->1A59 (40 frames)",
+     "off": 6707
+    },
+    {
+     "expect": "2d0a80c6010880908040800680",
+     "new": "c6010880908040800680016c1a",
+     "note": "cutscene 1A5C->1A6C (20 frames)",
+     "off": 6748
+    },
+    {
+     "expect": "2d2880",
+     "new": "01fd1a",
+     "note": "cutscene 1AFA->1AFD (40 frames)",
+     "off": 6906
+    },
+    {
+     "expect": "2d1e80",
+     "new": "012a1b",
+     "note": "cutscene 1B27->1B2A (30 frames)",
+     "off": 6951
+    },
+    {
+     "expect": "2d2880",
+     "new": "014829",
+     "note": "cutscene 2945->2948 (40 frames)",
+     "off": 10565
+    },
+    {
+     "expect": "2d2880",
+     "new": "015329",
+     "note": "cutscene 2950->2953 (40 frames)",
+     "off": 10576
+    },
+    {
+     "expect": "a8001e802d1e80",
+     "new": "a8001e8001a029",
+     "note": "cutscene 2999->29A0 (30 frames)",
+     "off": 10649
+    },
+    {
+     "expect": "2d5a803500ff3500fe3500fda1ff0e0410041204a1fe",
+     "new": "c60109809080408006803500ff3500fe3500fd01122a",
+     "note": "cutscene 29DE->2A12 (130 frames)",
+     "off": 10718
+    },
+    {
+     "expect": "2d2880",
+     "new": "011a2b",
+     "note": "cutscene 2B17->2B1A (40 frames)",
+     "off": 11031
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01292b",
+     "note": "cutscene 2B26->2B29 (30 frames)",
+     "off": 11046
+    },
+    {
+     "expect": "47014200b9010cfdc00080420100",
+     "new": "470125b9010cfdc000800c0c0c00",
+     "note": "cutscene 1399->1399 (0 frames)",
+     "off": 5017
+    },
+    {
+     "expect": "420077010cfdc000804201e04d0000e2470000",
+     "new": "2577010cfdc0008047000c0c0c0c0c0c0c0c00",
+     "note": "cutscene 13A7->13A7 (0 frames)",
+     "off": 5031
+    },
+    {
+     "expect": "2d1e8042005d029efcc0008042012d1e802e0700",
+     "new": "255d029efcc000800c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 14A3->14A3 (0 frames)",
+     "off": 5283
+    },
+    {
+     "expect": "b7180c80fe0e148047014200c1029efcc0008042014700b700108000",
+     "new": "b7180c80470125c1029efcc000804700b70010800c0c0c0c0c0c0c00",
+     "note": "cutscene 14B7->14B7 (0 frames)",
+     "off": 5303
+    },
+    {
+     "expect": "3d0001803c018030008800",
+     "new": "3d0001803c01800c0c0c00",
+     "note": "cutscene 14D3->14D3 (0 frames)",
+     "off": 5331
+    },
+    {
+     "expect": "2d1e8042004f0259fbc0008042012d1e802e0700",
+     "new": "254f0259fbc000800c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 1549->1549 (0 frames)",
+     "off": 5449
+    },
+    {
+     "expect": "b7180c80fe0e188047014200cb0259fbc0008042014700b700108000",
+     "new": "b7180c80470125cb0259fbc000804700b70010800c0c0c0c0c0c0c00",
+     "note": "cutscene 155D->155D (0 frames)",
+     "off": 5469
+    },
+    {
+     "expect": "3d0001803c018030008800",
+     "new": "3d0001803c01800c0c0c00",
+     "note": "cutscene 1579->1579 (0 frames)",
+     "off": 5497
+    },
+    {
+     "expect": "2d1e8042009a02a3fdc0008042012d1e802e0700",
+     "new": "259a02a3fdc000800c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 15EF->15EF (0 frames)",
+     "off": 5615
+    },
+    {
+     "expect": "b7180c80fe0e1680470142002503a3fdc0008042014700b700108000",
+     "new": "b7180c804701252503a3fdc000804700b70010800c0c0c0c0c0c0c00",
+     "note": "cutscene 1603->1603 (0 frames)",
+     "off": 5635
+    },
+    {
+     "expect": "3d0001803c018030008800",
+     "new": "3d0001803c01800c0c0c00",
+     "note": "cutscene 161F->161F (0 frames)",
+     "off": 5663
+    },
+    {
+     "expect": "dc38800180d4088008827f",
+     "new": "5a388001800c0c0c0c0c0c",
+     "note": "movie 8 -> SET_NEXT_ROOM",
+     "off": 6991
+    },
+    {
+     "expect": "7e0c807f",
+     "new": "0c0c0c0c",
+     "note": "movie 12 removed",
+     "off": 11098
+    },
+    {
+     "expect": "7e02807f",
+     "new": "0c0c0c0c",
+     "note": "movie 2 removed",
+     "off": 11590
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 57,
+   "text": [
+    [
+     216,
+     4
+    ],
+    [
+     224,
+     4
+    ],
+    [
+     611,
+     5
+    ],
+    [
+     624,
+     5
+    ],
+    [
+     3078,
+     4
+    ],
+    [
+     3094,
+     4
+    ],
+    [
+     3110,
+     4
+    ],
+    [
+     3126,
+     4
+    ],
+    [
+     3142,
+     4
+    ],
+    [
+     3158,
+     4
+    ],
+    [
+     3174,
+     4
+    ],
+    [
+     3190,
+     4
+    ],
+    [
+     3206,
+     4
+    ],
+    [
+     3222,
+     4
+    ],
+    [
+     3241,
+     4
+    ],
+    [
+     3258,
+     4
+    ],
+    [
+     3340,
+     4
+    ],
+    [
+     3361,
+     4
+    ],
+    [
+     3369,
+     4
+    ],
+    [
+     3385,
+     4
+    ],
+    [
+     3401,
+     4
+    ],
+    [
+     3417,
+     4
+    ],
+    [
+     3433,
+     4
+    ],
+    [
+     3449,
+     4
+    ],
+    [
+     3465,
+     4
+    ],
+    [
+     3481,
+     4
+    ],
+    [
+     3497,
+     4
+    ],
+    [
+     3516,
+     4
+    ],
+    [
+     3533,
+     4
+    ],
+    [
+     3635,
+     4
+    ],
+    [
+     3659,
+     4
+    ],
+    [
+     3667,
+     4
+    ],
+    [
+     3683,
+     4
+    ],
+    [
+     3699,
+     4
+    ],
+    [
+     3715,
+     4
+    ],
+    [
+     3723,
+     4
+    ],
+    [
+     3825,
+     4
+    ],
+    [
+     3841,
+     4
+    ],
+    [
+     3857,
+     4
+    ],
+    [
+     3873,
+     4
+    ],
+    [
+     3889,
+     4
+    ],
+    [
+     3905,
+     4
+    ],
+    [
+     3913,
+     4
+    ],
+    [
+     4015,
+     4
+    ],
+    [
+     4023,
+     4
+    ],
+    [
+     4125,
+     4
+    ],
+    [
+     4141,
+     4
+    ],
+    [
+     4157,
+     4
+    ],
+    [
+     4165,
+     4
+    ],
+    [
+     4217,
+     4
+    ],
+    [
+     4233,
+     4
+    ],
+    [
+     4249,
+     4
+    ],
+    [
+     4265,
+     4
+    ],
+    [
+     4281,
+     4
+    ],
+    [
+     4297,
+     4
+    ],
+    [
+     4313,
+     4
+    ],
+    [
+     4329,
+     4
+    ],
+    [
+     4345,
+     4
+    ],
+    [
+     4361,
+     4
+    ],
+    [
+     4369,
+     4
+    ],
+    [
+     4421,
+     4
+    ],
+    [
+     4429,
+     4
+    ],
+    [
+     4470,
+     4
+    ],
+    [
+     4481,
+     4
+    ],
+    [
+     4522,
+     4
+    ],
+    [
+     4538,
+     4
+    ],
+    [
+     4546,
+     4
+    ],
+    [
+     4636,
+     4
+    ],
+    [
+     4682,
+     4
+    ],
+    [
+     4690,
+     4
+    ],
+    [
+     4718,
+     4
+    ],
+    [
+     4734,
+     4
+    ],
+    [
+     4750,
+     4
+    ],
+    [
+     4825,
+     4
+    ],
+    [
+     5121,
+     4
+    ],
+    [
+     5147,
+     5
+    ],
+    [
+     5161,
+     5
+    ],
+    [
+     5201,
+     4
+    ],
+    [
+     5946,
+     5
+    ],
+    [
+     5975,
+     5
+    ],
+    [
+     6001,
+     5
+    ],
+    [
+     7606,
+     4
+    ],
+    [
+     7736,
+     4
+    ],
+    [
+     7751,
+     4
+    ],
+    [
+     7870,
+     4
+    ],
+    [
+     8444,
+     4
+    ],
+    [
+     8541,
+     4
+    ],
+    [
+     8638,
+     4
+    ],
+    [
+     8741,
+     4
+    ],
+    [
+     8928,
+     4
+    ],
+    [
+     8987,
+     4
+    ],
+    [
+     9046,
+     4
+    ],
+    [
+     9215,
+     4
+    ],
+    [
+     9292,
+     4
+    ],
+    [
+     9369,
+     4
+    ],
+    [
+     9543,
+     4
+    ],
+    [
+     9631,
+     4
+    ],
+    [
+     9719,
+     4
+    ],
+    [
+     10047,
+     4
+    ],
+    [
+     10187,
+     4
+    ],
+    [
+     10204,
+     4
+    ],
+    [
+     10398,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "545": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 59,
+   "text": [
+    [
+     2798,
+     4
+    ],
+    [
+     2813,
+     4
+    ],
+    [
+     2932,
+     4
+    ],
+    [
+     3506,
+     4
+    ],
+    [
+     3603,
+     4
+    ],
+    [
+     3700,
+     4
+    ],
+    [
+     3803,
+     4
+    ],
+    [
+     3990,
+     4
+    ],
+    [
+     4049,
+     4
+    ],
+    [
+     4108,
+     4
+    ],
+    [
+     4277,
+     4
+    ],
+    [
+     4354,
+     4
+    ],
+    [
+     4431,
+     4
+    ],
+    [
+     4605,
+     4
+    ],
+    [
+     4693,
+     4
+    ],
+    [
+     4781,
+     4
+    ],
+    [
+     5109,
+     4
+    ],
+    [
+     5249,
+     4
+    ],
+    [
+     5266,
+     4
+    ],
+    [
+     5460,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "554": {
+   "events": [
+    {
+     "expect": "6802800080008000805a80070d242d0f80022804320043b90c07fe33022a04320043c70c2d058007fd3307042407052409062473011880140d",
+     "new": "6802800080008000800a80fe0c0104fe0c0105fe0c0106fe22058078802080fe2206807880108007042407052407062435010736000701a60d",
+     "note": "Cape Howl: skip walk-ins, waits, dialogue, camera, white fade; keep Dragoon force-facing, ambient volume, entity 7 hidden; place Karsh/Zoah/Marcy via their shortened walk-in scripts -> party changes, Kid joins",
+     "off": 3229
+    },
+    {
+     "expect": "4200c5000600c00080420100",
+     "new": "25c5000600c000800c0c0c00",
+     "note": "Cape Howl: entity 4 walk-in script 4 shortened to its end position",
+     "off": 1501
+    },
+    {
+     "expect": "420089017effc00080420100",
+     "new": "2589017effc000800c0c0c00",
+     "note": "Cape Howl: entity 5 walk-in script 4 shortened to its end position",
+     "off": 1686
+    },
+    {
+     "expect": "4200d8010d00c00080420100",
+     "new": "25d8010d00c000800c0c0c00",
+     "note": "Cape Howl: entity 6 walk-in script 4 shortened to its end position",
+     "off": 2038
+    },
+    {
+     "expect": "090d2a",
+     "new": "017210",
+     "note": "Cape Howl post-battle (entrance 4): white screen -> straight to Kid rename; nothing skipped touches music or anything that survives the room change",
+     "off": 3955
+    },
+    {
+     "expect": "023004020040c410",
+     "new": "0c0c0c0c0c013f11",
+     "note": "Cape Howl Kid refused (entrance 3): after Leena/Poshul are added: skip Kid walking away -> FE41 check",
+     "off": 4275
+    },
+    {
+     "expect": "090d27",
+     "new": "013f11",
+     "note": "Cape Howl Kid refused (entrance 3): every path meets here (1092 jumps straight here, skipping 10B3) - skip camera, Kid walking away, 450-frame wait, dialogue -> FE41 check",
+     "off": 4295
+    },
+    {
+     "expect": "0230040200405c11",
+     "new": "0c0c0c0c0c010612",
+     "note": "Cape Howl Kid refused (entrance 3): after FE41: skip goodbyes/turns/fade -> room change to map 32",
+     "off": 4424
+    },
+    {
+     "expect": "fe0c0180",
+     "new": "0c010612",
+     "note": "Cape Howl Kid refused (entrance 3): no-FE41 path: skip turns/fade -> room change to map 32",
+     "off": 4527
+    },
+    {
+     "expect": "c100fb3b80c10125c9047300c00080305187820ffbbc823c8080c4fb0d",
+     "new": "c100fb3b80c1012533ff1800c00080305187820ffb04820c0c0c0c0c0d",
+     "note": "Cape Howl: Kid cliff setup (party script 10, only run by 0DC7; original hides it behind a white fade) - same settings, but placed on her battle spot at normal size, no cliff pose wait",
+     "off": 984
+    },
+    {
+     "expect": "47013d0383802d0a803c8180c4fbb70010803c828007082407052e07062b9301c600018000805c00c0fe27004b00e000805c0f3c8480c4fb25c0fe2700c000809300470007052f07062c070d261210040210043c004353041710040145043304fecc043c8680c4fb2d0f803c01802d0880c0fb2d0f80fe0701305880cbfe07000d",
+     "new": "3d038380b7001080820ffb0482070d262533ff1800c00080930047003304fe3c01802d0880c0fb2d0f80fe0701305880fe07000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0d",
+     "note": "Cape Howl: Kid entrance subroutine (only run by 0DF5) - size set straight to normal 0x204 (no entity-8 shrink), placed on her battle spot (-205,24) so script 12 walk is zero-length; stand/C0/facing/FE07 in original order",
+     "off": 1013
+    },
+    {
+     "expect": "2d2d80",
+     "new": "01060a",
+     "note": "cutscene 0A03->0A06 (45 frames)",
+     "off": 2563
+    },
+    {
+     "expect": "e3fe110004e2620080008000",
+     "new": "07052707052807042a01630e",
+     "note": "cutscene 0E20->0E63 (15 frames)",
+     "off": 3616
+    },
+    {
+     "expect": "e304140004e22d1480c100810180c101e304150004e22d0f80a90401802d0880c004e3041600",
+     "new": "fe22058078800080fe22068078800080c100810180c101a90401802d0880c00488318001cf0e",
+     "note": "cutscene 0E74->0ECF (73 frames)",
+     "off": 3700
+    },
+    {
+     "expect": "41048047014200c201c0ffc00080420147002d05803058803a4106803d0102804200a5051efec000804201340136000400",
+     "new": "410480470147004106803d01028025a5051efec0008034013600040c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 05F5->05F5 (0 frames)",
+     "off": 1525
+    },
+    {
+     "expect": "c100fb0780c1013c8080c4fb00",
+     "new": "c100fb0780c1013c80800c0c00",
+     "note": "cutscene 063E->063E (0 frames)",
+     "off": 1598
+    },
+    {
+     "expect": "c100fb0780c1013c8180c4fb00",
+     "new": "c100fb0780c1013c81800c0c00",
+     "note": "cutscene 064B->064B (0 frames)",
+     "off": 1611
+    },
+    {
+     "expect": "4106804200e90099ffc0008042014104802efe3c048000",
+     "new": "41068025e90099ffc000804104803c04800c0c0c0c0c00",
+     "note": "cutscene 06F5->06F5 (0 frames)",
+     "off": 1781
+    },
+    {
+     "expect": "2d0f803058883a410680470142001d0198ffc0008042012d0580410580420072017dffc00080420100",
+     "new": "41068047014105802572017dffc000800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 070C->070C (0 frames)",
+     "off": 1804
+    },
+    {
+     "expect": "3058882d0a80410380b700f880470142009b017affc0008042012d0a80420075025dffc00080420147003d010280b70010804105803058803a4200e303f0fec000804201340136000500",
+     "new": "410380470147003d010280b700108041058025e303f0fec0008034013600050c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 075A->075A (0 frames)",
+     "off": 1882
+    },
+    {
+     "expect": "fe07004107803d0102804200c3058bfec00080420134013600fb00",
+     "new": "4107803d01028025c3058bfec0008034013600fb0c0c0c0c0c0c00",
+     "note": "cutscene 0929->0929 (0 frames)",
+     "off": 2345
+    },
+    {
+     "expect": "5e00f0805e0100",
+     "new": "5e0000800c0c00",
+     "note": "cutscene 0B83->0B83 (0 frames)",
+     "off": 2947
+    },
+    {
+     "expect": "7e05807f",
+     "new": "0c0c0c0c",
+     "note": "movie 5 removed",
+     "off": 3530
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 62,
+   "text": [
+    [
+     871,
+     5
+    ],
+    [
+     966,
+     5
+    ],
+    [
+     1577,
+     4
+    ],
+    [
+     2079,
+     5
+    ],
+    [
+     2546,
+     5
+    ],
+    [
+     2593,
+     5
+    ],
+    [
+     2615,
+     5
+    ],
+    [
+     2990,
+     4
+    ],
+    [
+     3006,
+     4
+    ],
+    [
+     3050,
+     4
+    ],
+    [
+     3066,
+     4
+    ],
+    [
+     3363,
+     5
+    ],
+    [
+     3372,
+     5
+    ],
+    [
+     3398,
+     5
+    ],
+    [
+     3567,
+     5
+    ],
+    [
+     3592,
+     5
+    ],
+    [
+     3640,
+     5
+    ],
+    [
+     3671,
+     5
+    ],
+    [
+     3761,
+     5
+    ],
+    [
+     3770,
+     5
+    ],
+    [
+     3931,
+     5
+    ],
+    [
+     4004,
+     5
+    ],
+    [
+     4022,
+     5
+    ],
+    [
+     4043,
+     5
+    ],
+    [
+     4071,
+     5
+    ],
+    [
+     4103,
+     5
+    ],
+    [
+     4152,
+     5
+    ],
+    [
+     4161,
+     5
+    ],
+    [
+     4181,
+     5
+    ],
+    [
+     4345,
+     5
+    ],
+    [
+     4362,
+     5
+    ],
+    [
+     4394,
+     5
+    ],
+    [
+     4453,
+     5
+    ],
+    [
+     4465,
+     5
+    ],
+    [
+     4499,
+     5
+    ],
+    [
+     4521,
+     5
+    ]
+   ],
+   "trims": [
+    [
+     5,
+     "05a038545d576d01325d5020645a602055605e5f20525a59594c014f5a204c5e20645a60735d50205f5a574f676e0148534c5f204c5d5020645a60205f53545956545973676e020138505f2062545f53205f5350205b5d5a525d4c58db01584c5f5067040f01757575395a574f205a59204c205e504e5a594f0175757532575d5452535fdb203a73575720515452535f00",
+     "38505f2062545f53205f5350205b5d5a525d4c58db01584c5f5067040f01757575395a574f205a59204c205e504e5a594f0175757532575d5452535fdb203a73575720515452535f00"
+    ]
+   ],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "563": {
+   "events": [
+    {
+     "expect": "2d4b80",
+     "new": "01bc05",
+     "note": "Kid choices (map 65): after the white fade-in starts -> choice 1",
+     "off": 1264
+    },
+    {
+     "expect": "a9808080",
+     "new": "0c014008",
+     "note": "Kid choices (map 65): choice 1 Travel together -> white fade + room change",
+     "off": 1539
+    },
+    {
+     "expect": "c100813b80",
+     "new": "0c0c019a06",
+     "note": "Kid choices (map 65): choice 1 Refuse -> choice 2",
+     "off": 1610
+    },
+    {
+     "expect": "a9800180",
+     "new": "0c014008",
+     "note": "Kid choices (map 65): choice 2 Travel together -> white fade + room change",
+     "off": 2032
+    },
+    {
+     "expect": "2d0f80",
+     "new": "010807",
+     "note": "Kid choices (map 65): choice 2 Refuse -> choice 3",
+     "off": 1744
+    },
+    {
+     "expect": "2d0f80",
+     "new": "014008",
+     "note": "Kid choices (map 65): choice 3 Travel together -> white fade + room change",
+     "off": 1954
+    },
+    {
+     "expect": "a9810180",
+     "new": "0c016c07",
+     "note": "Kid choices (map 65): choice 3 Refuse -> white fade, Kid leaves party, back to Cape Howl",
+     "off": 1860
+    },
+    {
+     "expect": "680280ff80ff80ff8001800780240909253501fe3501fd6802",
+     "new": "3501fe3501fdfe290580fe290680fe020180fe0c0180016d04",
+     "note": "Cape Howl intro: keep party 35 flags, FE29 x2, FE02, Serge FE0C; -> SET_NEXT_ROOM(62, 2)",
+     "off": 1059
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01e605",
+     "note": "cutscene 05D8->05E6 (30 frames)",
+     "off": 1496
+    },
+    {
+     "expect": "a9800480fe22068078800080fe22058078800080fe",
+     "new": "a9ff01802d0880c0ffa9fe01802d0880c0fe017d08",
+     "note": "cutscene 084B->087D (136 frames)",
+     "off": 2123
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 65,
+   "text": [
+    [
+     733,
+     4
+    ],
+    [
+     801,
+     5
+    ],
+    [
+     873,
+     4
+    ],
+    [
+     901,
+     4
+    ],
+    [
+     926,
+     4
+    ],
+    [
+     1270,
+     5
+    ],
+    [
+     1288,
+     5
+    ],
+    [
+     1323,
+     5
+    ],
+    [
+     1360,
+     5
+    ],
+    [
+     1393,
+     5
+    ],
+    [
+     1409,
+     5
+    ],
+    [
+     1431,
+     5
+    ],
+    [
+     1557,
+     5
+    ],
+    [
+     1577,
+     5
+    ],
+    [
+     1600,
+     5
+    ],
+    [
+     1639,
+     5
+    ],
+    [
+     1658,
+     5
+    ],
+    [
+     1764,
+     5
+    ],
+    [
+     1878,
+     5
+    ],
+    [
+     1983,
+     5
+    ],
+    [
+     2002,
+     5
+    ],
+    [
+     2022,
+     5
+    ],
+    [
+     2062,
+     5
+    ],
+    [
+     2082,
+     5
+    ],
+    [
+     2102,
+     5
+    ],
+    [
+     2179,
+     4
+    ],
+    [
+     2309,
+     4
+    ],
+    [
+     2324,
+     4
+    ],
+    [
+     2443,
+     4
+    ],
+    [
+     3017,
+     4
+    ],
+    [
+     3114,
+     4
+    ],
+    [
+     3211,
+     4
+    ],
+    [
+     3314,
+     4
+    ],
+    [
+     3501,
+     4
+    ],
+    [
+     3560,
+     4
+    ],
+    [
+     3619,
+     4
+    ],
+    [
+     3788,
+     4
+    ],
+    [
+     3865,
+     4
+    ],
+    [
+     3942,
+     4
+    ],
+    [
+     4116,
+     4
+    ],
+    [
+     4204,
+     4
+    ],
+    [
+     4292,
+     4
+    ],
+    [
+     4620,
+     4
+    ],
+    [
+     4760,
+     4
+    ],
+    [
+     4777,
+     4
+    ],
+    [
+     4971,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "569": {
+   "events": [
+    {
+     "expect": "3d010280410c80420013f49fffc0008042013c048000",
+     "new": "3d010280410c802513f49fffc00080302f823c048000",
+     "note": "Fossil Valley: Solt walk to battle spot -> placed there, facing the way the walk faces (start/end from INIT and script)",
+     "off": 1023
+    },
+    {
+     "expect": "3d010280410c8042007ff41d00c0008042013c048000",
+     "new": "3d010280410c80257ff41d00c000803015823c048000",
+     "note": "Fossil Valley: Peppor walk to battle spot -> placed there, facing the way the walk faces (start/end from INIT and script)",
+     "off": 1104
+    },
+    {
+     "expect": "fe1d3c8000802d3c80882080",
+     "new": "fe1d3c80008088208001d502",
+     "note": "cutscene 02C9->02D5 (60 frames)",
+     "off": 713
+    },
+    {
+     "expect": "020a040000403303e3",
+     "new": "070964090a64013f03",
+     "note": "cutscene 02D6->033F (30 frames)",
+     "off": 726
+    },
+    {
+     "expect": "2d3c80e30a1d0004e2e3091e0004e2070a8509098535010a350109",
+     "new": "35010a35010936000a360009fe1d3c800080070a85090985018b03",
+     "note": "cutscene 0361->038B (120 frames)",
+     "off": 865
+    },
+    {
+     "expect": "a80000802d3c80e30a1f0004e2",
+     "new": "a8000080fe1d3c80008001d803",
+     "note": "cutscene 03B0->03D8 (120 frames)",
+     "off": 944
+    },
+    {
+     "expect": "420072f28101c000804201420017f28403c0008042014200e0f14f05c00080420100",
+     "new": "25e0f14f05c000800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 0415->0415 (0 frames)",
+     "off": 1045
+    },
+    {
+     "expect": "420029f38a01c000804201420017f28403c0008042014200e0f14f05c00080420100",
+     "new": "25e0f14f05c000800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 0466->0466 (0 frames)",
+     "off": 1126
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 67,
+   "text": [
+    [
+     201,
+     4
+    ],
+    [
+     209,
+     4
+    ],
+    [
+     225,
+     4
+    ],
+    [
+     233,
+     4
+    ],
+    [
+     287,
+     4
+    ],
+    [
+     295,
+     4
+    ],
+    [
+     311,
+     4
+    ],
+    [
+     319,
+     4
+    ],
+    [
+     391,
+     5
+    ],
+    [
+     481,
+     4
+    ],
+    [
+     493,
+     4
+    ],
+    [
+     523,
+     4
+    ],
+    [
+     542,
+     4
+    ],
+    [
+     571,
+     4
+    ],
+    [
+     590,
+     4
+    ],
+    [
+     740,
+     5
+    ],
+    [
+     746,
+     5
+    ],
+    [
+     752,
+     5
+    ],
+    [
+     766,
+     5
+    ],
+    [
+     777,
+     5
+    ],
+    [
+     783,
+     5
+    ],
+    [
+     789,
+     5
+    ],
+    [
+     795,
+     5
+    ],
+    [
+     801,
+     5
+    ],
+    [
+     819,
+     5
+    ],
+    [
+     825,
+     5
+    ],
+    [
+     957,
+     5
+    ],
+    [
+     963,
+     5
+    ],
+    [
+     969,
+     5
+    ],
+    [
+     1874,
+     4
+    ],
+    [
+     1889,
+     4
+    ],
+    [
+     2008,
+     4
+    ],
+    [
+     2582,
+     4
+    ],
+    [
+     2679,
+     4
+    ],
+    [
+     2776,
+     4
+    ],
+    [
+     2879,
+     4
+    ],
+    [
+     3066,
+     4
+    ],
+    [
+     3125,
+     4
+    ],
+    [
+     3184,
+     4
+    ],
+    [
+     3353,
+     4
+    ],
+    [
+     3430,
+     4
+    ],
+    [
+     3507,
+     4
+    ],
+    [
+     3681,
+     4
+    ],
+    [
+     3769,
+     4
+    ],
+    [
+     3857,
+     4
+    ],
+    [
+     4185,
+     4
+    ],
+    [
+     4325,
+     4
+    ],
+    [
+     4342,
+     4
+    ],
+    [
+     4536,
+     4
+    ]
+   ],
+   "trims": [
+    [
+     11,
+     "4850204c5d5020545961505e5f54524c5f545952204c015e605b505d594c5f605d4c57205b5350595a5850595a5901605b205f53505d50262626013a5f20545e205a515123575458545f5e205f5a205f53502626260201395064db204c5d5020645a60205f53500150635a5d4e545e5f5e206250205e50595f20515a5d6e017575754a505edb206250204c5d50017575753f5adb206250735d5020595a5f00",
+     "395064db204c5d5020645a60205f53500150635a5d4e545e5f5e206250205e50595f20515a5d6e017575754a505edb206250204c5d50017575753f5adb206250735d5020595a5f00"
+    ]
+   ],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "596": {
+   "events": [
+    {
+     "expect": "c600028000802d3c80",
+     "new": "c60002800080013102",
+     "note": "cutscene 0223->0231 (60 frames)",
+     "off": 547
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 76,
+   "text": [
+    [
+     160,
+     5
+    ],
+    [
+     189,
+     5
+    ],
+    [
+     440,
+     4
+    ],
+    [
+     459,
+     4
+    ],
+    [
+     503,
+     5
+    ],
+    [
+     509,
+     4
+    ],
+    [
+     529,
+     4
+    ],
+    [
+     537,
+     4
+    ],
+    [
+     556,
+     4
+    ],
+    [
+     585,
+     5
+    ],
+    [
+     599,
+     5
+    ],
+    [
+     611,
+     4
+    ],
+    [
+     644,
+     4
+    ],
+    [
+     719,
+     4
+    ],
+    [
+     732,
+     4
+    ],
+    [
+     740,
+     4
+    ],
+    [
+     814,
+     5
+    ],
+    [
+     881,
+     4
+    ],
+    [
+     972,
+     4
+    ],
+    [
+     977,
+     5
+    ],
+    [
+     988,
+     4
+    ],
+    [
+     996,
+     5
+    ],
+    [
+     1026,
+     4
+    ],
+    [
+     1042,
+     4
+    ],
+    [
+     1057,
+     4
+    ],
+    [
+     1071,
+     5
+    ],
+    [
+     1291,
+     5
+    ],
+    [
+     1302,
+     5
+    ],
+    [
+     1317,
+     5
+    ],
+    [
+     1417,
+     4
+    ],
+    [
+     1428,
+     4
+    ],
+    [
+     2215,
+     4
+    ],
+    [
+     2230,
+     4
+    ],
+    [
+     2349,
+     4
+    ],
+    [
+     2923,
+     4
+    ],
+    [
+     3020,
+     4
+    ],
+    [
+     3117,
+     4
+    ],
+    [
+     3220,
+     4
+    ],
+    [
+     3407,
+     4
+    ],
+    [
+     3466,
+     4
+    ],
+    [
+     3525,
+     4
+    ],
+    [
+     3694,
+     4
+    ],
+    [
+     3771,
+     4
+    ],
+    [
+     3848,
+     4
+    ],
+    [
+     4022,
+     4
+    ],
+    [
+     4110,
+     4
+    ],
+    [
+     4198,
+     4
+    ],
+    [
+     4526,
+     4
+    ],
+    [
+     4666,
+     4
+    ],
+    [
+     4683,
+     4
+    ],
+    [
+     4877,
+     4
+    ]
+   ],
+   "trims": [
+    [
+     24,
+     "395064db2062505d5059735f20645a60015a5920080a735e204d5a4c5f205f5350015a5f53505d204f4c646e203a73582055504c575a605e2626260201395a6220624c5e205f5350205d544f506e017575753a5f20624c5e20525d504c5f67017575753a5f20624c5e205f505d5d544d57506700",
+     "395a6220624c5e205f5350205d544f506e017575753a5f20624c5e20525d504c5f67017575753a5f20624c5e205f505d5d544d57506700"
+    ]
+   ],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "602": {
+   "events": [
+    {
+     "expect": "300080cb4200d4feb7fec000804201420000009cffc00080420133ff0a33fe0a33fd0a420000006603c000804201420054016204c000804201340100",
+     "new": "3000802554016204c0008034010c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Termina: Glenn walk away (0A/4, only run by 0518) -> placed where his walk ends, 34 01 as the original",
+     "off": 2682
+    },
+    {
+     "expect": "5e005a805e01",
+     "new": "5e0000805e01",
+     "note": "Termina Glenn: camera back to Serge instantly",
+     "off": 1310
+    },
+    {
+     "expect": "054021",
+     "new": "0c0c0c",
+     "note": "Termina first Kid talk: do not lower the music for the (skipped) talk - the restore at 048A came too soon after and left it silent",
+     "off": 992
+    },
+    {
+     "expect": "054b21",
+     "new": "0c0c0c",
+     "note": "Termina first Kid talk: no music restore (it was never lowered)",
+     "off": 1162
+    },
+    {
+     "expect": "2d0a8030be8847014200c200de01c000804201470000",
+     "new": "30be88470125c200de01c0008047000c0c0c0c0c0c00",
+     "note": "Termina: Serge step-aside (party script 4, only run by 0427 FF/4) -> end spot, no walk",
+     "off": 303
+    },
+    {
+     "expect": "2d3c80410480420030004901c0008042014105802e0433fe0433fd04ccfd00",
+     "new": "2530004901c000804105802e0433fe0433fd040c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Termina: Serge back in place (party script 5, only run by 046B FF/5) -> end spot, speed 5 as the original leaves it, turns",
+     "off": 325
+    },
+    {
+     "expect": "07ff45",
+     "new": "09ff45",
+     "note": "Termina first Kid talk: Serge-back script run blocking, so he is in place before the party regroups (her text no longer holds the scene open)",
+     "off": 1131
+    },
+    {
+     "expect": "a980ff80a9808080c480e304470008e2",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c01de0f",
+     "note": "Termina Kid: answer 1: skip Serge nod + Kid line -> CALL 10D5 (item + party screen)",
+     "off": 4046
+    },
+    {
+     "expect": "a980ff80a9808080c480e304490008e2",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c011610",
+     "note": "Termina Kid: answer 2/2: skip nod + line -> CALL 10D5",
+     "off": 4102
+    },
+    {
+     "expect": "e3044f0000e22d1e80",
+     "new": "0c0c0c0c0c0c01ed10",
+     "note": "Termina Kid: 10D5: skip Kid line + 30-frame wait (var 001A writes kept)",
+     "off": 4324
+    },
+    {
+     "expect": "e304520000e2090489",
+     "new": "0c0c0c0c0c0c017411",
+     "note": "Termina Kid: 10D5, Kid not in party after the screen: skip her line and walk away -> hidden",
+     "off": 4459
+    },
+    {
+     "expect": "a980ff80a9808180c4802d0a80e3044a0040e22d0a8031040084cc04a90404802d0a80e3044b0008e2a90401802d0a80330480cc040704682d0a800980662d1e80101a00010440e3044c0008e22d1e80101a000104406200800080008000804d80",
+     "new": "101a000104400980660c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c018510",
+     "note": "Termina Kid: answer 2/3: skip anims, lines, Kid walk; keep var 001A and the Serge walk -> item text + item",
+     "off": 4132
+    },
+    {
+     "expect": "2d2880e3044e0008e2090489",
+     "new": "0c0c0c0c0c0c0c0c0c01a010",
+     "note": "Termina Kid: answer 2/3 after the item: skip wait, Kid line and walk away -> hidden",
+     "off": 4244
+    },
+    {
+     "expect": "62a080",
+     "new": "012704",
+     "note": "cutscene 0402->0427 (0 frames)",
+     "off": 1026
+    },
+    {
+     "expect": "09046433ff04",
+     "new": "090464016804",
+     "note": "cutscene 042A->0468 (30 frames)",
+     "off": 1066
+    },
+    {
+     "expect": "33080ac1000a1381c1012d3c805d00fdff45ff5a00e05d0133ff0a33fe0a",
+     "new": "c1000a1381c1015d00fdff45ff0000e00c0ca90a01802d0880c00a011505",
+     "note": "cutscene 04A5->0515 (128 frames)",
+     "off": 1189
+    },
+    {
+     "expect": "2d3c80",
+     "new": "016705",
+     "note": "cutscene 0564->0567 (60 frames)",
+     "off": 1380
+    },
+    {
+     "expect": "fe1db4807f802d3c80",
+     "new": "fe1db4807f80017905",
+     "note": "cutscene 0570->0579 (60 frames)",
+     "off": 1392
+    },
+    {
+     "expect": "33fd09",
+     "new": "012006",
+     "note": "cutscene 05E4->0620 (0 frames)",
+     "off": 1508
+    },
+    {
+     "expect": "620080648000",
+     "new": "090a66018606",
+     "note": "cutscene 0626->0686 (0 frames)",
+     "off": 1574
+    },
+    {
+     "expect": "33808133818033fd80ccfdbf00fdbf01c100800081c1016200805a80008000800080e381160000e2a9808080c4802d1e80a980",
+     "new": "c6008e810080bf00fdbf01a98001802d0880c080a9fd01802d0880c0fdc1000a1381c101a90a01802d0880c00a090a6601a907",
+     "note": "cutscene 06B1->07A9 (114 frames)",
+     "off": 1713
+    },
+    {
+     "expect": "33ff0433fe0433fd04330480cc04bf00fdbf01c100800081c1016200805a80008000800080e304220000e2a9808080c4802d1e",
+     "new": "c6008e810080bf00fdbf01a98001802d0880c080a9fd01802d0880c0fdc1000a1381c101a90a01802d0880c00a090a6601de08",
+     "note": "cutscene 07E0->08DE (114 frames)",
+     "off": 2016
+    },
+    {
+     "expect": "33fffb",
+     "new": "01940e",
+     "note": "cutscene 0E5F->0E94 (15 frames)",
+     "off": 3679
+    },
+    {
+     "expect": "e38558",
+     "new": "01b212",
+     "note": "cutscene 126A->12B2 (0 frames)",
+     "off": 4714
+    },
+    {
+     "expect": "07ff67",
+     "new": "01ef12",
+     "note": "cutscene 12E6->12EF (0 frames)",
+     "off": 4838
+    },
+    {
+     "expect": "420030004901c00080420100",
+     "new": "2530004901c000800c0c0c00",
+     "note": "cutscene 0239->0239 (0 frames)",
+     "off": 569
+    },
+    {
+     "expect": "cacb420000004d0ac00080420100",
+     "new": "2500004d0ac000800c0c0c0c0c00",
+     "note": "cutscene 02F2->02F2 (0 frames)",
+     "off": 754
+    },
+    {
+     "expect": "c100fb1380c101b7000c803c81802d2d80c600208100809300c4fbb70010803d0001803c01802d0880c0fb36000900",
+     "new": "c100fb1380c1019300b70010803d0001803c01802d0880c0fb3600093c01800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 0AFB->0AFB (0 frames)",
+     "off": 2811
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 78,
+   "text": [
+    [
+     1037,
+     5
+    ],
+    [
+     1048,
+     5
+    ],
+    [
+     1057,
+     5
+    ],
+    [
+     1088,
+     5
+    ],
+    [
+     1102,
+     5
+    ],
+    [
+     1119,
+     5
+    ],
+    [
+     1134,
+     5
+    ],
+    [
+     1240,
+     5
+    ],
+    [
+     1250,
+     5
+    ],
+    [
+     1256,
+     5
+    ],
+    [
+     1262,
+     5
+    ],
+    [
+     1272,
+     5
+    ],
+    [
+     1286,
+     5
+    ],
+    [
+     1354,
+     5
+    ],
+    [
+     1528,
+     5
+    ],
+    [
+     1545,
+     5
+    ],
+    [
+     1562,
+     5
+    ],
+    [
+     1585,
+     5
+    ],
+    [
+     1602,
+     5
+    ],
+    [
+     1619,
+     5
+    ],
+    [
+     1647,
+     5
+    ],
+    [
+     1664,
+     5
+    ],
+    [
+     1778,
+     5
+    ],
+    [
+     1804,
+     5
+    ],
+    [
+     1836,
+     5
+    ],
+    [
+     1858,
+     5
+    ],
+    [
+     1868,
+     5
+    ],
+    [
+     1885,
+     5
+    ],
+    [
+     1901,
+     5
+    ],
+    [
+     1934,
+     5
+    ],
+    [
+     1944,
+     5
+    ],
+    [
+     1955,
+     5
+    ],
+    [
+     1978,
+     5
+    ],
+    [
+     2084,
+     5
+    ],
+    [
+     2110,
+     5
+    ],
+    [
+     2142,
+     5
+    ],
+    [
+     2167,
+     5
+    ],
+    [
+     2177,
+     5
+    ],
+    [
+     2194,
+     5
+    ],
+    [
+     2210,
+     5
+    ],
+    [
+     2243,
+     5
+    ],
+    [
+     2253,
+     5
+    ],
+    [
+     2264,
+     5
+    ],
+    [
+     2290,
+     5
+    ],
+    [
+     2511,
+     4
+    ],
+    [
+     2525,
+     4
+    ],
+    [
+     2546,
+     4
+    ],
+    [
+     2554,
+     4
+    ],
+    [
+     2585,
+     4
+    ],
+    [
+     2595,
+     4
+    ],
+    [
+     2778,
+     4
+    ],
+    [
+     3021,
+     4
+    ],
+    [
+     3029,
+     4
+    ],
+    [
+     3436,
+     4
+    ],
+    [
+     3646,
+     4
+    ],
+    [
+     3666,
+     4
+    ],
+    [
+     3697,
+     4
+    ],
+    [
+     3704,
+     4
+    ],
+    [
+     3709,
+     4
+    ],
+    [
+     3717,
+     4
+    ],
+    [
+     3724,
+     4
+    ],
+    [
+     3823,
+     5
+    ],
+    [
+     3850,
+     5
+    ],
+    [
+     3935,
+     5
+    ],
+    [
+     3962,
+     5
+    ],
+    [
+     4539,
+     5
+    ],
+    [
+     4584,
+     4
+    ],
+    [
+     4592,
+     4
+    ],
+    [
+     4623,
+     4
+    ],
+    [
+     4631,
+     4
+    ],
+    [
+     4725,
+     5
+    ],
+    [
+     4736,
+     5
+    ],
+    [
+     4747,
+     5
+    ],
+    [
+     4758,
+     5
+    ],
+    [
+     4769,
+     5
+    ],
+    [
+     4780,
+     5
+    ],
+    [
+     4867,
+     4
+    ],
+    [
+     4875,
+     4
+    ],
+    [
+     4946,
+     4
+    ],
+    [
+     5031,
+     4
+    ],
+    [
+     5047,
+     5
+    ],
+    [
+     5053,
+     4
+    ],
+    [
+     5067,
+     4
+    ],
+    [
+     5079,
+     4
+    ],
+    [
+     5084,
+     5
+    ],
+    [
+     5102,
+     4
+    ],
+    [
+     5665,
+     5
+    ],
+    [
+     5715,
+     4
+    ],
+    [
+     5845,
+     4
+    ],
+    [
+     5860,
+     4
+    ],
+    [
+     5979,
+     4
+    ],
+    [
+     6553,
+     4
+    ],
+    [
+     6650,
+     4
+    ],
+    [
+     6747,
+     4
+    ],
+    [
+     6850,
+     4
+    ],
+    [
+     7037,
+     4
+    ],
+    [
+     7096,
+     4
+    ],
+    [
+     7155,
+     4
+    ],
+    [
+     7324,
+     4
+    ],
+    [
+     7401,
+     4
+    ],
+    [
+     7478,
+     4
+    ],
+    [
+     7652,
+     4
+    ],
+    [
+     7740,
+     4
+    ],
+    [
+     7828,
+     4
+    ],
+    [
+     8156,
+     4
+    ],
+    [
+     8296,
+     4
+    ],
+    [
+     8313,
+     4
+    ],
+    [
+     8507,
+     4
+    ]
+   ],
+   "trims": [
+    [
+     64,
+     "08016d0132575d5452535fdb205f534c5f735e205e505f5f57504f6701485073615020525a5f5f4c205e59504c562054595f5a0147545b505d203e4c595a5d2602014a5a6020525a5f5f4c205154594f205a605f2062534c5f015f535a5e5020324e4c4e544c20355d4c525a5a595e204c5d5001605b205f5adb205d5452535f6e020148536420624c5e200807205f5d64545973015f5a204e4c5b5f605d5020644c6e02013a73615020525a5f205e5a5850204d605e5459505e5e015f53505d50204c5e2062505757db205e5a203a73575701525a2062545f5320644c260201395a6220734d5a605f20545fdb2008006e01757575403cdb2057505f735e20525a67017575753f5adb203a20625a59735f20525a00",
+     "395a6220734d5a605f20545fdb2008006e01757575403cdb2057505f735e20525a67017575753f5adb203a20625a59735f20525a00"
+    ],
+    [
+     67,
+     "08016d0132575d5452535fdb205f534c5f735e205e505f5f57504f6701485073615020525a5f5f4c205e59504c562054595f5a0147545b505d203e4c595a5d2602014a5a6020525a5f5f4c205154594f205a605f2062534c5f015f535020324e4c4e544c20355d4c525a5a595e204c5d5001605b205f5adb205d5452535f6e020132594f20625364205f534c5f200807014d575a565020624c5e205f5d64545973205f5a014e4c5b5f605d5020644c6e02013a73615020525a5f205e5a5850204d605e5459505e5e015f53505d50204c5e2062505757db205e5a203a73575701525a204c575a59522062545f5320644c260201395a6220734d5a605f20545fdb2008006e01757575403cdb2057505f735e20525a67017575753f5adb203a20625a59735f20525a00",
+     "395a6220734d5a605f20545fdb2008006e01757575403cdb2057505f735e20525a67017575753f5adb203a20625a59735f20525a00"
+    ],
+    [
+     70,
+     "08016d0132575d5452535fdb205f534c5f735e205e505f5f57504f6701485073615020525a5f5f4c205e59504c562054595f5a0147545b505d203e4c595a5d2602014a5a6020525a5f5f4c205154594f205a605f2062534c5f015f535020324e4c4e544c20355d4c525a5a595e204c5d5001605b205f5adb205d5452535f6e020132594f20625364205f534c5f200807014d575a565020624c5e205f5d64545973205f5a014e4c5b5f605d5020644c6e02013a73615020525a5f205e5a5850204d605e5459505e5e015f53505d50204c5e2062505757db205e5a203a73575701525a204c575a59522062545f5320644c260201395a6220734d5a605f20545fdb2008006e01757575403cdb2057505f735e20525a67017575753f5adb203a20625a59735f20525a00",
+     "395a6220734d5a605f20545fdb2008006e01757575403cdb2057505f735e20525a67017575753f5adb203a20625a59735f20525a00"
+    ],
+    [
+     72,
+     "08016d0148534c5f735d5020645a60204c515d4c544f205a516e01355a59735f2052546150205850205f534c5f205d604d4d545e5326014a5a60735d50204c20584c59db204c5d5059735f20644c6e0201355a59735f20644c20624c59594c2056595a622062534c5f01534c5b5b5059504f205f50592064504c5d5e204c525adb014c594f2062534c5f205f53502053505757735e20525a545973015a59205d5452535f20595a626e02014a505d205a595764204e5760505e204c5d50205f534c5f01324e4c4e544c20355d4c525a5a5920585a4d204c594f205f5350545d0157504c4f505ddb205f534c5f200805204d575a565026020132596420545961505e5f54524c5f545a592054595f5a205f53502001355d4c525a5a595e20534c5e20525a5f5f4c205e5f4c5d5f2062545f53014e53504e56545973205a605f200805735e20584c595a5d260201345a5850205a59200800db0157505f735e20525a2601757575403cdb2057505f735e204f5a20545f017575753f5adb203a205d5051605e5000",
+     "345a5850205a59200800db0157505f735e20525a2601757575403cdb2057505f735e204f5a20545f017575753f5adb203a205d5051605e5000"
+    ],
+    [
+     95,
+     "3a5f735e20535a5f205e5f4c594f545952205459205f5350205e6059db015e5a203a7358205e5f4c64545952205459205f5350205e534c4f50015f5a204e5a5a57205a51512602013a735820595a5f205e5a5850205654594f205a5120535a5a4f576058015a5d205e5a58505f53545952db205e5a204f5a59735f2052505f20585001625d5a5952260201355a20645a602052505f205864204f5d54515f6e0175757546594f505d5e5f5a5a4f017575753a204f5a59735f2060594f505d5e5f4c594f00",
+     "355a20645a602052505f205864204f5d54515f6e0175757546594f505d5e5f5a5a4f017575753a204f5a59735f2060594f505d5e5f4c594f00"
+    ]
+   ],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "650": {
+   "events": [
+    {
+     "expect": "2d1e80cacb4200a1fed3ffc00080420133fffb33fefb",
+     "new": "25a1fed3ffc000805d00eeffcaff0000e00c0c018a01",
+     "note": "cutscene 014F->018A (30 frames)",
+     "off": 335
+    },
+    {
+     "expect": "2d3c80",
+     "new": "018408",
+     "note": "cutscene 085D->0884 (60 frames)",
+     "off": 2141
+    },
+    {
+     "expect": "6200809680008000800080e0350000",
+     "new": "4701470025740246ffc00080018609",
+     "note": "cutscene 0910->0986 (0 frames)",
+     "off": 2320
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 94,
+   "text": [
+    [
+     244,
+     4
+    ],
+    [
+     260,
+     4
+    ],
+    [
+     277,
+     4
+    ],
+    [
+     327,
+     4
+    ],
+    [
+     363,
+     4
+    ],
+    [
+     388,
+     5
+    ],
+    [
+     407,
+     4
+    ],
+    [
+     415,
+     4
+    ],
+    [
+     429,
+     4
+    ],
+    [
+     460,
+     4
+    ],
+    [
+     725,
+     4
+    ],
+    [
+     733,
+     4
+    ],
+    [
+     779,
+     4
+    ],
+    [
+     837,
+     4
+    ],
+    [
+     842,
+     5
+    ],
+    [
+     901,
+     5
+    ],
+    [
+     907,
+     5
+    ],
+    [
+     975,
+     4
+    ],
+    [
+     988,
+     4
+    ],
+    [
+     993,
+     5
+    ],
+    [
+     1005,
+     4
+    ],
+    [
+     1010,
+     5
+    ],
+    [
+     1022,
+     4
+    ],
+    [
+     1157,
+     4
+    ],
+    [
+     1162,
+     5
+    ],
+    [
+     1168,
+     4
+    ],
+    [
+     1268,
+     4
+    ],
+    [
+     1273,
+     5
+    ],
+    [
+     1282,
+     4
+    ],
+    [
+     1343,
+     4
+    ],
+    [
+     1624,
+     4
+    ],
+    [
+     1667,
+     4
+    ],
+    [
+     1685,
+     4
+    ],
+    [
+     1749,
+     5
+    ],
+    [
+     1804,
+     5
+    ],
+    [
+     1818,
+     5
+    ],
+    [
+     1827,
+     5
+    ],
+    [
+     1860,
+     5
+    ],
+    [
+     1878,
+     5
+    ],
+    [
+     1884,
+     5
+    ],
+    [
+     1890,
+     5
+    ],
+    [
+     1896,
+     5
+    ],
+    [
+     1914,
+     5
+    ],
+    [
+     1920,
+     5
+    ],
+    [
+     2096,
+     4
+    ],
+    [
+     2106,
+     4
+    ],
+    [
+     2133,
+     4
+    ],
+    [
+     2155,
+     5
+    ],
+    [
+     2175,
+     4
+    ],
+    [
+     2194,
+     5
+    ],
+    [
+     2208,
+     4
+    ],
+    [
+     2216,
+     4
+    ],
+    [
+     2339,
+     4
+    ],
+    [
+     2389,
+     4
+    ],
+    [
+     2394,
+     5
+    ],
+    [
+     2400,
+     4
+    ],
+    [
+     2405,
+     5
+    ],
+    [
+     2411,
+     4
+    ],
+    [
+     2454,
+     4
+    ],
+    [
+     2699,
+     4
+    ],
+    [
+     2714,
+     4
+    ],
+    [
+     2833,
+     4
+    ],
+    [
+     3407,
+     4
+    ],
+    [
+     3504,
+     4
+    ],
+    [
+     3601,
+     4
+    ],
+    [
+     3704,
+     4
+    ],
+    [
+     3891,
+     4
+    ],
+    [
+     3950,
+     4
+    ],
+    [
+     4009,
+     4
+    ],
+    [
+     4178,
+     4
+    ],
+    [
+     4255,
+     4
+    ],
+    [
+     4332,
+     4
+    ],
+    [
+     4506,
+     4
+    ],
+    [
+     4594,
+     4
+    ],
+    [
+     4682,
+     4
+    ],
+    [
+     5010,
+     4
+    ],
+    [
+     5150,
+     4
+    ],
+    [
+     5167,
+     4
+    ],
+    [
+     5361,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "656": {
+   "events": [
+    {
+     "expect": "fe1d3c8000802d3c80",
+     "new": "fe1d3c800080017201",
+     "note": "cutscene 0161->0172 (120 frames)",
+     "off": 353
+    },
+    {
+     "expect": "e26200800080008000",
+     "new": "c6001b81008001aa01",
+     "note": "cutscene 0195->01AA (30 frames)",
+     "off": 405
+    },
+    {
+     "expect": "2d3c8033a980cca9c100",
+     "new": "c100a92980c101011203",
+     "note": "cutscene 02F0->0312 (60 frames)",
+     "off": 752
+    },
+    {
+     "expect": "e01200",
+     "new": "013d03",
+     "note": "cutscene 032D->033D (60 frames)",
+     "off": 813
+    },
+    {
+     "expect": "e22d1e",
+     "new": "018203",
+     "note": "cutscene 037E->0382 (30 frames)",
+     "off": 894
+    },
+    {
+     "expect": "e26200",
+     "new": "01ae03",
+     "note": "cutscene 039F->03AE (30 frames)",
+     "off": 927
+    },
+    {
+     "expect": "e01f00",
+     "new": "010305",
+     "note": "cutscene 04ED->0503 (0 frames)",
+     "off": 1261
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 96,
+   "text": [
+    [
+     342,
+     4
+    ],
+    [
+     362,
+     4
+    ],
+    [
+     450,
+     4
+    ],
+    [
+     543,
+     4
+    ],
+    [
+     554,
+     4
+    ],
+    [
+     584,
+     4
+    ],
+    [
+     620,
+     4
+    ],
+    [
+     628,
+     4
+    ],
+    [
+     639,
+     4
+    ],
+    [
+     657,
+     4
+    ],
+    [
+     665,
+     4
+    ],
+    [
+     691,
+     4
+    ],
+    [
+     711,
+     4
+    ],
+    [
+     777,
+     5
+    ],
+    [
+     786,
+     4
+    ],
+    [
+     802,
+     4
+    ],
+    [
+     824,
+     4
+    ],
+    [
+     832,
+     4
+    ],
+    [
+     947,
+     4
+    ],
+    [
+     955,
+     4
+    ],
+    [
+     971,
+     4
+    ],
+    [
+     979,
+     4
+    ],
+    [
+     1024,
+     5
+    ],
+    [
+     1030,
+     4
+    ],
+    [
+     1035,
+     5
+    ],
+    [
+     1086,
+     4
+    ],
+    [
+     1266,
+     5
+    ],
+    [
+     1277,
+     5
+    ],
+    [
+     1294,
+     4
+    ],
+    [
+     1507,
+     4
+    ],
+    [
+     1522,
+     4
+    ],
+    [
+     1641,
+     4
+    ],
+    [
+     2215,
+     4
+    ],
+    [
+     2312,
+     4
+    ],
+    [
+     2409,
+     4
+    ],
+    [
+     2512,
+     4
+    ],
+    [
+     2699,
+     4
+    ],
+    [
+     2758,
+     4
+    ],
+    [
+     2817,
+     4
+    ],
+    [
+     2986,
+     4
+    ],
+    [
+     3063,
+     4
+    ],
+    [
+     3140,
+     4
+    ],
+    [
+     3314,
+     4
+    ],
+    [
+     3402,
+     4
+    ],
+    [
+     3490,
+     4
+    ],
+    [
+     3818,
+     4
+    ],
+    [
+     3958,
+     4
+    ],
+    [
+     3975,
+     4
+    ],
+    [
+     4169,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "701": {
+   "events": [
+    {
+     "expect": "942480",
+     "new": "013001",
+     "note": "cutscene 00FA->0130 (0 frames)",
+     "off": 250
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 111,
+   "text": [
+    [
+     258,
+     4
+    ],
+    [
+     268,
+     5
+    ],
+    [
+     288,
+     4
+    ],
+    [
+     299,
+     4
+    ],
+    [
+     324,
+     4
+    ],
+    [
+     332,
+     4
+    ],
+    [
+     348,
+     4
+    ],
+    [
+     356,
+     4
+    ],
+    [
+     663,
+     4
+    ],
+    [
+     678,
+     4
+    ],
+    [
+     797,
+     4
+    ],
+    [
+     1371,
+     4
+    ],
+    [
+     1468,
+     4
+    ],
+    [
+     1565,
+     4
+    ],
+    [
+     1668,
+     4
+    ],
+    [
+     1855,
+     4
+    ],
+    [
+     1914,
+     4
+    ],
+    [
+     1973,
+     4
+    ],
+    [
+     2142,
+     4
+    ],
+    [
+     2219,
+     4
+    ],
+    [
+     2296,
+     4
+    ],
+    [
+     2470,
+     4
+    ],
+    [
+     2558,
+     4
+    ],
+    [
+     2646,
+     4
+    ],
+    [
+     2974,
+     4
+    ],
+    [
+     3114,
+     4
+    ],
+    [
+     3131,
+     4
+    ],
+    [
+     3325,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "704": {
+   "events": [
+    {
+     "expect": "a90984802d3c80c600",
+     "new": "c6000080008001ea03",
+     "note": "cutscene 03DD->03EA (60 frames)",
+     "off": 989
+    },
+    {
+     "expect": "350105e3040a",
+     "new": "350105016a04",
+     "note": "cutscene 0425->046A (20 frames)",
+     "off": 1061
+    },
+    {
+     "expect": "2d1e80a90901802d0880c009",
+     "new": "a90901802d0880c009018e04",
+     "note": "cutscene 0482->048E (38 frames)",
+     "off": 1154
+    },
+    {
+     "expect": "2d5080",
+     "new": "019404",
+     "note": "cutscene 0491->0494 (80 frames)",
+     "off": 1169
+    },
+    {
+     "expect": "2db480",
+     "new": "01b504",
+     "note": "cutscene 04B2->04B5 (180 frames)",
+     "off": 1202
+    },
+    {
+     "expect": "2d3c80",
+     "new": "01d104",
+     "note": "cutscene 04CE->04D1 (60 frames)",
+     "off": 1230
+    },
+    {
+     "expect": "2d1e80c60002800080",
+     "new": "c60002800080017917",
+     "note": "cutscene 1770->1779 (30 frames)",
+     "off": 6000
+    },
+    {
+     "expect": "2d0f803400",
+     "new": "340001ab17",
+     "note": "cutscene 1788->17AB (165 frames)",
+     "off": 6024
+    },
+    {
+     "expect": "2d0f803401",
+     "new": "3401012c19",
+     "note": "cutscene 1924->192C (30 frames)",
+     "off": 6436
+    },
+    {
+     "expect": "33fb9e",
+     "new": "01051f",
+     "note": "cutscene 1EE5->1F05 (0 frames)",
+     "off": 7909
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 112,
+   "text": [
+    [
+     521,
+     4
+    ],
+    [
+     742,
+     4
+    ],
+    [
+     815,
+     5
+    ],
+    [
+     899,
+     5
+    ],
+    [
+     959,
+     5
+    ],
+    [
+     968,
+     5
+    ],
+    [
+     977,
+     5
+    ],
+    [
+     1040,
+     5
+    ],
+    [
+     1046,
+     5
+    ],
+    [
+     1073,
+     5
+    ],
+    [
+     1083,
+     5
+    ],
+    [
+     1093,
+     5
+    ],
+    [
+     1110,
+     5
+    ],
+    [
+     1124,
+     5
+    ],
+    [
+     1235,
+     5
+    ],
+    [
+     2402,
+     4
+    ],
+    [
+     2638,
+     4
+    ],
+    [
+     2701,
+     4
+    ],
+    [
+     2844,
+     4
+    ],
+    [
+     2859,
+     4
+    ],
+    [
+     2978,
+     4
+    ],
+    [
+     3552,
+     4
+    ],
+    [
+     3649,
+     4
+    ],
+    [
+     3746,
+     4
+    ],
+    [
+     3849,
+     4
+    ],
+    [
+     4036,
+     4
+    ],
+    [
+     4095,
+     4
+    ],
+    [
+     4154,
+     4
+    ],
+    [
+     4323,
+     4
+    ],
+    [
+     4400,
+     4
+    ],
+    [
+     4477,
+     4
+    ],
+    [
+     4651,
+     4
+    ],
+    [
+     4739,
+     4
+    ],
+    [
+     4827,
+     4
+    ],
+    [
+     5155,
+     4
+    ],
+    [
+     5295,
+     4
+    ],
+    [
+     5312,
+     4
+    ],
+    [
+     5506,
+     4
+    ],
+    [
+     6306,
+     4
+    ],
+    [
+     6333,
+     4
+    ],
+    [
+     6341,
+     4
+    ],
+    [
+     6375,
+     4
+    ],
+    [
+     6397,
+     4
+    ],
+    [
+     6482,
+     4
+    ],
+    [
+     6510,
+     4
+    ],
+    [
+     6543,
+     5
+    ],
+    [
+     6549,
+     4
+    ],
+    [
+     6570,
+     4
+    ],
+    [
+     6575,
+     5
+    ],
+    [
+     6584,
+     4
+    ],
+    [
+     6589,
+     5
+    ],
+    [
+     6595,
+     4
+    ],
+    [
+     6646,
+     4
+    ],
+    [
+     6651,
+     5
+    ],
+    [
+     6657,
+     4
+    ],
+    [
+     6662,
+     5
+    ],
+    [
+     6682,
+     4
+    ],
+    [
+     6709,
+     4
+    ],
+    [
+     6721,
+     4
+    ],
+    [
+     6726,
+     5
+    ],
+    [
+     6732,
+     4
+    ],
+    [
+     6748,
+     4
+    ],
+    [
+     6764,
+     4
+    ],
+    [
+     6769,
+     5
+    ],
+    [
+     6775,
+     4
+    ],
+    [
+     6791,
+     4
+    ],
+    [
+     6796,
+     5
+    ],
+    [
+     6802,
+     4
+    ],
+    [
+     6818,
+     4
+    ],
+    [
+     6823,
+     5
+    ],
+    [
+     6840,
+     4
+    ],
+    [
+     6845,
+     5
+    ],
+    [
+     6862,
+     4
+    ],
+    [
+     6878,
+     4
+    ],
+    [
+     6894,
+     4
+    ],
+    [
+     6899,
+     5
+    ],
+    [
+     6916,
+     4
+    ],
+    [
+     6932,
+     4
+    ],
+    [
+     6937,
+     5
+    ],
+    [
+     6954,
+     4
+    ],
+    [
+     6970,
+     4
+    ],
+    [
+     6986,
+     4
+    ],
+    [
+     7002,
+     4
+    ],
+    [
+     7018,
+     4
+    ],
+    [
+     7034,
+     4
+    ],
+    [
+     7050,
+     4
+    ],
+    [
+     7055,
+     5
+    ],
+    [
+     7061,
+     4
+    ],
+    [
+     7077,
+     4
+    ],
+    [
+     7082,
+     5
+    ],
+    [
+     7099,
+     4
+    ],
+    [
+     7115,
+     4
+    ],
+    [
+     7131,
+     4
+    ],
+    [
+     7147,
+     4
+    ],
+    [
+     7163,
+     4
+    ],
+    [
+     7179,
+     4
+    ],
+    [
+     7184,
+     5
+    ],
+    [
+     7201,
+     4
+    ],
+    [
+     7217,
+     4
+    ],
+    [
+     7233,
+     4
+    ],
+    [
+     7249,
+     4
+    ],
+    [
+     7265,
+     4
+    ],
+    [
+     7281,
+     4
+    ],
+    [
+     7297,
+     4
+    ],
+    [
+     7313,
+     4
+    ],
+    [
+     7318,
+     5
+    ],
+    [
+     7335,
+     4
+    ],
+    [
+     7340,
+     5
+    ],
+    [
+     7346,
+     4
+    ],
+    [
+     7362,
+     4
+    ],
+    [
+     7367,
+     5
+    ],
+    [
+     7384,
+     4
+    ],
+    [
+     7400,
+     4
+    ],
+    [
+     7416,
+     4
+    ],
+    [
+     7432,
+     4
+    ],
+    [
+     7448,
+     4
+    ],
+    [
+     7464,
+     4
+    ],
+    [
+     7480,
+     4
+    ],
+    [
+     7488,
+     4
+    ],
+    [
+     7589,
+     4
+    ],
+    [
+     7604,
+     5
+    ],
+    [
+     7625,
+     4
+    ],
+    [
+     7638,
+     4
+    ],
+    [
+     7741,
+     4
+    ],
+    [
+     7754,
+     5
+    ],
+    [
+     7763,
+     4
+    ],
+    [
+     7774,
+     5
+    ],
+    [
+     7914,
+     4
+    ],
+    [
+     7924,
+     5
+    ],
+    [
+     7930,
+     4
+    ],
+    [
+     7935,
+     5
+    ],
+    [
+     7955,
+     4
+    ],
+    [
+     7963,
+     4
+    ],
+    [
+     7981,
+     4
+    ],
+    [
+     7989,
+     4
+    ],
+    [
+     8123,
+     4
+    ]
+   ],
+   "trims": [
+    [
+     72,
+     "48535a20585452535f20645a60204d506e0201375a5d5f6059505e204d5020525a5a4fdb20515a5d5f6059505e204d50204d4c4fdb014c59645f5354595220515d5a58205d504c4f54595220645a605d204f505e5f545964015f5a205e504c5d4e5354595220515a5d205f53502058545e5e545952db204f5a20645a600162545e5320645a605d20515a5d5f605950204d50205d504c4f6e02017575754a505e017575753f5a205f534c59565e00",
+     "7575754a505e017575753f5a205f534c59565e00"
+    ]
+   ],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "794": {
+   "events": [
+    {
+     "expect": "31a90080e3a9280008e2330406330604cc062d78803104008831060088cc06e306290008e2e3042a0008e2bf00a9bf01a9a98180c4a9e3a92b0008e2a9a901802d0880c0a9",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c014e10",
+     "note": "Viper gate: first visit: skip Kid/guard talk, turns, 120-frame wait, anims -> party split into position",
+     "off": 4105
+    },
+    {
+     "expect": "e3a92c0008e2bf0080bf01a9808180bf00fdbf01a9fd8180c4fd2d3c80a98001802d0880c080a9fd01802d0880c0fd",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c019510",
+     "note": "Viper gate: first visit after the split: skip talk, anims, 60-frame wait -> seen-flag, lineup restore",
+     "off": 4198
+    },
+    {
+     "expect": "bf00ffbf01a9ff8380c4ffe3812d0008e2a9ff01802d0880c0ff",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c01c510",
+     "note": "Viper gate: Charge (Kid in party): skip her anim + line -> Serge walk + split into battle position",
+     "off": 4267
+    },
+    {
+     "expect": "bf00ffbf01a9ff8580e3812e0008e2bf00febf01bf00fdbf01a9fe8580a9fd8580c4fd",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c010811",
+     "note": "Viper gate: Charge (Kid in party): skip anims + line after the split",
+     "off": 4325
+    },
+    {
+     "expect": "991c04028033fd80ccfd101a001c04009e1c04e02f0000e23380fdcc80bf0080bf01a9808080c480a98001802d0880c080",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c014511",
+     "note": "Viper gate: Charge (Kid not in party): skip face setup, turns, line, anims",
+     "off": 4372
+    },
+    {
+     "expect": "bf00ffbf01a9ff8580e3fd300008e2bf00febf01bf00fdbf01a9fe8580a9fd8580c4fd",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c019a11",
+     "note": "Viper gate: Charge (Kid not in party): skip anims + line after the split",
+     "off": 4471
+    },
+    {
+     "expect": "e306310008e2e304320008e2a9040480a9060480e306330008e2",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c01b611",
+     "note": "Viper gate: Charge: skip guards talk + poses -> battle",
+     "off": 4508
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01f60f",
+     "note": "cutscene 0FF3->0FF6 (30 frames)",
+     "off": 4083
+    },
+    {
+     "expect": "2d1e80",
+     "new": "017e14",
+     "note": "cutscene 147B->147E (30 frames)",
+     "off": 5243
+    },
+    {
+     "expect": "0711290710262d1e80",
+     "new": "c6000180008001a814",
+     "note": "cutscene 1490->14A8 (150 frames)",
+     "off": 5264
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 142,
+   "text": [
+    [
+     1217,
+     4
+    ],
+    [
+     1227,
+     4
+    ],
+    [
+     1257,
+     4
+    ],
+    [
+     1355,
+     4
+    ],
+    [
+     1450,
+     5
+    ],
+    [
+     1526,
+     5
+    ],
+    [
+     1580,
+     5
+    ],
+    [
+     1628,
+     5
+    ],
+    [
+     1714,
+     5
+    ],
+    [
+     1793,
+     5
+    ],
+    [
+     1821,
+     4
+    ],
+    [
+     1827,
+     4
+    ],
+    [
+     1858,
+     4
+    ],
+    [
+     2031,
+     5
+    ],
+    [
+     2037,
+     5
+    ],
+    [
+     2095,
+     5
+    ],
+    [
+     2149,
+     5
+    ],
+    [
+     2207,
+     5
+    ],
+    [
+     2258,
+     4
+    ],
+    [
+     2450,
+     4
+    ],
+    [
+     2633,
+     5
+    ],
+    [
+     2681,
+     5
+    ],
+    [
+     2760,
+     5
+    ],
+    [
+     3407,
+     5
+    ],
+    [
+     3416,
+     5
+    ],
+    [
+     3545,
+     5
+    ],
+    [
+     3554,
+     5
+    ],
+    [
+     3560,
+     5
+    ],
+    [
+     3570,
+     5
+    ],
+    [
+     3580,
+     5
+    ],
+    [
+     3592,
+     5
+    ],
+    [
+     3626,
+     5
+    ],
+    [
+     3633,
+     5
+    ],
+    [
+     3757,
+     5
+    ],
+    [
+     3896,
+     5
+    ],
+    [
+     3905,
+     5
+    ],
+    [
+     3912,
+     5
+    ],
+    [
+     3922,
+     5
+    ],
+    [
+     3994,
+     5
+    ],
+    [
+     4595,
+     5
+    ],
+    [
+     4625,
+     5
+    ],
+    [
+     4659,
+     4
+    ],
+    [
+     4664,
+     5
+    ],
+    [
+     4770,
+     4
+    ],
+    [
+     4781,
+     5
+    ],
+    [
+     4795,
+     5
+    ],
+    [
+     4888,
+     5
+    ],
+    [
+     4915,
+     5
+    ],
+    [
+     4956,
+     4
+    ],
+    [
+     4961,
+     5
+    ],
+    [
+     4998,
+     5
+    ],
+    [
+     5152,
+     5
+    ],
+    [
+     5279,
+     5
+    ],
+    [
+     5344,
+     5
+    ],
+    [
+     5429,
+     5
+    ],
+    [
+     5506,
+     5
+    ],
+    [
+     5639,
+     5
+    ],
+    [
+     5718,
+     5
+    ],
+    [
+     5724,
+     5
+    ],
+    [
+     5735,
+     5
+    ],
+    [
+     6013,
+     4
+    ],
+    [
+     6028,
+     4
+    ],
+    [
+     6147,
+     4
+    ],
+    [
+     6721,
+     4
+    ],
+    [
+     6818,
+     4
+    ],
+    [
+     6915,
+     4
+    ],
+    [
+     7018,
+     4
+    ],
+    [
+     7205,
+     4
+    ],
+    [
+     7264,
+     4
+    ],
+    [
+     7323,
+     4
+    ],
+    [
+     7492,
+     4
+    ],
+    [
+     7569,
+     4
+    ],
+    [
+     7646,
+     4
+    ],
+    [
+     7820,
+     4
+    ],
+    [
+     7908,
+     4
+    ],
+    [
+     7996,
+     4
+    ],
+    [
+     8324,
+     4
+    ],
+    [
+     8464,
+     4
+    ],
+    [
+     8481,
+     4
+    ],
+    [
+     8675,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "812": {
+   "events": [
+    {
+     "expect": "3501043600043501063600063600073600082d0380a8001e80",
+     "new": "350104360004350106360006360007360008a8001e8001f815",
+     "note": "cutscene 15DC->15F8 (33 frames)",
+     "off": 5596
+    },
+    {
+     "expect": "3c0480c600058000802d3c80c600ff",
+     "new": "c60005800080c600ff800080018c16",
+     "note": "cutscene 167A->168C (60 frames)",
+     "off": 5754
+    },
+    {
+     "expect": "a8001e802d1e80",
+     "new": "a8001e8001c316",
+     "note": "cutscene 16BC->16C3 (30 frames)",
+     "off": 5820
+    },
+    {
+     "expect": "3501013501023501032d3c80",
+     "new": "35010135010235010301a117",
+     "note": "cutscene 1795->17A1 (60 frames)",
+     "off": 6037
+    },
+    {
+     "expect": "e30d0f",
+     "new": "01b317",
+     "note": "cutscene 17A4->17B3 (120 frames)",
+     "off": 6052
+    },
+    {
+     "expect": "2d7880",
+     "new": "01bc17",
+     "note": "cutscene 17B9->17BC (120 frames)",
+     "off": 6073
+    },
+    {
+     "expect": "dc978002807e06807f",
+     "new": "5a978002800c0c0c0c",
+     "note": "movie 6 -> SET_NEXT_ROOM",
+     "off": 6907
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 148,
+   "text": [
+    [
+     4359,
+     5
+    ],
+    [
+     4460,
+     5
+    ],
+    [
+     4561,
+     5
+    ],
+    [
+     5237,
+     4
+    ],
+    [
+     5242,
+     4
+    ],
+    [
+     5253,
+     4
+    ],
+    [
+     5258,
+     4
+    ],
+    [
+     5385,
+     4
+    ],
+    [
+     5417,
+     4
+    ],
+    [
+     5422,
+     4
+    ],
+    [
+     5442,
+     4
+    ],
+    [
+     5450,
+     4
+    ],
+    [
+     5526,
+     4
+    ],
+    [
+     5531,
+     4
+    ],
+    [
+     5681,
+     5
+    ],
+    [
+     6061,
+     5
+    ],
+    [
+     6798,
+     5
+    ],
+    [
+     6804,
+     5
+    ],
+    [
+     6866,
+     4
+    ],
+    [
+     7145,
+     4
+    ],
+    [
+     7160,
+     4
+    ],
+    [
+     7279,
+     4
+    ],
+    [
+     7853,
+     4
+    ],
+    [
+     7950,
+     4
+    ],
+    [
+     8047,
+     4
+    ],
+    [
+     8150,
+     4
+    ],
+    [
+     8337,
+     4
+    ],
+    [
+     8396,
+     4
+    ],
+    [
+     8455,
+     4
+    ],
+    [
+     8624,
+     4
+    ],
+    [
+     8701,
+     4
+    ],
+    [
+     8778,
+     4
+    ],
+    [
+     8952,
+     4
+    ],
+    [
+     9040,
+     4
+    ],
+    [
+     9128,
+     4
+    ],
+    [
+     9456,
+     4
+    ],
+    [
+     9596,
+     4
+    ],
+    [
+     9613,
+     4
+    ],
+    [
+     9807,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "818": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 150,
+   "text": [],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "821": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 151,
+   "text": [
+    [
+     269,
+     4
+    ],
+    [
+     381,
+     4
+    ],
+    [
+     589,
+     4
+    ],
+    [
+     801,
+     5
+    ],
+    [
+     807,
+     5
+    ],
+    [
+     1364,
+     4
+    ],
+    [
+     1409,
+     4
+    ],
+    [
+     1767,
+     5
+    ],
+    [
+     1787,
+     5
+    ],
+    [
+     1794,
+     4
+    ],
+    [
+     1823,
+     5
+    ],
+    [
+     1843,
+     5
+    ],
+    [
+     2088,
+     4
+    ],
+    [
+     2103,
+     4
+    ],
+    [
+     2222,
+     4
+    ],
+    [
+     2796,
+     4
+    ],
+    [
+     2893,
+     4
+    ],
+    [
+     2990,
+     4
+    ],
+    [
+     3093,
+     4
+    ],
+    [
+     3280,
+     4
+    ],
+    [
+     3339,
+     4
+    ],
+    [
+     3398,
+     4
+    ],
+    [
+     3567,
+     4
+    ],
+    [
+     3644,
+     4
+    ],
+    [
+     3721,
+     4
+    ],
+    [
+     3895,
+     4
+    ],
+    [
+     3983,
+     4
+    ],
+    [
+     4071,
+     4
+    ],
+    [
+     4399,
+     4
+    ],
+    [
+     4539,
+     4
+    ],
+    [
+     4556,
+     4
+    ],
+    [
+     4750,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "824": {
+   "events": [
+    {
+     "expect": "2d07fd",
+     "new": "01bc07",
+     "note": "cutscene 07B3->07BC (64528 frames)",
+     "off": 1971
+    },
+    {
+     "expect": "2d07fd",
+     "new": "017e08",
+     "note": "cutscene 0875->087E (64528 frames)",
+     "off": 2165
+    },
+    {
+     "expect": "e01800",
+     "new": "01d308",
+     "note": "cutscene 08BE->08D3 (0 frames)",
+     "off": 2238
+    },
+    {
+     "expect": "c60006800080e30c430000e2c60005",
+     "new": "c60006800080c60005800080018718",
+     "note": "cutscene 1863->1887 (0 frames)",
+     "off": 6243
+    },
+    {
+     "expect": "e20204",
+     "new": "01b618",
+     "note": "cutscene 188D->18B6 (0 frames)",
+     "off": 6285
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 152,
+   "text": [
+    [
+     1671,
+     4
+    ],
+    [
+     1679,
+     4
+    ],
+    [
+     1687,
+     4
+    ],
+    [
+     1720,
+     4
+    ],
+    [
+     1731,
+     4
+    ],
+    [
+     1747,
+     4
+    ],
+    [
+     1752,
+     4
+    ],
+    [
+     1763,
+     4
+    ],
+    [
+     1821,
+     4
+    ],
+    [
+     1848,
+     4
+    ],
+    [
+     1853,
+     4
+    ],
+    [
+     1926,
+     4
+    ],
+    [
+     2002,
+     4
+    ],
+    [
+     2018,
+     4
+    ],
+    [
+     2026,
+     4
+    ],
+    [
+     2120,
+     4
+    ],
+    [
+     2193,
+     4
+    ],
+    [
+     2201,
+     4
+    ],
+    [
+     2206,
+     4
+    ],
+    [
+     2225,
+     4
+    ],
+    [
+     2230,
+     4
+    ],
+    [
+     2246,
+     4
+    ],
+    [
+     2254,
+     4
+    ],
+    [
+     2281,
+     4
+    ],
+    [
+     2332,
+     4
+    ],
+    [
+     2383,
+     4
+    ],
+    [
+     2434,
+     4
+    ],
+    [
+     2461,
+     4
+    ],
+    [
+     2506,
+     4
+    ],
+    [
+     2541,
+     4
+    ],
+    [
+     2610,
+     4
+    ],
+    [
+     2615,
+     4
+    ],
+    [
+     2714,
+     4
+    ],
+    [
+     2722,
+     4
+    ],
+    [
+     2748,
+     4
+    ],
+    [
+     2764,
+     4
+    ],
+    [
+     2808,
+     4
+    ],
+    [
+     2881,
+     4
+    ],
+    [
+     2886,
+     4
+    ],
+    [
+     2891,
+     4
+    ],
+    [
+     2896,
+     4
+    ],
+    [
+     2901,
+     4
+    ],
+    [
+     2906,
+     4
+    ],
+    [
+     2911,
+     4
+    ],
+    [
+     2923,
+     4
+    ],
+    [
+     2928,
+     4
+    ],
+    [
+     2948,
+     4
+    ],
+    [
+     2953,
+     4
+    ],
+    [
+     2985,
+     4
+    ],
+    [
+     2991,
+     4
+    ],
+    [
+     3026,
+     4
+    ],
+    [
+     3070,
+     4
+    ],
+    [
+     3075,
+     4
+    ],
+    [
+     6261,
+     5
+    ],
+    [
+     6273,
+     5
+    ],
+    [
+     6294,
+     5
+    ],
+    [
+     6311,
+     5
+    ],
+    [
+     6317,
+     5
+    ],
+    [
+     6499,
+     4
+    ],
+    [
+     6514,
+     4
+    ],
+    [
+     6633,
+     4
+    ],
+    [
+     7207,
+     4
+    ],
+    [
+     7304,
+     4
+    ],
+    [
+     7401,
+     4
+    ],
+    [
+     7504,
+     4
+    ],
+    [
+     7691,
+     4
+    ],
+    [
+     7750,
+     4
+    ],
+    [
+     7809,
+     4
+    ],
+    [
+     7978,
+     4
+    ],
+    [
+     8055,
+     4
+    ],
+    [
+     8132,
+     4
+    ],
+    [
+     8306,
+     4
+    ],
+    [
+     8394,
+     4
+    ],
+    [
+     8482,
+     4
+    ],
+    [
+     8810,
+     4
+    ],
+    [
+     8950,
+     4
+    ],
+    [
+     8967,
+     4
+    ],
+    [
+     9161,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "827": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 153,
+   "text": [
+    [
+     478,
+     4
+    ],
+    [
+     531,
+     4
+    ],
+    [
+     539,
+     4
+    ],
+    [
+     1284,
+     4
+    ],
+    [
+     1427,
+     4
+    ],
+    [
+     1439,
+     4
+    ],
+    [
+     1592,
+     4
+    ],
+    [
+     1622,
+     4
+    ],
+    [
+     2407,
+     4
+    ],
+    [
+     2901,
+     4
+    ],
+    [
+     2916,
+     4
+    ],
+    [
+     3035,
+     4
+    ],
+    [
+     3609,
+     4
+    ],
+    [
+     3706,
+     4
+    ],
+    [
+     3803,
+     4
+    ],
+    [
+     3906,
+     4
+    ],
+    [
+     4093,
+     4
+    ],
+    [
+     4152,
+     4
+    ],
+    [
+     4211,
+     4
+    ],
+    [
+     4380,
+     4
+    ],
+    [
+     4457,
+     4
+    ],
+    [
+     4534,
+     4
+    ],
+    [
+     4708,
+     4
+    ],
+    [
+     4796,
+     4
+    ],
+    [
+     4884,
+     4
+    ],
+    [
+     5212,
+     4
+    ],
+    [
+     5352,
+     4
+    ],
+    [
+     5369,
+     4
+    ],
+    [
+     5563,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "830": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 154,
+   "text": [
+    [
+     747,
+     4
+    ],
+    [
+     996,
+     4
+    ],
+    [
+     1011,
+     4
+    ],
+    [
+     1130,
+     4
+    ],
+    [
+     1704,
+     4
+    ],
+    [
+     1801,
+     4
+    ],
+    [
+     1898,
+     4
+    ],
+    [
+     2001,
+     4
+    ],
+    [
+     2188,
+     4
+    ],
+    [
+     2247,
+     4
+    ],
+    [
+     2306,
+     4
+    ],
+    [
+     2475,
+     4
+    ],
+    [
+     2552,
+     4
+    ],
+    [
+     2629,
+     4
+    ],
+    [
+     2803,
+     4
+    ],
+    [
+     2891,
+     4
+    ],
+    [
+     2979,
+     4
+    ],
+    [
+     3307,
+     4
+    ],
+    [
+     3447,
+     4
+    ],
+    [
+     3464,
+     4
+    ],
+    [
+     3658,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "842": {
+   "events": [
+    {
+     "expect": "e381000004e2330580cc05a9050480e305010008e2c100051681c101a9058080c405a9050180e305020008e2a9810480e381030004e2330581cc05e305040008e2e381050004e22d0880c00531050084cc05c100051680c101a9058380c405a9050180e305060008e2330580e305070008e22d0880c005c100051681c101a9058180c405e305080008e2e305090008e2a9810180e3810a0004e2a9050480e3050b0008e2a9058180c405a90501802d0880c005e3050c0008e2bf0081bf01a9818180c481a98101802d0880c081e3810d0004e2e3050e0008e2330581e3050f0008e2a9810480e381100004e2a9810880c481e381110004e2e305120008e2e305130008e2e305140008e2c100051680c101330580cc05a9058080c405e305150008e2071425090525e381160008e20d",
+     "new": "c100051680c101330580cc050714250905250c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0d",
+     "note": "map 158 Harle scene (Kid in party): no lines/anims; load her anim set, face Serge, party regroup (0x14 s5) + her exit with the kiss (s5)",
+     "off": 608
+    },
+    {
+     "expect": "330580cc05a9050480e305170008e2c100051681c101a9058080c405a9050180e305180008e2a9060480e306190004e2330506cc05e3051a0008e2e3061b0004e22d0880c00531050084cc05c100051680c101a9058380c405a9050180e3051c0008e2330580e3051d0008e22d0880c005c100051681c101a9058180c405a9050180e3051e0008e2e3051f0008e2a9060180e306200004e2a9050480e305210008e2a9058180c405a90501802d0880c005e305220008e2c100060181c101a9068180c406a90601802d0880c006e306230004e2e305240008e2330506e305250008e2a9060480e306260004e2a9060880c406e306270004e2e305280008e2e305290008e2e3052a0008e2c100051680c101330580cc05a9058080c405e3052b0008e2071425090525e3062c0008e20d",
+     "new": "c100051680c101330580cc050714250905250c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0d",
+     "note": "map 158 Harle scene (Kid not in party): same as above",
+     "off": 911
+    },
+    {
+     "expect": "430000006ef6c0688100804301a105aa80aa80aa8000",
+     "new": "250000acf4c00080a105aa80aa80aa800c0c0c0c0c00",
+     "note": "map 158 Harle s4: teleport straight to her kiss spot (end of s5 first walk), tint as original",
+     "off": 1259
+    },
+    {
+     "expect": "43000000acf4c0b48000804301",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "map 158 Harle s5: already on the kiss spot, no walk",
+     "off": 1281
+    },
+    {
+     "expect": "430000002ef5c0788000804301c100050181c101a9058180c405e02f0004e200",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "map 158 Kid NPC s4 (Kid not in party): no walk to Harle, anim or line (s5 walked her back to the same spot)",
+     "off": 1435
+    },
+    {
+     "expect": "430007018af5c0788000804301",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "map 158 Kid NPC s5: already at her spot, no walk",
+     "off": 1467
+    },
+    {
+     "expect": "0908262d3c80330cff330dffe30d310000e2",
+     "new": "0908262d2880330cff330dff0c0c0c0c0c0c",
+     "note": "map 158 hidden switch guards: wait 40 frames so their run setup (s4: speed 14, run anim, camera pan) finishes before the run at 0634; guards face Serge",
+     "off": 1570
+    },
+    {
+     "expect": "2db48030008c070d24e0370000e24114803d0102804300c800da01c078800080430130008c00",
+     "new": "30008c070d244114803d01028030008c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "map 158 guard 0C s4: no wait or line; start 0D s4, run speed and run anim, facing as original",
+     "off": 2425
+    },
+    {
+     "expect": "2d1e8030008c4114803d0102805c002cffc6011e00e000805c0f30008c00",
+     "new": "30008c4114803d0102805c002cffc6011e00e000805c0f30008c0c0c0c00",
+     "note": "map 158 guard 0D s4: no 30-frame wait; run speed, run anim, camera pan as original",
+     "off": 2603
+    },
+    {
+     "expect": "c600078000802d2880",
+     "new": "c60007800080011f06",
+     "note": "cutscene 060D->061F (40 frames)",
+     "off": 1549
+    },
+    {
+     "expect": "c600078000802d148036000a",
+     "new": "c6000780008036000a010c08",
+     "note": "cutscene 0800->080C (20 frames)",
+     "off": 2048
+    },
+    {
+     "expect": "2d1480",
+     "new": "013608",
+     "note": "cutscene 0833->0836 (20 frames)",
+     "off": 2099
+    },
+    {
+     "expect": "c600078000802d1480360009",
+     "new": "c60007800080360009018308",
+     "note": "cutscene 0877->0883 (20 frames)",
+     "off": 2167
+    },
+    {
+     "expect": "2d1e80",
+     "new": "019008",
+     "note": "cutscene 088D->0890 (30 frames)",
+     "off": 2189
+    },
+    {
+     "expect": "754c0200802d1480",
+     "new": "754c02008001a708",
+     "note": "cutscene 089F->08A7 (20 frames)",
+     "off": 2207
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 158,
+   "text": [
+    [
+     1310,
+     4
+    ],
+    [
+     1428,
+     4
+    ],
+    [
+     2270,
+     4
+    ],
+    [
+     2342,
+     4
+    ],
+    [
+     2358,
+     4
+    ],
+    [
+     2520,
+     4
+    ],
+    [
+     2536,
+     4
+    ],
+    [
+     3284,
+     5
+    ],
+    [
+     3313,
+     5
+    ],
+    [
+     3347,
+     5
+    ],
+    [
+     3362,
+     5
+    ],
+    [
+     3371,
+     5
+    ],
+    [
+     3698,
+     4
+    ],
+    [
+     3713,
+     4
+    ],
+    [
+     3832,
+     4
+    ],
+    [
+     4406,
+     4
+    ],
+    [
+     4503,
+     4
+    ],
+    [
+     4600,
+     4
+    ],
+    [
+     4703,
+     4
+    ],
+    [
+     4890,
+     4
+    ],
+    [
+     4949,
+     4
+    ],
+    [
+     5008,
+     4
+    ],
+    [
+     5177,
+     4
+    ],
+    [
+     5254,
+     4
+    ],
+    [
+     5331,
+     4
+    ],
+    [
+     5505,
+     4
+    ],
+    [
+     5593,
+     4
+    ],
+    [
+     5681,
+     4
+    ],
+    [
+     6009,
+     4
+    ],
+    [
+     6149,
+     4
+    ],
+    [
+     6166,
+     4
+    ],
+    [
+     6360,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "848": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 160,
+   "text": [
+    [
+     316,
+     4
+    ],
+    [
+     331,
+     4
+    ],
+    [
+     450,
+     4
+    ],
+    [
+     1024,
+     4
+    ],
+    [
+     1121,
+     4
+    ],
+    [
+     1218,
+     4
+    ],
+    [
+     1321,
+     4
+    ],
+    [
+     1508,
+     4
+    ],
+    [
+     1567,
+     4
+    ],
+    [
+     1626,
+     4
+    ],
+    [
+     1795,
+     4
+    ],
+    [
+     1872,
+     4
+    ],
+    [
+     1949,
+     4
+    ],
+    [
+     2123,
+     4
+    ],
+    [
+     2211,
+     4
+    ],
+    [
+     2299,
+     4
+    ],
+    [
+     2627,
+     4
+    ],
+    [
+     2767,
+     4
+    ],
+    [
+     2784,
+     4
+    ],
+    [
+     2978,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "851": {
+   "events": [
+    {
+     "expect": "2cfe1d7880008033ff04ccff8452023a030f02f303dd012703fc008000800080010101855f043304ffe3040b0008e2e3040c0008e2990a040080020a040000404a04990a040180101a000a04009e0a04e00d0008e2e3040e0008e231ff0088ccffbf0080bf01a9808080c480a98001802d0880c08031ff0080ccff59c60006800080990404008099060401809908040280d9fd800404dad9fe800604dad9ff800804da160801070040c100040981c101a9048180c404e3040f0008e2a90401802d0880c004754a020080090524090424090525070526090425090527e305100008e2e304110008e2330504cc05e305120008e2e0130008e23305ffcc05e305140008e2e305150008e2fe1401e305160008e2c6016b818080288000800711242d2880fe290080fe0200805ab98000803b00",
+     "new": "2cfe1d78800080990404008099060401809908040280d9fd800404dad9fe800604dad9ff800804da160801070040fe1401fe290080fe0200805ab98000803b0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Marcy talk (entity 6 s3): music fade, party out of disguise (models + var 0108), then straight to the fade into map 185 (Belthasar speech); skips party split, lines, ladder/Belthasar walk, shake",
+     "off": 1027
+    },
+    {
+     "expect": "a80100800701250702250703250904265f04c100040980c101a9048380c4042d0580a80050802d64806200805080008000800080e3043c0008e26200800080008000800080a90401802d0880c0049404802408071125a9048480c404090428605e0050805e01070d250905282d3c8033ff0533fe0533fd05e3053d0008e2e3053e0008e2e3053f0008e2e305400008e200",
+     "new": "a80100800701250702250703250904265f04a8005080090428605e0000805e0109052833ff0533fe0533fd050c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "post-battle (entity 8 s4): party spots, Marcy s6, fade in, Marcy gone, camera instant, Belthasar at his spot, party faces him; no anims, waits or lines",
+     "off": 1998
+    },
+    {
+     "expect": "410a803d0102804300c6fd9ffcc0b48000804301fe5c00040080fe5c010401804300ccffbcfac0b480008043014300ccff61f9c0788000804301340100",
+     "new": "fe5c00040080fe5c0104018025ccff61f9c0008034010c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Marcy s8 (post-battle exit): straight to the end of her walk, keep FE5C, 34 01 as the original",
+     "off": 610
+    },
+    {
+     "expect": "43000f02fc03c07880008043014300e2002902c0b480008043014300e4fd9600c0f0800080430130008400",
+     "new": "25e4fd9600c000803000840c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Belthasar s8 (post-battle): straight to the end of his walk, facing 0400",
+     "off": 958
+    },
+    {
+     "expect": "2d7880360006",
+     "new": "360006015f05",
+     "note": "cutscene 0547->055F (120 frames)",
+     "off": 1351
+    },
+    {
+     "expect": "e3811a",
+     "new": "018105",
+     "note": "cutscene 0568->0581 (0 frames)",
+     "off": 1384
+    },
+    {
+     "expect": "e3fe1d",
+     "new": "01b505",
+     "note": "cutscene 059C->05B5 (0 frames)",
+     "off": 1436
+    },
+    {
+     "expect": "e3ff20",
+     "new": "01d705",
+     "note": "cutscene 05BE->05D7 (0 frames)",
+     "off": 1470
+    },
+    {
+     "expect": "2d3c80",
+     "new": "015b06",
+     "note": "cutscene 0637->065B (60 frames)",
+     "off": 1591
+    },
+    {
+     "expect": "e2a9ff",
+     "new": "016407",
+     "note": "cutscene 0754->0764 (60 frames)",
+     "off": 1876
+    },
+    {
+     "expect": "c600058000802d3c80",
+     "new": "c6000580008001c509",
+     "note": "cutscene 09BC->09C5 (60 frames)",
+     "off": 2492
+    },
+    {
+     "expect": "c600058000802d3c80",
+     "new": "c6000580008001dc09",
+     "note": "cutscene 09D3->09DC (60 frames)",
+     "off": 2515
+    },
+    {
+     "expect": "c60022",
+     "new": "01b90a",
+     "note": "cutscene 0AB0->0AB9 (30 frames)",
+     "off": 2736
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 161,
+   "text": [
+    [
+     388,
+     5
+    ],
+    [
+     490,
+     4
+    ],
+    [
+     514,
+     4
+    ],
+    [
+     783,
+     4
+    ],
+    [
+     788,
+     4
+    ],
+    [
+     812,
+     4
+    ],
+    [
+     823,
+     4
+    ],
+    [
+     828,
+     4
+    ],
+    [
+     836,
+     4
+    ],
+    [
+     859,
+     4
+    ],
+    [
+     865,
+     4
+    ],
+    [
+     1357,
+     5
+    ],
+    [
+     1363,
+     5
+    ],
+    [
+     1369,
+     5
+    ],
+    [
+     1393,
+     5
+    ],
+    [
+     1403,
+     5
+    ],
+    [
+     1445,
+     5
+    ],
+    [
+     1455,
+     5
+    ],
+    [
+     1479,
+     5
+    ],
+    [
+     1489,
+     5
+    ],
+    [
+     1495,
+     5
+    ],
+    [
+     1504,
+     5
+    ],
+    [
+     1524,
+     5
+    ],
+    [
+     1565,
+     5
+    ],
+    [
+     1580,
+     5
+    ],
+    [
+     1594,
+     5
+    ],
+    [
+     1603,
+     5
+    ],
+    [
+     1609,
+     5
+    ],
+    [
+     1615,
+     5
+    ],
+    [
+     1621,
+     5
+    ],
+    [
+     1630,
+     5
+    ],
+    [
+     1636,
+     5
+    ],
+    [
+     1647,
+     5
+    ],
+    [
+     1661,
+     5
+    ],
+    [
+     1694,
+     5
+    ],
+    [
+     1709,
+     5
+    ],
+    [
+     1715,
+     5
+    ],
+    [
+     1724,
+     5
+    ],
+    [
+     1752,
+     5
+    ],
+    [
+     1785,
+     5
+    ],
+    [
+     1800,
+     5
+    ],
+    [
+     1824,
+     5
+    ],
+    [
+     1835,
+     5
+    ],
+    [
+     1852,
+     5
+    ],
+    [
+     2174,
+     5
+    ],
+    [
+     2213,
+     5
+    ],
+    [
+     2338,
+     5
+    ],
+    [
+     2344,
+     5
+    ],
+    [
+     2351,
+     5
+    ],
+    [
+     2464,
+     4
+    ],
+    [
+     2677,
+     5
+    ],
+    [
+     2716,
+     4
+    ],
+    [
+     2963,
+     4
+    ],
+    [
+     2978,
+     4
+    ],
+    [
+     3097,
+     4
+    ],
+    [
+     3671,
+     4
+    ],
+    [
+     3768,
+     4
+    ],
+    [
+     3865,
+     4
+    ],
+    [
+     3968,
+     4
+    ],
+    [
+     4155,
+     4
+    ],
+    [
+     4214,
+     4
+    ],
+    [
+     4273,
+     4
+    ],
+    [
+     4442,
+     4
+    ],
+    [
+     4519,
+     4
+    ],
+    [
+     4596,
+     4
+    ],
+    [
+     4770,
+     4
+    ],
+    [
+     4858,
+     4
+    ],
+    [
+     4946,
+     4
+    ],
+    [
+     5274,
+     4
+    ],
+    [
+     5414,
+     4
+    ],
+    [
+     5431,
+     4
+    ],
+    [
+     5625,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "857": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 163,
+   "text": [
+    [
+     517,
+     4
+    ],
+    [
+     555,
+     4
+    ],
+    [
+     918,
+     4
+    ],
+    [
+     933,
+     4
+    ],
+    [
+     1052,
+     4
+    ],
+    [
+     1626,
+     4
+    ],
+    [
+     1723,
+     4
+    ],
+    [
+     1820,
+     4
+    ],
+    [
+     1923,
+     4
+    ],
+    [
+     2110,
+     4
+    ],
+    [
+     2169,
+     4
+    ],
+    [
+     2228,
+     4
+    ],
+    [
+     2397,
+     4
+    ],
+    [
+     2474,
+     4
+    ],
+    [
+     2551,
+     4
+    ],
+    [
+     2725,
+     4
+    ],
+    [
+     2813,
+     4
+    ],
+    [
+     2901,
+     4
+    ],
+    [
+     3229,
+     4
+    ],
+    [
+     3369,
+     4
+    ],
+    [
+     3386,
+     4
+    ],
+    [
+     3580,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "863": {
+   "events": [
+    {
+     "expect": "9401802801090524012c01600905255ac98004803b015f01",
+     "new": "1506010000406c3480a8013c802d3c805adc8004803b0c0c",
+     "note": "map 165 after beating Lynx: fade out straight to Guldove (map 220 entrance 4: forced menu + wake-up). Lasting state of the skipped rooms 165/201/162/186/144: var 0106 bit 0 (map 162), SCENARIO 52 (map 144); vars 0038/0188 are set by the room loads themselves (bridge-checked)",
+     "off": 285
+    },
+    {
+     "expect": "9401803b0a090524013e0a0905255ac98004803b016e0a",
+     "new": "1506010000406c3480a8013c802d3c805adc8004803b0c",
+     "note": "map 165 same, for the fight started by talking to Viper",
+     "off": 2608
+    },
+    {
+     "expect": "2d0880b20101805fff840000820078009cff88ff9cfffc008c008c008c0000008509ff24e381000008e209ff25bf0081bf01a9818180c481e381010008e2a981018031810084cc81a9810480e381020008e2360106350006360107350007090e247548020080070d243181008c0906242d3c80e381030004e2a9060480e306040008e2e381050004e2e306060008e2090724070626e307070004e2fe63882b808a070625090725e307080008e2e381090004e2090d25070d26070f25090726e3070a0008e2e3810b0004e2e3070c0008e2c100060581c101a9068180c406e3060d0008e2a90601802d0880c006090727e3070e0008e2a9818180c481070728a98101802d0880c081e3810f0004e2e307100008e2fe638831808aa9810880c481e381110008e2a9fe0880a9fd0880b2000d",
+     "new": "360106350006360107350007090e247548020080b2010180840000fcfef000d4fe10ffd4fefc008c008c008c00000085090624090724090d25070d268201085881fe638831808ab2000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0d",
+     "note": "map 165 Lynx/Viper (Kid in party): shelf opens as original, party steps back to its pre-fight formation (0F s5 split), Lynx and Viper straight to their fight spots, Lynx colour 7F + glow off (end of entity 0D s5, the fade-in), battle song",
+     "off": 353
+    },
+    {
+     "expect": "be36010c070c2431ff008431fe008431fd0084070d2b2d50805f0c8464009cffa00038ff38ff38fffc008c008c008c00000085090c279d0de30c210008e2090c28c1000c0181c101a90c8180c40ce30c220008e2a90c0180310c0084cc0ce30c230008e2a90c0480e30c240008e236010d360106350006360107350007090e247548020080070d24310c008c0906242d3c80e30c250004e2a9060480e306260008e2e30c270004e2e306280008e2090724070626e307290004e2fe63882b808a070625090725e3072a0008e2e30c2b0004e2090d25070d262d0880b2010080070f26090726e3072c0008e2e30c2d0004e2e3072e0008e2c100060581c101a9068180c406e3062f0008e2a90601802d0880c006090727e307300008e2a90c8180c40c070728a90c01802d0880c00ce30c310004e2e307320008e2a90c0880c40ce30c330008e2070c2609072c070729fe638831808ae307340008e2e30c350004e2070728a9ff0880a9fe0880a9fd0880b2000d",
+     "new": "be36010c090c24360106350006360107350007090e247548020080b201018084460098fef000d4fe10ffd4fefc008c008c008c00000085090624090724090d25070d268201085881fe638831808ab2000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0d",
+     "note": "map 165 Lynx/Viper (Kid NPC version): same, plus the NPC (entity 0C) straight to her spot",
+     "off": 1101
+    },
+    {
+     "expect": "430000007602c0b4800080430100",
+     "new": "256e019a01c000803000860c0c00",
+     "note": "map 165 Lynx s4: teleport to where his s5 walk ends, facing 0600",
+     "off": 2417
+    },
+    {
+     "expect": "43000000e803c078800080430130008400",
+     "new": "34002500006400c000803000840c0c0c00",
+     "note": "map 165 Viper s4: teleport to where his s6 walk ends, facing 0400",
+     "off": 2672
+    },
+    {
+     "expect": "3400c60021810080430000008200c0b4800080430130008ccb00",
+     "new": "34002500008c00c000803000840c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "map 165 entity 0C s4: teleport to where her s6 walk ends, facing 0400",
+     "off": 3465
+    },
+    {
+     "expect": "7e07807f",
+     "new": "0c0c0c0c",
+     "note": "movie 7 removed",
+     "off": 797
+    },
+    {
+     "expect": "d4108008807f",
+     "new": "0c0c0c0c0c0c",
+     "note": "movie 16 removed",
+     "off": 811
+    },
+    {
+     "expect": "7e07807f",
+     "new": "0c0c0c0c",
+     "note": "movie 7 removed",
+     "off": 1617
+    },
+    {
+     "expect": "d4108008807f",
+     "new": "0c0c0c0c0c0c",
+     "note": "movie 16 removed",
+     "off": 1631
+    },
+    {
+     "expect": "7e07807f",
+     "new": "0c0c0c0c",
+     "note": "movie 7 removed",
+     "off": 2064
+    },
+    {
+     "expect": "d4108008807f",
+     "new": "0c0c0c0c0c0c",
+     "note": "movie 16 removed",
+     "off": 2078
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 165,
+   "text": [
+    [
+     710,
+     5
+    ],
+    [
+     740,
+     5
+    ],
+    [
+     759,
+     5
+    ],
+    [
+     779,
+     5
+    ],
+    [
+     833,
+     5
+    ],
+    [
+     882,
+     5
+    ],
+    [
+     891,
+     5
+    ],
+    [
+     931,
+     5
+    ],
+    [
+     937,
+     5
+    ],
+    [
+     996,
+     5
+    ],
+    [
+     1002,
+     5
+    ],
+    [
+     1008,
+     5
+    ],
+    [
+     1014,
+     5
+    ],
+    [
+     1031,
+     4
+    ],
+    [
+     1056,
+     5
+    ],
+    [
+     1530,
+     5
+    ],
+    [
+     1560,
+     5
+    ],
+    [
+     1579,
+     5
+    ],
+    [
+     1599,
+     5
+    ],
+    [
+     1653,
+     5
+    ],
+    [
+     1702,
+     5
+    ],
+    [
+     1711,
+     5
+    ],
+    [
+     1751,
+     5
+    ],
+    [
+     1757,
+     5
+    ],
+    [
+     1816,
+     5
+    ],
+    [
+     1822,
+     5
+    ],
+    [
+     1828,
+     5
+    ],
+    [
+     1834,
+     5
+    ],
+    [
+     1851,
+     4
+    ],
+    [
+     1876,
+     5
+    ],
+    [
+     1978,
+     5
+    ],
+    [
+     2011,
+     5
+    ],
+    [
+     2030,
+     5
+    ],
+    [
+     2050,
+     5
+    ],
+    [
+     2093,
+     5
+    ],
+    [
+     2147,
+     5
+    ],
+    [
+     2156,
+     5
+    ],
+    [
+     2195,
+     5
+    ],
+    [
+     2201,
+     5
+    ],
+    [
+     2260,
+     5
+    ],
+    [
+     2266,
+     5
+    ],
+    [
+     2272,
+     5
+    ],
+    [
+     2278,
+     5
+    ],
+    [
+     2295,
+     4
+    ],
+    [
+     2320,
+     5
+    ],
+    [
+     2410,
+     4
+    ],
+    [
+     2578,
+     4
+    ],
+    [
+     3183,
+     5
+    ],
+    [
+     3458,
+     4
+    ],
+    [
+     3636,
+     4
+    ],
+    [
+     3643,
+     5
+    ],
+    [
+     3851,
+     5
+    ],
+    [
+     4136,
+     4
+    ],
+    [
+     4266,
+     4
+    ],
+    [
+     4281,
+     4
+    ],
+    [
+     4400,
+     4
+    ],
+    [
+     4974,
+     4
+    ],
+    [
+     5071,
+     4
+    ],
+    [
+     5168,
+     4
+    ],
+    [
+     5271,
+     4
+    ],
+    [
+     5458,
+     4
+    ],
+    [
+     5517,
+     4
+    ],
+    [
+     5576,
+     4
+    ],
+    [
+     5745,
+     4
+    ],
+    [
+     5822,
+     4
+    ],
+    [
+     5899,
+     4
+    ],
+    [
+     6073,
+     4
+    ],
+    [
+     6161,
+     4
+    ],
+    [
+     6249,
+     4
+    ],
+    [
+     6577,
+     4
+    ],
+    [
+     6717,
+     4
+    ],
+    [
+     6734,
+     4
+    ],
+    [
+     6928,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "869": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 167,
+   "text": [
+    [
+     1068,
+     4
+    ],
+    [
+     1560,
+     4
+    ],
+    [
+     1568,
+     4
+    ],
+    [
+     1670,
+     4
+    ],
+    [
+     1678,
+     4
+    ],
+    [
+     1683,
+     4
+    ],
+    [
+     1759,
+     4
+    ],
+    [
+     1764,
+     4
+    ],
+    [
+     1916,
+     4
+    ],
+    [
+     3092,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "872": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 168,
+   "text": [
+    [
+     214,
+     4
+    ],
+    [
+     224,
+     4
+    ],
+    [
+     229,
+     5
+    ],
+    [
+     241,
+     4
+    ],
+    [
+     274,
+     4
+    ],
+    [
+     282,
+     4
+    ],
+    [
+     353,
+     4
+    ],
+    [
+     358,
+     4
+    ],
+    [
+     413,
+     4
+    ],
+    [
+     424,
+     4
+    ],
+    [
+     490,
+     4
+    ],
+    [
+     508,
+     4
+    ],
+    [
+     516,
+     4
+    ],
+    [
+     532,
+     4
+    ],
+    [
+     539,
+     4
+    ],
+    [
+     544,
+     4
+    ],
+    [
+     552,
+     4
+    ],
+    [
+     567,
+     5
+    ],
+    [
+     573,
+     5
+    ],
+    [
+     579,
+     5
+    ],
+    [
+     591,
+     5
+    ],
+    [
+     639,
+     4
+    ],
+    [
+     650,
+     4
+    ],
+    [
+     697,
+     4
+    ],
+    [
+     708,
+     4
+    ],
+    [
+     867,
+     4
+    ],
+    [
+     883,
+     4
+    ],
+    [
+     893,
+     4
+    ],
+    [
+     1055,
+     4
+    ],
+    [
+     1088,
+     4
+    ],
+    [
+     1124,
+     4
+    ],
+    [
+     1135,
+     4
+    ],
+    [
+     1140,
+     4
+    ],
+    [
+     1405,
+     4
+    ],
+    [
+     1420,
+     4
+    ],
+    [
+     1539,
+     4
+    ],
+    [
+     2113,
+     4
+    ],
+    [
+     2210,
+     4
+    ],
+    [
+     2307,
+     4
+    ],
+    [
+     2410,
+     4
+    ],
+    [
+     2597,
+     4
+    ],
+    [
+     2656,
+     4
+    ],
+    [
+     2715,
+     4
+    ],
+    [
+     2884,
+     4
+    ],
+    [
+     2961,
+     4
+    ],
+    [
+     3038,
+     4
+    ],
+    [
+     3212,
+     4
+    ],
+    [
+     3300,
+     4
+    ],
+    [
+     3388,
+     4
+    ],
+    [
+     3716,
+     4
+    ],
+    [
+     3856,
+     4
+    ],
+    [
+     3873,
+     4
+    ],
+    [
+     4067,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "875": {
+   "events": [],
+   "locked": "2026-12-17",
+   "map": 169,
+   "text": [
+    [
+     295,
+     4
+    ],
+    [
+     308,
+     4
+    ],
+    [
+     324,
+     4
+    ],
+    [
+     355,
+     4
+    ],
+    [
+     360,
+     5
+    ],
+    [
+     422,
+     4
+    ],
+    [
+     571,
+     4
+    ],
+    [
+     578,
+     4
+    ],
+    [
+     642,
+     4
+    ],
+    [
+     798,
+     4
+    ],
+    [
+     814,
+     4
+    ],
+    [
+     850,
+     4
+    ],
+    [
+     855,
+     4
+    ],
+    [
+     926,
+     4
+    ],
+    [
+     937,
+     4
+    ],
+    [
+     949,
+     4
+    ],
+    [
+     1002,
+     4
+    ],
+    [
+     1013,
+     4
+    ],
+    [
+     1056,
+     4
+    ],
+    [
+     1064,
+     4
+    ],
+    [
+     1632,
+     4
+    ],
+    [
+     1647,
+     4
+    ],
+    [
+     1766,
+     4
+    ],
+    [
+     2340,
+     4
+    ],
+    [
+     2437,
+     4
+    ],
+    [
+     2534,
+     4
+    ],
+    [
+     2637,
+     4
+    ],
+    [
+     2824,
+     4
+    ],
+    [
+     2883,
+     4
+    ],
+    [
+     2942,
+     4
+    ],
+    [
+     3111,
+     4
+    ],
+    [
+     3188,
+     4
+    ],
+    [
+     3265,
+     4
+    ],
+    [
+     3439,
+     4
+    ],
+    [
+     3527,
+     4
+    ],
+    [
+     3615,
+     4
+    ],
+    [
+     3943,
+     4
+    ],
+    [
+     4083,
+     4
+    ],
+    [
+     4100,
+     4
+    ],
+    [
+     4294,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "878": {
+   "events": [
+    {
+     "expect": "4300c403a2fec07880008043014300e50198fec0788000804301430081010000c0788000804301300088cb00",
+     "new": "25b6033700c000803000880c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Viper lab: Luccia (0x11) s6 -> where her walks end (s8: 03B6,0037), facing 8800",
+     "off": 3443
+    },
+    {
+     "expect": "4701410a803f006aff1a0498fee03f01c600048001803f006aff1a04d4fee03f012d0f803f006aff1a0498fee03f01c600048001803f006aff1a04d4fee03f012d0f803f006aff1a0498fee03f01c600048001803f006aff1a04d4fee03f012d0f803f006aff1a0498fee03f01c600048001803f006aff1a04d4fee03f012d0f80256aff1a04c0008000",
+     "new": "4701410a80256aff1a04c000800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Viper lab: guard 0x0B s6 -> final spot, 47 01 and speed 10 as the original leaves them",
+     "off": 2529
+    },
+    {
+     "expect": "c6000280008047013f00a600e7ffa2fee03f0100",
+     "new": "470126a600e7ffa2fee00c0c0c0c0c0c0c0c0c00",
+     "note": "Viper lab: guard 6 s6 -> final spot (with height), 47 01",
+     "off": 2124
+    },
+    {
+     "expect": "102c04000c40022c04001043820b272c04132c04200040016e0b00",
+     "new": "102c04001040272c040c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Viper lab: entity 0x0E s6: effect counter set to its end value 0x1000",
+     "off": 2920
+    },
+    {
+     "expect": "430095010000c0b4800080430100",
+     "new": "2595010000c000800c0c0c0c0c00",
+     "note": "Viper lab: party slot 1 s5 -> end of its walk (fall script finishes first: 0x18 s4 keeps its wait)",
+     "off": 280
+    },
+    {
+     "expect": "4000010001000000e0788040014000950100000000e0788040012595010000c0008000",
+     "new": "2595010000c000800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Viper lab: party slot 2 s5 -> end of its walk (fall script finishes first: 0x18 s4 keeps its wait)",
+     "off": 450
+    },
+    {
+     "expect": "4000010002000000e0788040014000950101000000e0788040012595010100c0008000",
+     "new": "2595010100c000800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Viper lab: party slot 3 s5 -> end of its walk (fall script finishes first: 0x18 s4 keeps its wait)",
+     "off": 641
+    },
+    {
+     "expect": "2d3c800701252d0a800702252d0a8009032586008601be00",
+     "new": "2d3c8009012509022509032586008601be0c0c0c0c0c0c00",
+     "note": "Viper lab: entity 0x18 s4: keep the 60-frame wait (lets the party fall script finish and stand them up), then party to its spots, regroup",
+     "off": 4523
+    },
+    {
+     "expect": "31110088e3110c0004e231ff008031fe008031fd0080091126a90e0280c600038000802d3c80fe0c001131110080e3110d0008e2605d00000048001e00e05d01090b2633110be3110e0008e25d007eff48001e00e05d01a90e0080fe0c011131110088cc11c100110b81c101a9118280c411e3110f0008e2a91101802d0880c011c100110b81c101a9118180c411e311100008e2a91101802d0880c011992204008002220400004060079922040180101a00220400e3fe110008e2016c07101a00220400e3ff120008e2a9110480e311130008e209112799220400800222040000409a079922040180101a00220400e3fe140004e201a607101a00220400e3ff150004e231110088cc11a9118380c411e311160004e2a91101802d0880c011a9110480091128e311170004e2e311180004e2e311190008e2090e26a90e0280310e0088a9ff0480a9fe0480a9fd0480c600038000802d3c800d",
+     "new": "31ff008031fe008031fd0080091126a90e0280fe0c001160090b26fe0c0111a91104803600120906267548020080091824090e26a90e0280310e0088a9ff0480a9fe0480a9fd04800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0d",
+     "note": "Viper lab: Luccia scene (CALL 06A2, only from 04DE) -> lasting effects only: party facing, everyone placed (compacted scripts), anims, 36 00 12, bg anim 75, party regroup",
+     "off": 1698
+    },
+    {
+     "expect": "2d1e80",
+     "new": "017c03",
+     "note": "cutscene 0379->037C (30 frames)",
+     "off": 889
+    },
+    {
+     "expect": "8106809c68696b612d3c80360104c60001800080",
+     "new": "9c68696b61c60001800080810680360104010e04",
+     "note": "cutscene 03FA->040E (60 frames)",
+     "off": 1018
+    },
+    {
+     "expect": "0711252d1e80350001350002350003a8001e802d1e80c60005",
+     "new": "c60005800380350001350002350003a8001e8007112501d604",
+     "note": "cutscene 04BA->04D6 (60 frames)",
+     "off": 1210
+    },
+    {
+     "expect": "35010e36000e3aa8001e802d3c",
+     "new": "35010e36000ea8001e80012c05",
+     "note": "cutscene 051E->052C (60 frames)",
+     "off": 1310
+    },
+    {
+     "expect": "e3812a",
+     "new": "01010d",
+     "note": "cutscene 0CE9->0D01 (0 frames)",
+     "off": 3305
+    },
+    {
+     "expect": "340000",
+     "new": "340000",
+     "note": "cutscene 0D70->0D70 (0 frames)",
+     "off": 3440
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 170,
+   "text": [
+    [
+     925,
+     4
+    ],
+    [
+     1464,
+     4
+    ],
+    [
+     1472,
+     4
+    ],
+    [
+     1495,
+     5
+    ],
+    [
+     1504,
+     5
+    ],
+    [
+     1540,
+     4
+    ],
+    [
+     1557,
+     4
+    ],
+    [
+     1673,
+     4
+    ],
+    [
+     1681,
+     4
+    ],
+    [
+     1691,
+     5
+    ],
+    [
+     2056,
+     5
+    ],
+    [
+     2071,
+     5
+    ],
+    [
+     2381,
+     4
+    ],
+    [
+     2397,
+     4
+    ],
+    [
+     2402,
+     4
+    ],
+    [
+     2423,
+     4
+    ],
+    [
+     2456,
+     4
+    ],
+    [
+     2461,
+     4
+    ],
+    [
+     2494,
+     4
+    ],
+    [
+     2511,
+     4
+    ],
+    [
+     2960,
+     5
+    ],
+    [
+     2975,
+     5
+    ],
+    [
+     3041,
+     4
+    ],
+    [
+     3067,
+     4
+    ],
+    [
+     3190,
+     4
+    ],
+    [
+     3311,
+     5
+    ],
+    [
+     3323,
+     5
+    ],
+    [
+     3383,
+     4
+    ],
+    [
+     3676,
+     4
+    ],
+    [
+     3695,
+     4
+    ],
+    [
+     3720,
+     4
+    ],
+    [
+     3735,
+     4
+    ],
+    [
+     3740,
+     4
+    ],
+    [
+     3749,
+     4
+    ],
+    [
+     3758,
+     4
+    ],
+    [
+     4847,
+     4
+    ],
+    [
+     4862,
+     4
+    ],
+    [
+     4981,
+     4
+    ],
+    [
+     5555,
+     4
+    ],
+    [
+     5652,
+     4
+    ],
+    [
+     5749,
+     4
+    ],
+    [
+     5852,
+     4
+    ],
+    [
+     6039,
+     4
+    ],
+    [
+     6098,
+     4
+    ],
+    [
+     6157,
+     4
+    ],
+    [
+     6326,
+     4
+    ],
+    [
+     6403,
+     4
+    ],
+    [
+     6480,
+     4
+    ],
+    [
+     6654,
+     4
+    ],
+    [
+     6742,
+     4
+    ],
+    [
+     6830,
+     4
+    ],
+    [
+     7158,
+     4
+    ],
+    [
+     7298,
+     4
+    ],
+    [
+     7315,
+     4
+    ],
+    [
+     7509,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "941": {
+   "events": [
+    {
+     "expect": "070624",
+     "new": "010405",
+     "note": "cutscene 04E9->0504 (60 frames)",
+     "off": 1257
+    },
+    {
+     "expect": "bf0081bf01a9818380e381090008e2a981",
+     "new": "bf0081bf01a98101802d0880c081017b05",
+     "note": "cutscene 050A->057B (16 frames)",
+     "off": 1290
+    },
+    {
+     "expect": "bf00ffbf01a9ff8480c4ffbf00febf01a9fe",
+     "new": "c60007800080bf00fdbf01a8013c8001fe07",
+     "note": "cutscene 07CD->07FE (140 frames)",
+     "off": 1997
+    },
+    {
+     "expect": "3501043501053501063600043600053600062d7880a8003c80",
+     "new": "350104350105350106360004360005360006a8003c80012008",
+     "note": "cutscene 0807->0820 (120 frames)",
+     "off": 2055
+    },
+    {
+     "expect": "2d3c80",
+     "new": "012908",
+     "note": "cutscene 0826->0829 (60 frames)",
+     "off": 2086
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 191,
+   "text": [
+    [
+     637,
+     4
+    ],
+    [
+     646,
+     4
+    ],
+    [
+     859,
+     4
+    ],
+    [
+     885,
+     4
+    ],
+    [
+     1106,
+     4
+    ],
+    [
+     1115,
+     4
+    ],
+    [
+     1124,
+     4
+    ],
+    [
+     1134,
+     4
+    ],
+    [
+     1190,
+     4
+    ],
+    [
+     1317,
+     5
+    ],
+    [
+     1323,
+     5
+    ],
+    [
+     1329,
+     5
+    ],
+    [
+     1338,
+     5
+    ],
+    [
+     1350,
+     5
+    ],
+    [
+     1356,
+     5
+    ],
+    [
+     1365,
+     5
+    ],
+    [
+     1371,
+     5
+    ],
+    [
+     1388,
+     5
+    ],
+    [
+     1412,
+     5
+    ],
+    [
+     1538,
+     4
+    ],
+    [
+     1660,
+     4
+    ],
+    [
+     1739,
+     4
+    ],
+    [
+     1801,
+     4
+    ],
+    [
+     1989,
+     5
+    ],
+    [
+     2118,
+     5
+    ],
+    [
+     2157,
+     5
+    ],
+    [
+     2191,
+     5
+    ],
+    [
+     2231,
+     5
+    ],
+    [
+     2262,
+     5
+    ],
+    [
+     2286,
+     5
+    ],
+    [
+     2433,
+     5
+    ],
+    [
+     2622,
+     5
+    ],
+    [
+     2631,
+     5
+    ],
+    [
+     2781,
+     5
+    ],
+    [
+     2810,
+     5
+    ],
+    [
+     2960,
+     5
+    ],
+    [
+     3133,
+     4
+    ],
+    [
+     3263,
+     4
+    ],
+    [
+     3278,
+     4
+    ],
+    [
+     3397,
+     4
+    ],
+    [
+     3971,
+     4
+    ],
+    [
+     4068,
+     4
+    ],
+    [
+     4165,
+     4
+    ],
+    [
+     4268,
+     4
+    ],
+    [
+     4455,
+     4
+    ],
+    [
+     4514,
+     4
+    ],
+    [
+     4573,
+     4
+    ],
+    [
+     4742,
+     4
+    ],
+    [
+     4819,
+     4
+    ],
+    [
+     4896,
+     4
+    ],
+    [
+     5070,
+     4
+    ],
+    [
+     5158,
+     4
+    ],
+    [
+     5246,
+     4
+    ],
+    [
+     5574,
+     4
+    ],
+    [
+     5714,
+     4
+    ],
+    [
+     5731,
+     4
+    ],
+    [
+     5925,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "944": {
+   "events": [
+    {
+     "expect": "2d2880360108",
+     "new": "360108014a03",
+     "note": "cutscene 0344->034A (40 frames)",
+     "off": 836
+    },
+    {
+     "expect": "2d3c80360111360112350011350012",
+     "new": "360111360112350011350012016403",
+     "note": "cutscene 0355->0364 (60 frames)",
+     "off": 853
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 192,
+   "text": [
+    [
+     470,
+     4
+    ],
+    [
+     478,
+     4
+    ],
+    [
+     1510,
+     4
+    ],
+    [
+     1640,
+     4
+    ],
+    [
+     1672,
+     4
+    ],
+    [
+     1708,
+     4
+    ],
+    [
+     1783,
+     4
+    ],
+    [
+     1815,
+     4
+    ],
+    [
+     2256,
+     4
+    ],
+    [
+     2271,
+     4
+    ],
+    [
+     2390,
+     4
+    ],
+    [
+     2964,
+     4
+    ],
+    [
+     3061,
+     4
+    ],
+    [
+     3158,
+     4
+    ],
+    [
+     3261,
+     4
+    ],
+    [
+     3448,
+     4
+    ],
+    [
+     3507,
+     4
+    ],
+    [
+     3566,
+     4
+    ],
+    [
+     3735,
+     4
+    ],
+    [
+     3812,
+     4
+    ],
+    [
+     3889,
+     4
+    ],
+    [
+     4063,
+     4
+    ],
+    [
+     4151,
+     4
+    ],
+    [
+     4239,
+     4
+    ],
+    [
+     4567,
+     4
+    ],
+    [
+     4707,
+     4
+    ],
+    [
+     4724,
+     4
+    ],
+    [
+     4918,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "950": {
+   "events": [
+    {
+     "expect": "e305000008e2e306010008",
+     "new": "883180bf00fdbf01015902",
+     "note": "cutscene 020A->0259 (120 frames)",
+     "off": 522
+    },
+    {
+     "expect": "2d3c80fe22038078800080",
+     "new": "fe22038078800080013804",
+     "note": "cutscene 042D->0438 (60 frames)",
+     "off": 1069
+    },
+    {
+     "expect": "a80178802d7880",
+     "new": "a8017880014804",
+     "note": "cutscene 043B->0448 (120 frames)",
+     "off": 1083
+    },
+    {
+     "expect": "dc968000807e06807f",
+     "new": "5a968000800c0c0c0c",
+     "note": "movie 6 -> SET_NEXT_ROOM",
+     "off": 1096
+    }
+   ],
+   "locked": "2026-12-17",
+   "map": 194,
+   "text": [
+    [
+     537,
+     5
+    ],
+    [
+     543,
+     5
+    ],
+    [
+     560,
+     5
+    ],
+    [
+     566,
+     5
+    ],
+    [
+     668,
+     5
+    ],
+    [
+     674,
+     5
+    ],
+    [
+     764,
+     5
+    ],
+    [
+     770,
+     5
+    ],
+    [
+     870,
+     5
+    ],
+    [
+     876,
+     5
+    ],
+    [
+     981,
+     5
+    ],
+    [
+     1004,
+     5
+    ],
+    [
+     1027,
+     4
+    ],
+    [
+     1037,
+     4
+    ],
+    [
+     1173,
+     4
+    ],
+    [
+     1217,
+     4
+    ],
+    [
+     1274,
+     4
+    ],
+    [
+     1285,
+     4
+    ],
+    [
+     1365,
+     4
+    ],
+    [
+     1422,
+     4
+    ],
+    [
+     1494,
+     4
+    ],
+    [
+     1538,
+     4
+    ],
+    [
+     1595,
+     4
+    ],
+    [
+     1606,
+     4
+    ],
+    [
+     1666,
+     4
+    ],
+    [
+     1731,
+     4
+    ],
+    [
+     1739,
+     4
+    ],
+    [
+     1787,
+     4
+    ],
+    [
+     2054,
+     5
+    ],
+    [
+     2094,
+     5
+    ],
+    [
+     2106,
+     5
+    ],
+    [
+     2163,
+     5
+    ],
+    [
+     2652,
+     5
+    ],
+    [
+     2658,
+     5
+    ],
+    [
+     2669,
+     5
+    ],
+    [
+     2941,
+     4
+    ],
+    [
+     2956,
+     4
+    ],
+    [
+     3075,
+     4
+    ],
+    [
+     3649,
+     4
+    ],
+    [
+     3746,
+     4
+    ],
+    [
+     3843,
+     4
+    ],
+    [
+     3946,
+     4
+    ],
+    [
+     4133,
+     4
+    ],
+    [
+     4192,
+     4
+    ],
+    [
+     4251,
+     4
+    ],
+    [
+     4420,
+     4
+    ],
+    [
+     4497,
+     4
+    ],
+    [
+     4574,
+     4
+    ],
+    [
+     4748,
+     4
+    ],
+    [
+     4836,
+     4
+    ],
+    [
+     4924,
+     4
+    ],
+    [
+     5252,
+     4
+    ],
+    [
+     5392,
+     4
+    ],
+    [
+     5409,
+     4
+    ],
+    [
+     5603,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  }
+ }
+}

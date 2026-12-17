@@ -42,6 +42,7 @@ local LUA_DIR  = "D:\\Chrono Cross Stuff\\Lua\\"
 local CMD      = DIR .. "cmd.txt"
 local RESULTS  = DIR .. "results.txt"
 local STATUS   = DIR .. "status.txt"
+local VISITS   = DIR .. "visits.txt"     -- every map entered, in order (for locking tested rooms)
 local CSR_LOG  = LUA_DIR .. "csr_text_log.txt"
 
 local MAP_ID, SCENARIO, CTL = 0x0E57A6, 0x0E57A0, 0x0E411C
@@ -208,9 +209,22 @@ local function stepJob()
   return true
 end
 
-console.log("cc_bridge v1 running. Folder: " .. DIR)
+console.log("cc_bridge v2 running (logs visited maps to bridge\\visits.txt). Folder: " .. DIR)
 out("---- bridge started")
 local idle = true
+local lastMap = nil
+local function logVisit()
+  local m = u16(MAP_ID)
+  if m ~= lastMap then
+    lastMap = m
+    local f = io.open(VISITS, "a")
+    if f then
+      f:write(string.format("%s  frame %d  map %d  scen %d\n", os.date("%Y-%m-%d %H:%M:%S"),
+        emu.framecount(), m, u16(SCENARIO)))
+      f:close()
+    end
+  end
+end
 while true do
   if job then
     if stepJob() then job = nil end
@@ -222,5 +236,6 @@ while true do
   end
   if job == nil and #queue == 0 and curId then out("==== done id " .. tostring(curId)); curId = nil end
   if emu.framecount() % 60 == 0 then writeStatus() end
+  if emu.framecount() % 10 == 0 then logVisit() end
   emu.frameadvance()
 end

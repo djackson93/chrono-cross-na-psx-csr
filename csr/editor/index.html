@@ -33,6 +33,9 @@ main{flex:1;display:flex;min-height:0}
 .ent{margin-bottom:8px}
 .ent b{font-size:13px}
 .ent a{display:block;font-size:12px;color:var(--acc);cursor:pointer;padding-left:8px}
+.lab{font-weight:600;color:var(--ink);font-size:13px}.lab.guess{font-style:italic;color:var(--mute)}
+.slab{color:var(--mute);font-size:11.5px;font-weight:400}
+button.pen{border:0;background:none;padding:0 4px;color:var(--mute);font-size:12px}button.pen:hover{color:var(--acc)}
 .tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-left:4px;background:var(--tag);color:var(--tagink);vertical-align:1px}
 .t-text{background:var(--tagtext);color:var(--tagtextink)}.t-generated{background:var(--gen)}.t-hand{background:var(--hand)}
 .t-editor{background:var(--editor)}.t-movie{background:var(--movie)}.t-machinery{background:var(--mach)}
@@ -127,8 +130,8 @@ $('#roomq').addEventListener('focus',showRoomList);
 $('#roomq').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#roomlist div');if(f)f.click();}});
 document.addEventListener('click',e=>{if(!e.target.closest('#roomlist')&&e.target!==$('#roomq'))$('#roomlist').style.display='none';});
 function showRoomList(){const q=$('#roomq').value.trim().toLowerCase();
-  let rs=ROOMS.filter(r=>!q||String(r.map)===q||String(r.map).startsWith(q)||String(r.file)===q||(r.name||'').toLowerCase().includes(q)).slice(0,200);
-  $('#roomlist').innerHTML=rs.map(r=>`<div onclick="openRoom(${r.file})"><span><b>map ${r.map}</b> <span class="mute">file ${r.file} · ${r.entities} characters</span></span><span class="rl-name">${esc(r.name)}</span></div>`).join('')||'<div class="mute">no match (still reading the disc?)</div>';
+  let rs=ROOMS.filter(r=>!q||String(r.map)===q||String(r.map).startsWith(q)||String(r.file)===q||(r.name||'').toLowerCase().includes(q)||(r.labels||'').toLowerCase().includes(q)).slice(0,200);
+  $('#roomlist').innerHTML=rs.map(r=>`<div onclick="openRoom(${r.file})"><span><b>map ${r.map}</b> <span class="mute">file ${r.file} · ${r.entities} characters</span></span><span class="rl-name">${esc(r.name)}${r.labels?` <span class="slab">${esc(r.labels)}</span>`:''}</span></div>`).join('')||'<div class="mute">no match (still reading the disc?)</div>';
   $('#roomlist').style.display='block';}
 
 async function openRoom(file,keepScroll){$('#roomlist').style.display='none';
@@ -136,21 +139,22 @@ async function openRoom(file,keepScroll){$('#roomlist').style.display='none';
   $('#list').innerHTML='<p class="mute" style="padding:12px">Loading…</p>';
   ROOM=await api('/api/room?file='+file);ROOM._t=Date.now();
   if(ROOM.error){$('#list').innerHTML=`<p class="err" style="padding:12px">${esc(ROOM.error)}</p>`;return;}
-  $('#roomtitle').innerHTML=`<b>map ${ROOM.map}</b> · file ${ROOM.file} ${ROOM.name?'· '+esc(ROOM.name):''} ${ROOM.off?'<span class="tag t-untouched">CSR off here</span>':''}`;
+  $('#roomtitle').innerHTML=`<b>map ${ROOM.map}</b> · file ${ROOM.file} ${ROOM.name?'· '+esc(ROOM.name):''} ${ROOM.off?'<span class="tag t-untouched">CSR off here</span>':''} ${ROOM.locked?`<span class="tag t-lasting" title="Passed a play-test on ${esc(ROOM.locked.locked||'')}${ROOM.locked.why?' ('+esc(ROOM.locked.why)+')':''}. The build uses its tested patches; edits here are refused until it is unlocked (python -m csr.lock --unlock ${ROOM.file}).">LOCKED</span>`:''}`;
   renderSide();renderList();showRoomPic();
   if(keepScroll)$('#list').scrollTop=st;
   if(SEL&&SEL.file===file)renderDetail();else{SEL=null;renderRoomDetail();}}
 
 function renderSide(){let h='<div id="sidebanner"></div>';
   for(const e of ROOM.entities){
-    h+=`<div class="ent"><b>Entity ${e.id}</b>${e.pc?'<span class="tag t-pc">party</span>':''}${e.object?'<span class="tag t-object">object</span>':''}${e.untouched?'<span class="tag t-untouched">untouched</span>':''}`;
-    for(const s of e.slots)h+=`<a title="${esc(s.help)}" onclick="jumpTo(${s.off})">${esc(s.name)} · ${hx(s.off)}</a>`;
+    h+=`<div class="ent"><b>Entity ${e.id}</b>${e.label?` <span class="lab${e.label_status==='guessed'?' guess':''}" title="${esc((e.label_status==='guessed'?'Guess - not checked in game yet. ':'')+(e.label_note||''))}">${esc(e.label)}${e.label_status==='guessed'?'?':''}</span>`:''}<button class="pen" title="Label this character (shared with everyone through csr/labels.json)" onclick="labelForm(${e.id})">✎</button>${e.pc?'<span class="tag t-pc">party</span>':''}${e.object?'<span class="tag t-object">object</span>':''}${e.untouched?'<span class="tag t-untouched">untouched</span>':''}`;
+    for(const s of e.slots)h+=`<a title="${esc(s.help+(s.label_note?' - '+s.label_note:''))}" onclick="jumpTo(${s.off})">${esc(s.name)} · ${hx(s.off)}${s.label?` <span class="slab">${esc(s.label)}</span>`:''}</a>`;
     h+='</div>';}
   $('#side').innerHTML=h;}
 
 function renderList(){const out=['<table>'];
   for(const L of ROOM.lines){
-    if(L.slots){const lab=L.slots.map(([e,s])=>`Entity ${e} · ${['INIT','UPDATE','TALK','TOUCH'][s]||'script '+s}`).join(' / ');
+    if(L.slots){const lab=L.slots.map(([e,s])=>{const E=ROOM.entities[e]||{},S=(E.slots||[]).find(x=>x.slot===s)||{};
+        return `Entity ${e}${E.label?' ('+esc(E.label)+(E.label_status==='guessed'?'?':'')+')':''} · ${['INIT','UPDATE','TALK','TOUCH'][s]||'script '+s}${S.label?` <span class="slab">${esc(S.label)}</span>`:''}`;}).join(' / ');
       out.push(`<tr class="head" id="h${L.off}"><td colspan="4">${lab}</td></tr>`);}
     const cls=['row',...L.flags].join(' ');
     let tags=L.flags.map(f=>`<span class="tag t-${f}">${{text:'text removed',generated:'auto skip',hand:'hand',editor:'yours',movie:'movie',machinery:'machinery'}[f]||f}</span>`).join('');
@@ -205,7 +209,7 @@ function renderDetail(){
      <div class="row-btns"><button class="small" onclick="findingForm('${L.op}','${esc(L.name)}')">Share a finding about ${L.op}</button></div></div>`;
   if(L.msg)h+=`<div class="box msg">“${esc(L.msg)}”</div>`;
   const ent=ROOM.entities[L.ent];
-  if(ent)h+=`<div class="mute">Belongs to entity ${ent.id}${ent.object?' (object - machinery plays as original)':''}.
+  if(ent)h+=`<div class="mute">Belongs to entity ${ent.id}${ent.label?' ('+esc(ent.label)+(ent.label_status==='guessed'?', a guess':'')+')':''} <button class="small" onclick="labelForm(${ent.id})">${ent.label?'Edit label':'Label it'}</button>${ent.object?' (object - machinery plays as original)':''}.
     <button class="small" onclick="toggle('untouched',{entity:${ent.id}})">${ent.untouched?'Let the CSR change this character again':'Leave this character untouched'}</button></div>`;
   // actions
   h+=`<h2>Change it</h2><div class="row-btns">
@@ -313,6 +317,22 @@ function findingForm(op,name){modal(`<h2>Share a finding: opcode ${esc(op)}</h2>
   <div class="row-btns"><button class="primary" onclick="sendFinding('${esc(op)}',true)">Open GitHub issue</button><button onclick="sendFinding('${esc(op)}',false)">Copy text</button><button onclick="closeModal()">Cancel</button></div><div id="f_out"></div>`);}
 async function sendFinding(op,gh){const r=await api('/api/finding',{op,name:$('#f_name').value,desc:$('#f_desc').value,args:$('#f_args').value,evidence:$('#f_ev').value,rooms:$('#f_rooms').value,status:$('#f_status').value});
   if(gh)window.open(r.url,'_blank');else{navigator.clipboard.writeText(r.markdown).catch(()=>{});$('#f_out').innerHTML='<p>Copied. Paste it into an issue, a message, or straight into csr/knowledge.json.</p>';}}
+function labelForm(id){const e=ROOM.entities[id];
+  const rows=e.slots.map(s=>`<tr><td class="mono" style="padding:3px 8px 3px 0">${esc(s.name)} · ${hx(s.off)}</td>
+    <td style="width:100%"><input type="text" data-slot="${s.slot}" class="sl" value="${esc(s.label)}" placeholder="what it does, e.g. walks to the fight spot" style="width:100%"></td></tr>`).join('');
+  modal(`<h2>Label entity ${id} · map ${ROOM.map}</h2>
+   <label>Who or what is it?<input type="text" id="lname" value="${esc(e.label)}" placeholder="e.g. Lynx, Guard, Elevator (leave empty to remove)"></label>
+   <label>How sure?</label><div class="row-btns">
+     <label style="margin:0;color:var(--ink)"><input type="radio" name="lst" value="confirmed" style="width:auto" ${e.label_status!=='guessed'&&e.label?'checked':''}> Seen in game</label>
+     <label style="margin:0;color:var(--ink)"><input type="radio" name="lst" value="guessed" style="width:auto" ${e.label_status==='guessed'||!e.label?'checked':''}> A guess</label></div>
+   <label>How do you know? (optional)<input type="text" id="lnote" value="${esc(e.label_note)}" placeholder="e.g. teleporting s4 moved Lynx in BizHawk"></label>
+   <h2 style="margin-top:14px">Its scripts (optional)</h2><table>${rows}</table>
+   <div class="mute" style="margin-top:10px">Saved to <span class="mono">csr/labels.json</span>. Commit it (or open a pull request) and everyone sees the labels.</div>
+   <div class="row-btns"><button class="primary" onclick="saveLabel(${id})">Save</button><button onclick="closeModal()">Cancel</button></div>`);}
+async function saveLabel(id){const scripts={};document.querySelectorAll('.sl').forEach(i=>scripts[i.dataset.slot]={name:i.value});
+  const st=(document.querySelector('input[name=lst]:checked')||{}).value||'guessed';
+  const r=await api('/api/label',{file:ROOM.file,entity:id,name:$('#lname').value,status:st,note:$('#lnote').value,scripts});
+  if(r.error){alert(r.error);return;}closeModal();openRoom(ROOM.file,true);loadRooms();}
 function modal(h){$('#mcard').innerHTML=h;$('#modal').style.display='flex';}
 function closeModal(){$('#modal').style.display='none';}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});

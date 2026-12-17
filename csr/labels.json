@@ -1,0 +1,106 @@
+{
+ "_about": "Who's who in each room: entity and script labels, shared by everyone. Keys are room FILE numbers (map = (file-368)/3). Edit in the scene editor (pencil next to an entity) or by hand, then commit / open a pull request. status: confirmed = seen in game, guessed = not checked yet.",
+ "rooms": {
+  "818": {
+   "entities": {
+    "5": {
+     "name": "Door guard",
+     "note": "map 150 guard-skip guard (kept original)",
+     "status": "confirmed"
+    },
+    "9": {
+     "name": "Front door",
+     "note": "opens with the unlock sound - machinery",
+     "status": "confirmed"
+    }
+   }
+  },
+  "842": {
+   "entities": {
+    "12": {
+     "name": "Guard",
+     "note": "runs at you after the hidden switch (hand patch 0979)",
+     "status": "confirmed"
+    },
+    "13": {
+     "name": "Guard",
+     "note": "runs at you after the hidden switch (hand patch 0A2B)",
+     "status": "confirmed"
+    },
+    "5": {
+     "name": "Harle",
+     "note": "teleports to her kiss spot (hand patch 04EB)",
+     "status": "confirmed"
+    },
+    "6": {
+     "name": "Kid (NPC)",
+     "note": "only used when Kid is not in the party; not play-tested",
+     "status": "guessed"
+    },
+    "8": {
+     "name": "Elevator",
+     "note": "comes down after the hidden switch - machinery",
+     "status": "confirmed"
+    }
+   },
+   "scripts": {
+    "5.4": {
+     "name": "walk in to the kiss spot",
+     "note": ""
+    },
+    "8.6": {
+     "name": "elevator descent",
+     "note": "kept original"
+    }
+   }
+  },
+  "851": {
+   "entities": {
+    "4": {
+     "name": "Marcy",
+     "note": "hand patches 0262 / 0403",
+     "status": "confirmed"
+    },
+    "5": {
+     "name": "Belthasar",
+     "note": "hand patch 03BE",
+     "status": "confirmed"
+    }
+   },
+   "scripts": {
+    "4.8": {
+     "name": "post-battle exit walk",
+     "note": ""
+    },
+    "5.8": {
+     "name": "post-battle walk",
+     "note": ""
+    }
+   }
+  },
+  "863": {
+   "entities": {
+    "6": {
+     "name": "Lynx",
+     "note": "hand patch 0971: s4 teleport to the fight spot",
+     "status": "confirmed"
+    },
+    "7": {
+     "name": "Viper",
+     "note": "hand patch 0A70: s4 teleport to the fight spot",
+     "status": "confirmed"
+    }
+   },
+   "scripts": {
+    "6.4": {
+     "name": "walk in from behind the bookshelf",
+     "note": "skipped to the end spot"
+    },
+    "7.4": {
+     "name": "walk in from behind the bookshelf",
+     "note": "skipped to the end spot"
+    }
+   }
+  }
+ }
+}
