@@ -312,7 +312,11 @@ let SHOT=0;
 async function drawBridge(){const s=await api('/api/bridge/status');
   if(s.error){$('#drawer').innerHTML=`<h2>BizHawk</h2><p>${esc(s.error)}. Set it in Settings, and run cc_csr.lua + cc_bridge.lua in BizHawk's Lua Console.</p>`;return;}
   const alive=s.age!=null&&s.age<5;
-  $('#drawer').innerHTML=`<h2>BizHawk ${alive?'<span class="tag t-movie">connected</span>':'<span class="tag t-unknown">not running?</span>'}</h2>
+  const ago=s.age==null?'':s.age<120?Math.round(s.age)+'s':s.age<7200?Math.round(s.age/60)+' min':Math.round(s.age/3600)+' h';
+  const tag=s.age==null?'<span class="tag t-unknown">no status yet - run cc_bridge.lua</span>'
+    :alive?'<span class="tag t-movie">running</span>'
+    :`<span class="tag t-lasting" title="The bridge writes status.txt every second while the game runs. A paused game stops it - What's running? then shows that paused moment.">paused (or stopped) - last update ${ago} ago</span>`;
+  $('#drawer').innerHTML=`<h2>BizHawk ${tag}</h2>
    <div class="box mono">${esc(s.status).replace(/  /g,' ').slice(0,900)}</div>
    <div class="row-btns">Slot <input type="number" id="slot" value="0" min="0" max="9" style="width:60px">
     <button onclick="br(['load '+$('#slot').value])">Load</button>
