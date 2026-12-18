@@ -49,6 +49,8 @@ td.ins{font:12.5px ui-monospace,Consolas,monospace}
 td.note{white-space:normal;color:var(--notec);max-width:420px}
 tr.head td{background:var(--headrow);font-weight:600;padding:6px 8px;border-top:2px solid var(--line)}
 tr.row{cursor:pointer}
+tr.running td{background:var(--sel)!important;font-weight:600}
+.t-running{background:var(--acc);color:#fff}
 tr.row:hover td{background:var(--hover)}
 tr.text td.ins{color:var(--text);text-decoration:line-through}
 tr.generated td.off{box-shadow:inset 4px 0 var(--gen)}
@@ -87,6 +89,7 @@ pre{white-space:pre-wrap;margin:0}
   <span id="scan" class="mute"></span>
   <span id="gitnote" style="display:none;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(230,160,30,.18);color:#d9921a">You have local changes not yet pushed</span>
   <button id="gitbtn" style="display:none" onclick="openPR()" title="Copies your editor_patches.json and opens it on GitHub so you can propose the change as a pull request">Open PR on GitHub</button>
+  <button onclick="openDrawer('running')" title="Pause BizHawk in the middle of a scene, then click: shows which character scripts are busy and on which line">What's running?</button>
   <button onclick="openDrawer('unknowns')" title="Opcodes nobody has figured out yet">Unknowns</button>
   <button onclick="openDrawer('bridge')" title="Drive BizHawk">BizHawk</button>
   <button onclick="openDrawer('settings')">Settings</button>
@@ -156,10 +159,12 @@ function renderList(){const out=['<table>'];
     if(L.slots){const lab=L.slots.map(([e,s])=>{const E=ROOM.entities[e]||{},S=(E.slots||[]).find(x=>x.slot===s)||{};
         return `Entity ${e}${E.label?' ('+esc(E.label)+(E.label_status==='guessed'?'?':'')+')':''} · ${['INIT','UPDATE','TALK','TOUCH'][s]||'script '+s}${S.label?` <span class="slab">${esc(S.label)}</span>`:''}`;}).join(' / ');
       out.push(`<tr class="head" id="h${L.off}"><td colspan="4">${lab}</td></tr>`);}
-    const cls=['row',...L.flags].join(' ');
+    const run=(RUNNING.file===ROOM.file&&RUNNING.at[L.off])||null;
+    const cls=['row',...L.flags,...(run?['running']:[])].join(' ');
     let tags=L.flags.map(f=>`<span class="tag t-${f}">${{text:'text removed',generated:'auto skip',hand:'hand',editor:'yours',movie:'movie',machinery:'machinery'}[f]||f}</span>`).join('');
     if(L.status==='unknown')tags+='<span class="tag t-unknown">unknown</span>';
     if(L.lasting)tags+=`<span class="tag t-lasting" title="changes something that lasts">${esc(L.lasting)}</span>`;
+    if(run)tags=`<span class="tag t-running">▶ running: entity ${run.join(', ')}</span>`+tags;
     const note=(L.msg?`<span class="msg">“${esc(L.msg)}”</span> `:'')+tags;
     out.push(`<tr class="${cls}" id="r${L.off}" onclick="pick(event,${L.off})"><td class="off">${hx(L.off)}</td><td class="hex" title="${L.hex}">${L.hex}</td><td class="ins">${esc(L.text)}</td><td class="note">${note}</td></tr>`);}
   out.push('</table>');$('#list').innerHTML=out.join('');markSel();}
@@ -272,7 +277,27 @@ async function doBuild(){const b=event.target;b.disabled=true;b.textContent='Bui
 
 // ---------- drawers
 function openDrawer(which){const d=$('#drawer');if(d.dataset.w===which&&d.style.display==='block'){d.style.display='none';return;}
-  d.dataset.w=which;d.style.display='block';({bridge:drawBridge,unknowns:drawUnknowns,settings:drawSettings})[which]();}
+  d.dataset.w=which;d.style.display='block';({bridge:drawBridge,unknowns:drawUnknowns,settings:drawSettings,running:drawRunning})[which]();}
+let RUNNING={file:null,at:{}};
+async function drawRunning(){const d=$('#drawer');d.innerHTML='<div class="mute">Reading the bridge…</div>';
+  const r=await api('/api/running');
+  if(r.error){d.innerHTML=`<h2>What's running?</h2><div class="box">${esc(r.error)}</div>`;return;}
+  RUNNING={file:r.file,at:{}};
+  for(const e of r.entities)if(e.busy)(RUNNING.at[e.pc]=RUNNING.at[e.pc]||[]).push(e.id);
+  const name=e=>`Entity ${e.id}${e.label?' ('+esc(e.label)+')':''}`;
+  const busy=r.entities.filter(e=>e.busy),idle=r.entities.filter(e=>!e.busy);
+  let h=`<h2>What's running? <button class="small" onclick="drawRunning()">Refresh</button></h2>
+   <div class="box"><b>map ${r.map}</b> · frame ${r.frame} · player control: ${esc(r.control)} ·
+   ${r.paused?'<span class="tag t-lasting">game paused (or bridge stopped) - this is the paused moment</span>':'<span class="tag">live - pause BizHawk mid-scene for a steady answer</span>'}
+   <div class="mute" style="margin-top:6px">A busy script is in the middle of something: that is what is playing right now. Its line is highlighted in the list with ▶.</div></div>`;
+  h+=`<h2>Busy (${busy.length})</h2><div class="box">`+(busy.length?busy.map(e=>`<div style="margin:6px 0"><b>${name(e)}</b> · ${esc(e.slot_name)} (starts ${hx(e.slot_start)})<br>
+     <span class="mono">${hx(e.pc)}  ${esc(e.ins)}</span>${e.csr_patched?' <span class="tag t-editor">inside a CSR patch</span>':''}
+     <div class="row-btns"><button class="small" onclick="goRunning(${r.file},${e.pc})">Show this line</button>
+     <button class="small" onclick="goRunning(${r.file},${e.slot_start})">Show script start</button></div></div>`).join(''):'<div class="mute">Nothing is busy: every script is idle (you probably have control, or it is between scenes).</div>')+'</div>';
+  h+=`<h2>Idle (${idle.length})</h2><div class="box mute" style="font-size:12px">`+idle.map(e=>`${name(e)}: ${esc(e.slot_name)} ${hx(e.pc)} - ${esc(e.idle_why)}`).join('<br>')+'</div>';
+  d.innerHTML=h;
+  if(!ROOM||ROOM.file!==r.file)await openRoom(r.file);else renderList();}
+async function goRunning(file,pc){if(!ROOM||ROOM.file!==file)await openRoom(file);jumpTo(pc);}
 async function drawSettings(){const r=await api('/api/rooms');
   $('#drawer').innerHTML=`<h2>Settings</h2><div class="box"><div class="mute">Disc</div><div class="mono">${esc(r.cfg.disc1)}</div>
    <label>Lua folder (where cc_csr.lua, cc_bridge.lua and the bridge folder are)<input type="text" id="luadir" value="${esc(r.cfg.lua_dir||'')}" placeholder="D:\\Chrono Cross Stuff\\Lua"></label>

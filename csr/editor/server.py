@@ -14,6 +14,7 @@ import argparse
 import importlib
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -394,6 +395,55 @@ def bridge_send(lines):
     return {'id': cid}
 
 
+IDLE_OPS = {0x00: 'idle (STOP)', 0x3B: 'finished (STOP_SCRIPT_EXEC)', 0x0B: 'idle (UPDATE_CHARACTER_AND_STOP)'}
+SLOT_NAME = {0: 'INIT', 1: 'UPDATE', 2: 'TALK', 3: 'TOUCH'}
+
+
+def running():
+    """What each character's script is doing right now, from the bridge's
+    status.txt (written by cc_bridge.lua every second, or frozen while paused)."""
+    bd = bridge_dir()
+    st = os.path.join(bd, 'status.txt') if bd else None
+    if not st or not os.path.exists(st):
+        return {'error': 'No bridge status yet. Set the Lua folder in Settings and run cc_bridge.lua in BizHawk.'}
+    txt = open(st).read()
+    age = time.time() - os.path.getmtime(st)
+    try:
+        head = txt.split('\n', 1)[0]
+        mp = int(head.split('map', 1)[1].split()[0])
+        frame = int(head.split('frame', 1)[1].split()[0])
+        control = head.split('control', 1)[1].split()[0]
+    except (IndexError, ValueError):
+        return {'error': 'could not read status.txt'}
+    pcs = {int(e): int(pc, 16) for e, pc in re.findall(r'(\d+):pc=([0-9A-Fa-f]+)', txt)}
+    fid = 368 + 3 * mp
+    try:
+        full, offs, data = room_files(fid)
+    except Exception:
+        return {'error': 'map %d is not a field room (world map, battle or menu?)' % mp, 'map': mp}
+    rs = RoomScript(data)
+    sec = msgtext.room_section(full, offs)
+    rp = patches.room_patches(fid, data, sec) or {'events': [], 'text': []}
+    patched = RoomScript(patches.apply(data, rp)[0]).code
+    code = rs.code
+    labels = room_labels(fid).get('entities', {})
+    out = []
+    for e in range(rs.ne):
+        pc = pcs.get(e)
+        if pc is None or pc >= len(code):
+            continue
+        slot = max((s for s, p in enumerate(rs.tabs[e]) if p and p <= pc), key=lambda s: rs.tabs[e][s], default=None)
+        changed = patched[pc:pc + 1] != code[pc:pc + 1]
+        op = patched[pc]
+        out.append({'id': e, 'label': labels.get(str(e), {}).get('name', ''), 'pc': pc,
+                    'slot': slot, 'slot_name': SLOT_NAME.get(slot, 'script %s' % slot),
+                    'slot_start': rs.tabs[e][slot] if slot is not None else None,
+                    'ins': pretty(patched, pc), 'csr_patched': changed,
+                    'busy': op not in IDLE_OPS, 'idle_why': IDLE_OPS.get(op, '')})
+    return {'map': mp, 'file': fid, 'frame': frame, 'control': control, 'age': age,
+            'paused': age > 3, 'entities': out}
+
+
 def bridge_map():
     bd = bridge_dir()
     st = os.path.join(bd, 'status.txt') if bd else None
@@ -522,6 +572,8 @@ class H(BaseHTTPRequestHandler):
                 k = STATE['unknown_counts']
                 top = sorted(k.items(), key=lambda x: -x[1])
                 return self.send({'scan': STATE['scan'], 'ops': [{'op': a, 'count': b} for a, b in top]})
+            if u.path == '/api/running':
+                return self.send(running())
             if u.path == '/api/bridge/status':
                 bd = bridge_dir()
                 if not bd:
