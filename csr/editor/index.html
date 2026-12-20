@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Chrono Cross (PSX - NA) · Scene Editor</title>
 <style>
-:root{--bg:#f6f5f2;--panel:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e1dc;--acc:#2a5bd7;
+:root{--label:#c8322a;--label2:#d9665f;--bg:#f6f5f2;--panel:#fff;--ink:#1d1d1f;--mute:#6e6e73;--line:#e3e1dc;--acc:#2a5bd7;
 --text:#9a9a9a;--gen:#dbe7ff;--hand:#ffe3c7;--editor:#ead9ff;--movie:#d9f2f0;--mach:#dff3dc;--sel:#fff3a8;--warn:#b54708;--bad:#c4321f;
 --field:#fff;--hover:#fafaf7;--headrow:#f3f1ec;--rowline:#f0efea;--hexc:#999;--notec:#333;--msgc:#444;--btnhover:#bbb;
 --tag:#eee;--tagink:#333;--tagtext:#ececec;--tagtextink:#777;--lasting:#fff0c2;--lastingink:#7a5200;--unk:#ffd9d4;--guess:#f1f1f1;--guessink:#666;--pc:#e6e6ff;
 --shade:rgba(0,0,0,.12);--scrim:rgba(0,0,0,.3);--wash:rgba(246,245,242,.9);color-scheme:light}
-[data-theme=dark]{--bg:#16171a;--panel:#1e2024;--ink:#e6e6e8;--mute:#9a9ca3;--line:#33363c;--acc:#5b8cff;
+[data-theme=dark]{--label:#ff6b5e;--label2:#f29a92;--bg:#16171a;--panel:#1e2024;--ink:#e6e6e8;--mute:#9a9ca3;--line:#33363c;--acc:#5b8cff;
 --text:#6c6f76;--gen:#26375c;--hand:#5a3d1f;--editor:#3f2d5e;--movie:#1d4542;--mach:#24452a;--sel:#5a4f12;--warn:#f0a060;--bad:#ff7a66;
 --field:#15161a;--hover:#25282d;--headrow:#272a30;--rowline:#272a2f;--hexc:#7c7f86;--notec:#c9cad0;--msgc:#b9bac0;--btnhover:#555a63;
 --tag:#30333a;--tagink:#d4d5da;--tagtext:#2b2d32;--tagtextink:#8b8e95;--lasting:#4d3c10;--lastingink:#ffd77a;--unk:#5c2620;--guess:#2b2d32;--guessink:#a6a8ae;--pc:#2e2f55;
@@ -33,8 +33,9 @@ main{flex:1;display:flex;min-height:0}
 .ent{margin-bottom:8px}
 .ent b{font-size:13px}
 .ent a{display:block;font-size:12px;color:var(--acc);cursor:pointer;padding-left:8px}
-.lab{font-weight:600;color:var(--ink);font-size:13px}.lab.guess{font-style:italic;color:var(--mute)}
-.slab{color:var(--mute);font-size:11.5px;font-weight:400}
+.lab{font-weight:700;color:var(--label);font-size:13px}.lab.guess{font-style:italic;font-weight:600;opacity:.75}
+.slab{color:var(--label2);font-size:11.5px;font-weight:500}
+.lab-in{color:var(--label);font-weight:700}
 button.pen{border:0;background:none;padding:0 4px;color:var(--mute);font-size:12px}button.pen:hover{color:var(--acc)}
 .tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-left:4px;background:var(--tag);color:var(--tagink);vertical-align:1px}
 .t-text{background:var(--tagtext);color:var(--tagtextink)}.t-generated{background:var(--gen)}.t-hand{background:var(--hand)}
@@ -157,7 +158,7 @@ function renderSide(){let h='<div id="sidebanner"></div>';
 function renderList(){const out=['<table>'];
   for(const L of ROOM.lines){
     if(L.slots){const lab=L.slots.map(([e,s])=>{const E=ROOM.entities[e]||{},S=(E.slots||[]).find(x=>x.slot===s)||{};
-        return `Entity ${e}${E.label?' ('+esc(E.label)+(E.label_status==='guessed'?'?':'')+')':''} · ${['INIT','UPDATE','TALK','TOUCH'][s]||'script '+s}${S.label?` <span class="slab">${esc(S.label)}</span>`:''}`;}).join(' / ');
+        return `Entity ${e}${E.label?` (<span class="lab${E.label_status==='guessed'?' guess':''}">${esc(E.label)}${E.label_status==='guessed'?'?':''}</span>)`:''} · ${['INIT','UPDATE','TALK','TOUCH'][s]||'script '+s}${S.label?` <span class="slab">${esc(S.label)}</span>`:''}`;}).join(' / ');
       out.push(`<tr class="head" id="h${L.off}"><td colspan="4">${lab}</td></tr>`);}
     const run=(RUNNING.file===ROOM.file&&RUNNING.at[L.off])||null;
     const cls=['row',...L.flags,...(run?['running']:[])].join(' ');
@@ -166,9 +167,10 @@ function renderList(){const out=['<table>'];
     if(L.lasting)tags+=`<span class="tag t-lasting" title="changes something that lasts">${esc(L.lasting)}</span>`;
     if(run)tags=`<span class="tag t-running">▶ running: entity ${run.join(', ')}</span>`+tags;
     const note=(L.msg?`<span class="msg">“${esc(L.msg)}”</span> `:'')+tags;
-    out.push(`<tr class="${cls}" id="r${L.off}" onclick="pick(event,${L.off})"><td class="off">${hx(L.off)}</td><td class="hex" title="${L.hex}">${L.hex}</td><td class="ins">${esc(L.text)}</td><td class="note">${note}</td></tr>`);}
+    out.push(`<tr class="${cls}" id="r${L.off}" onclick="pick(event,${L.off})"><td class="off">${hx(L.off)}</td><td class="hex" title="${L.hex}">${L.hex}</td><td class="ins">${labText(L.text)}</td><td class="note">${note}</td></tr>`);}
   out.push('</table>');$('#list').innerHTML=out.join('');markSel();}
 
+function labText(t){return esc(t).replace(/\u27e6(.*?)\u27e7/g,'<span class="lab-in">$1</span>');}
 function jumpTo(off){const r=$('#r'+off);if(r)r.scrollIntoView({block:'center'});pick({},off);}
 
 function lineAt(off){return ROOM.lines.find(l=>l.off===off);}
@@ -214,7 +216,7 @@ function renderDetail(){
      <div class="row-btns"><button class="small" onclick="findingForm('${L.op}','${esc(L.name)}')">Share a finding about ${L.op}</button></div></div>`;
   if(L.msg)h+=`<div class="box msg">“${esc(L.msg)}”</div>`;
   const ent=ROOM.entities[L.ent];
-  if(ent)h+=`<div class="mute">Belongs to entity ${ent.id}${ent.label?' ('+esc(ent.label)+(ent.label_status==='guessed'?', a guess':'')+')':''} <button class="small" onclick="labelForm(${ent.id})">${ent.label?'Edit label':'Label it'}</button>${ent.object?' (object - machinery plays as original)':''}.
+  if(ent)h+=`<div class="mute">Belongs to entity ${ent.id}${ent.label?` (<span class="lab">${esc(ent.label)}</span>${ent.label_status==='guessed'?', a guess':''})`:''} <button class="small" onclick="labelForm(${ent.id})">${ent.label?'Edit label':'Label it'}</button>${ent.object?' (object - machinery plays as original)':''}.
     <button class="small" onclick="toggle('untouched',{entity:${ent.id}})">${ent.untouched?'Let the CSR change this character again':'Leave this character untouched'}</button></div>`;
   // actions
   h+=`<h2>Change it</h2><div class="row-btns">
@@ -284,17 +286,18 @@ async function drawRunning(){const d=$('#drawer');d.innerHTML='<div class="mute"
   if(r.error){d.innerHTML=`<h2>What's running?</h2><div class="box">${esc(r.error)}</div>`;return;}
   RUNNING={file:r.file,at:{}};
   for(const e of r.entities)if(e.busy)(RUNNING.at[e.pc]=RUNNING.at[e.pc]||[]).push(e.id);
-  const name=e=>`Entity ${e.id}${e.label?' ('+esc(e.label)+')':''}`;
+  const name=e=>`Entity ${e.id}${e.label?` (<span class="lab">${esc(e.label)}</span>)`:''}`;
+  const at=e=>e.x==null?'':` <span class="mute" style="font-size:11px">@ x ${e.x}, z ${e.z}</span>`;
   const busy=r.entities.filter(e=>e.busy),idle=r.entities.filter(e=>!e.busy);
   let h=`<h2>What's running? <button class="small" onclick="drawRunning()">Refresh</button></h2>
    <div class="box"><b>map ${r.map}</b> · frame ${r.frame} · player control: ${esc(r.control)} ·
    ${r.paused?'<span class="tag t-lasting">game paused (or bridge stopped) - this is the paused moment</span>':'<span class="tag">live - pause BizHawk mid-scene for a steady answer</span>'}
-   <div class="mute" style="margin-top:6px">A busy script is in the middle of something: that is what is playing right now. Its line is highlighted in the list with ▶.</div></div>`;
-  h+=`<h2>Busy (${busy.length})</h2><div class="box">`+(busy.length?busy.map(e=>`<div style="margin:6px 0"><b>${name(e)}</b> · ${esc(e.slot_name)} (starts ${hx(e.slot_start)})<br>
+   <div class="mute" style="margin-top:6px">x/z is where each entity stands - compare with the screen to match numbers to people. A busy script is in the middle of something: that is what is playing right now. Its line is highlighted in the list with ▶.</div></div>`;
+  h+=`<h2>Busy (${busy.length})</h2><div class="box">`+(busy.length?busy.map(e=>`<div style="margin:6px 0"><b>${name(e)}</b>${at(e)} · ${esc(e.slot_name)} (starts ${hx(e.slot_start)})<br>
      <span class="mono">${hx(e.pc)}  ${esc(e.ins)}</span>${e.csr_patched?' <span class="tag t-editor">inside a CSR patch</span>':''}
      <div class="row-btns"><button class="small" onclick="goRunning(${r.file},${e.pc})">Show this line</button>
      <button class="small" onclick="goRunning(${r.file},${e.slot_start})">Show script start</button></div></div>`).join(''):'<div class="mute">Nothing is busy: every script is idle (you probably have control, or it is between scenes).</div>')+'</div>';
-  h+=`<h2>Idle (${idle.length})</h2><div class="box mute" style="font-size:12px">`+idle.map(e=>`${name(e)}: ${esc(e.slot_name)} ${hx(e.pc)} - ${esc(e.idle_why)}`).join('<br>')+'</div>';
+  h+=`<h2>Idle (${idle.length})</h2><div class="box mute" style="font-size:12px">`+idle.map(e=>`${name(e)}${at(e)}: ${esc(e.slot_name)} ${hx(e.pc)} - ${esc(e.idle_why)}`).join('<br>')+'</div>';
   d.innerHTML=h;
   if(!ROOM||ROOM.file!==r.file)await openRoom(r.file);else renderList();}
 async function goRunning(file,pc){if(!ROOM||ROOM.file!==file)await openRoom(file);jumpTo(pc);}

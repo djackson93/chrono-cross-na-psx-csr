@@ -81,6 +81,7 @@ def save_label(body):
     if not room:
         del lab['rooms'][fid]
     labels_save(lab)
+    STATE['cache'].pop(int(fid), None)       # the room view holds labels: rebuild it
     for r in STATE['rooms']:
         if r['file'] == int(fid):
             r['labels'] = label_text(int(fid))
@@ -211,9 +212,34 @@ def scan_rooms():
         STATE['scan'] = 1.0
 
 
+PARTY_IDS = {0x80: 'party slot 1', 0x81: 'party slot 2', 0x82: 'party slot 3'}
+
+
+def who_names(text, room, off, ent_labels):
+    """'entity 80' -> 'entity 80 (party slot 1 = Entity 1)', 'entity FB' -> 'entity FB (self = Entity 9 · label)',
+    'entity 05' -> 'entity 05 (Macha)' when labelled. Makes the stand-in numbers readable."""
+    party = sorted(room.pc_entities)
+    def name(e):
+        lab = ent_labels.get(str(e), {}).get('name', '')
+        return 'Entity %d%s' % (e, ' · \u27e6' + lab + '\u27e7' if lab else '')
+    def sub(m):
+        v = int(m.group(1), 16)
+        if v in PARTY_IDS:
+            k = v - 0x80
+            return '%s (%s%s)' % (m.group(0), PARTY_IDS[v], ' = ' + name(party[k]) if k < len(party) else '')
+        if v == 0xFB:
+            return '%s (self = %s)' % (m.group(0), name(room.entity_at_fast(off)))
+        if v in (0xFC, 0xFD, 0xFE, 0xFF):
+            return '%s (party/group? not decoded yet)' % m.group(0)
+        lab = ent_labels.get(str(v), {}).get('name', '')
+        return '%s (\u27e6%s\u27e7)' % (m.group(0), lab) if lab else m.group(0)
+    return re.sub(r'entity ([0-9A-Fa-f]{2})\b', sub, text)
+
+
 def room_view(fid):
     if fid in STATE['cache']:
         return STATE['cache'][fid]
+    ent_labels = room_labels(fid).get('entities', {})
     full, offs, data = room_files(fid)
     rs = RoomScript(data)
     sec = msgtext.room_section(full, offs)
@@ -271,7 +297,7 @@ def room_view(fid):
                 n = 1
             c = rs.code[p]
             inf = knowledge.info(rs.code, p) if ok else {'name': '??', 'status': 'unknown', 'desc': 'could not decode (unknown length)', 'table': 'main', 'op': '%02X' % c}
-            it = {'off': p, 'len': n, 'hex': rs.code[p:p + n].hex(' '), 'text': pretty(rs.code, p) if ok else '?? undecodable',
+            it = {'off': p, 'len': n, 'hex': rs.code[p:p + n].hex(' '), 'text': who_names(pretty(rs.code, p), room, p, ent_labels) if ok else '?? undecodable',
                   'name': inf['name'], 'status': inf['status'], 'op': ('FE ' if inf['table'] == 'fe' else '') + inf['op'],
                   'ent': room.entity_at(p)}
             flags = []
@@ -416,6 +442,7 @@ def running():
     except (IndexError, ValueError):
         return {'error': 'could not read status.txt'}
     pcs = {int(e): int(pc, 16) for e, pc in re.findall(r'(\d+):pc=([0-9A-Fa-f]+)', txt)}
+    pos = {int(e): (int(x), int(z)) for e, x, z in re.findall(r'(\d+):pc=[0-9A-Fa-f]+ x=(-?\d+) z=(-?\d+)', txt)}
     fid = 368 + 3 * mp
     try:
         full, offs, data = room_files(fid)
@@ -439,7 +466,8 @@ def running():
                     'slot': slot, 'slot_name': SLOT_NAME.get(slot, 'script %s' % slot),
                     'slot_start': rs.tabs[e][slot] if slot is not None else None,
                     'ins': pretty(patched, pc), 'csr_patched': changed,
-                    'busy': op not in IDLE_OPS, 'idle_why': IDLE_OPS.get(op, '')})
+                    'busy': op not in IDLE_OPS, 'idle_why': IDLE_OPS.get(op, ''),
+                    'x': pos.get(e, (None, None))[0], 'z': pos.get(e, (None, None))[1]})
     return {'map': mp, 'file': fid, 'frame': frame, 'control': control, 'age': age,
             'paused': age > 3, 'entities': out}
 
