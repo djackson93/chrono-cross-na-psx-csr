@@ -1,6 +1,55 @@
 {
  "_about": "Who's who in each room: entity and script labels, shared by everyone. Keys are room FILE numbers (map = (file-368)/3). Edit in the scene editor (pencil next to an entity) or by hand, then commit / open a pull request. status: confirmed = seen in game, guessed = not checked yet.",
  "rooms": {
+  "1049": {
+   "entities": {
+    "0": {
+     "name": "Scene Helper (Music, Fade)",
+     "note": "",
+     "status": "confirmed"
+    },
+    "1": {
+     "name": "Serge",
+     "note": "",
+     "status": "guessed"
+    },
+    "2": {
+     "name": "Party Member 2 - Kid/Pierre",
+     "note": "These slots are dedicated to Party Members",
+     "status": "confirmed"
+    },
+    "3": {
+     "name": "Party Member 3 - Kid/Pierre",
+     "note": "These slots are dedicated to Party Members",
+     "status": "confirmed"
+    },
+    "4": {
+     "name": "Korcha",
+     "note": "Korcha's Dialogue is specified by Scene Director (Entity 7)",
+     "status": "confirmed"
+    },
+    "5": {
+     "name": "Kid (NPC Version)",
+     "note": "Korcha's Dialogue is specified by Scene Director (Entity 7)",
+     "status": "confirmed"
+    },
+    "6": {
+     "name": "Scene Helper",
+     "note": "",
+     "status": "confirmed"
+    },
+    "7": {
+     "name": "Scene Director",
+     "note": "Calls on one or more Entity's Actions to be executed",
+     "status": "confirmed"
+    },
+    "8": {
+     "name": "Scene Helper (Kid)",
+     "note": "Seen helping direct Kid's falling animation",
+     "status": "confirmed"
+    }
+   }
+  },
   "818": {
    "entities": {
     "5": {

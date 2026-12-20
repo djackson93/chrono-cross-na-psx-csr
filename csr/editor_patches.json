@@ -1,8 +1,93 @@
 {
  "disabled": {},
- "hand": {},
+ "hand": {
+  "1028": [
+   [
+    "0BF6",
+    "2d7781",
+    "0c0c0c",
+    "Removes 375-Frame Wait"
+   ],
+   [
+    "0BE8",
+    "070825",
+    "0c0c0c",
+    "Removes the Camera Pan"
+   ],
+   [
+    "0C16",
+    "090527",
+    "0c0c0c",
+    "Removes Macha Animation"
+   ],
+   [
+    "0C1C",
+    "2d1e80",
+    "0c0c0c",
+    "Removes 30-Frame Wait"
+   ],
+   [
+    "0C1F",
+    "a9808a80",
+    "0c0c0c0c",
+    "Removes part of Serge's Get-out-of-Bed Animation"
+   ],
+   [
+    "0C23",
+    "c480",
+    "0c0c",
+    "Removes part of Serge's Get-out-of-Bed Animation"
+   ],
+   [
+    "0C13",
+    "098028",
+    "0c0c0c",
+    "Removes Serge's Sit-Up Animation"
+   ]
+  ],
+  "1049": [
+   [
+    "01CB",
+    "022200020045d60101cb01",
+    "0c0c0c0c0c0c0c0c01d601",
+    "Skips over waiting for Skipped Text"
+   ],
+   [
+    "01E6",
+    "022200020045f10101e601",
+    "0c0c0c0c0c0c0c0c01f101",
+    "Skips Waiting for Skipped Text"
+   ],
+   [
+    "0205",
+    "0222000300451002010502",
+    "0c0c0c0c0c0c0c0c011002",
+    "Skips Waiting for Skipped Text"
+   ],
+   [
+    "0284",
+    "6802800080008000805a802d4b80fe4101330480078028020c04020041a60207fd27020204000040b10201a6022d0f803105cb82cc053aa9050480e305000008e22d1e80fe5504052d0f8073271c800b03e305010008e2338004cc802d0a80a98004802d2d80a98001802d0f80e304020008e22d0a80a9040480e304030008e2a9040180012d03e305040008e2338004cc802d0a80a98004802d2d80a98001802d0f80e304050008e2fe56052d2d801222000905240780290704240200040000404a03013f03e304060008e2020c040200415b0307fd29070625120a04020a04a500436f03170a04016103",
+    "1122000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c016f03",
+    "Skips Most of Scene & Sets var[0022] to true"
+   ],
+   [
+    "0387",
+    "a90401802d0880c004",
+    "0c0c0c0c0c0c0c0c0c",
+    "Skip Korcha's Animation"
+   ],
+   [
+    "0390",
+    "a90501802d0880c005",
+    "0c0c0c0c0c0c0c0c0c",
+    "Skip Kid's Animation"
+   ]
+  ]
+ },
  "off_rooms": [],
  "room_names": {
+  "1028": "Korcha's House (Guldove - Another World)",
+  "1049": "Korcha's House - Outside (Guldove - ?? World)",
   "392": "Starting Screen",
   "395": "'Fin' Screen",
   "398": "Shadow Forest (Entrance)",
@@ -12,5 +97,7 @@
   "410": "Hydra Marsh (?? World - Entrance Screen)",
   "521": "Lizard Rock ( Home World - Entrance Screen)"
  },
- "untouched": {}
+ "untouched": {
+  "1049": []
+ }
 }

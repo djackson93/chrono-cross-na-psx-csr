@@ -139,11 +139,19 @@ $('#roomq').addEventListener('focus',showRoomList);
 $('#roomq').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#roomlist div');if(f)f.click();}});
 document.addEventListener('click',e=>{if(!e.target.closest('#roomlist')&&e.target!==$('#roomq'))$('#roomlist').style.display='none';});
 function showRoomList(){const q=$('#roomq').value.trim().toLowerCase();
-  let rs=ROOMS.filter(r=>!q||String(r.map)===q||String(r.map).startsWith(q)||String(r.file)===q||(r.name||'').toLowerCase().includes(q)||(r.labels||'').toLowerCase().includes(q)).slice(0,200);
+  let rs=ROOMS.filter(r=>!q||String(r.map)===q||String(r.map).startsWith(q)||String(r.file)===q||(r.name||'').toLowerCase().includes(q)||(r.labels||'').toLowerCase().includes(q));
   $('#roomlist').innerHTML=rs.map(r=>`<div onclick="openRoom(${r.file})"><span><b>map ${r.map}</b> <span class="mute">file ${r.file} · ${r.entities} characters</span></span><span class="rl-name">${esc(r.name)}</span></div>`).join('')||'<div class="mute">no match (still reading the disc?)</div>';
   $('#roomlist').style.display='block';}
 
+/* where you are lives in the address (#file=1049&line=028F): refresh or Back brings you back */
+function saveHash(){if(!ROOM)return;const h='#file='+ROOM.file+(SEL&&SEL.file===ROOM.file?'&line='+hx(SEL.start)+(SEL.last!==SEL.start?'-'+hx(SEL.last):''):'');
+  if(location.hash!==h)history.replaceState(null,'',h);}
+async function restoreHash(){const m=location.hash.match(/file=(\d+)(?:&line=([0-9A-Fa-f]+)(?:-([0-9A-Fa-f]+))?)?/);if(!m)return;
+  await openRoom(+m[1]);if(m[2]){const a=parseInt(m[2],16),b=m[3]?parseInt(m[3],16):a;jumpTo(a);
+    if(b!==a&&lineAt(b)){SEL={file:ROOM.file,a:a,start:a,last:b};SEL.end=b+lineAt(b).len;markSel();renderDetail();}}}
+window.addEventListener('popstate',restoreHash);
 async function openRoom(file,keepScroll){$('#roomlist').style.display='none';
+  if(!ROOM||ROOM.file!==file)history.pushState(null,'','#file='+file);
   const st=$('#list').scrollTop;
   $('#list').innerHTML='<p class="mute" style="padding:12px">Loading…</p>';
   ROOM=await api('/api/room?file='+file);ROOM._t=Date.now();
@@ -183,7 +191,7 @@ function pick(ev,off){
   if(ev.shiftKey&&SEL&&SEL.file===ROOM.file){const a=Math.min(SEL.a,off),b=Math.max(SEL.a,off);SEL={file:ROOM.file,a:SEL.a,start:a,last:b};}
   else SEL={file:ROOM.file,a:off,start:off,last:off};
   const lastL=lineAt(SEL.last);SEL.end=SEL.last+lastL.len;
-  markSel();renderDetail();}
+  markSel();renderDetail();saveHash();}
 function markSel(){document.querySelectorAll('tr.sel').forEach(t=>t.classList.remove('sel'));
   if(!SEL||!ROOM||SEL.file!==ROOM.file)return;
   for(const L of ROOM.lines)if(L.off>=SEL.start&&L.off<=SEL.last){const t=$('#r'+L.off);if(t)t.classList.add('sel');}}
@@ -224,6 +232,7 @@ function renderDetail(){
   if(ent)h+=`<div class="mute">Belongs to entity ${ent.id}${ent.label?` (<span class="lab">${esc(ent.label)}</span>${ent.label_status==='guessed'?', a guess':''})`:''} <button class="small" onclick="labelForm(${ent.id})">${ent.label?'Edit label':'Label it'}</button>${ent.object?' (object - machinery plays as original)':''}.
     <button class="small" onclick="toggle('untouched',{entity:${ent.id}})">${ent.untouched?'Let the CSR change this character again':'Leave this character untouched'}</button></div>`;
   // actions
+  h+=waitBox();
   h+=`<h2>Change it</h2><div class="row-btns">
     <button onclick="propose('jump')" title="Write a JUMP over the selection: none of it runs">Skip these</button>
     <button onclick="propose('nop')" title="Replace with do-nothing (0C)">Remove (NOP)</button>
@@ -241,6 +250,21 @@ async function opDesc(L){const d=await api('/api/op?op='+encodeURIComponent(L.op
   $('#opdesc').textContent=(d.desc||(L.status==='unknown'?'Nobody has worked this one out yet.':''))+(d.source?'  (source: '+d.source+')':'');}
 
 async function propose(kind){const r=await api('/api/propose',{file:ROOM.file,kind,start:SEL.start,end:SEL.end});showProposal(r);}
+/* WAIT(n) is 2D lo hi: n with the top bit set (= a plain number, not a variable), low byte first */
+function waitLine(){if(!SEL||SEL.start!==SEL.last)return null;const L=lineAt(SEL.start);
+  if(!L||L.hex.replace(/ /g,'').length!==6||!L.hex.startsWith('2d'))return null;const b=L.hex.replace(/ /g,'').match(/../g).map(x=>parseInt(x,16));
+  const v=b[1]|b[2]<<8;return v&0x8000?{L,frames:v&0x7fff}:null;}
+function waitBytes(n){const v=0x8000|n;return '2d '+hx2(v&255)+' '+hx2(v>>8);}
+function hx2(n){return n.toString(16).padStart(2,'0');}
+function waitBox(){const w=waitLine();if(!w)return '';
+  return `<h2>Wait length</h2><div class="box">Now: <b>${w.frames}</b> frames (${(w.frames/60).toFixed(2)} s) = <span class="mono">${waitBytes(w.frames)}</span>
+   <label>New length in frames (60 = 1 second)<input type="number" id="wfr" min="0" max="32767" value="${w.frames}" oninput="waitCalc()"></label>
+   <div>Bytes: <span class="mono" id="wbytes">${waitBytes(w.frames)}</span> <span class="mute" id="wsec"></span></div>
+   <div class="row-btns"><button onclick="waitUse()">Use this length</button></div></div>`;}
+function waitCalc(){const n=Math.max(0,Math.min(32767,+$('#wfr').value||0));$('#wbytes').textContent=waitBytes(n);$('#wsec').textContent='('+(n/60).toFixed(2)+' s)';}
+function waitUse(){const w=waitLine();const n=Math.max(0,Math.min(32767,+$('#wfr').value||0));
+  showProposal({off:SEL.start,orig:w.L.hex.replace(/ /g,''),new:waitBytes(n).replace(/ /g,''),warnings:[],manual:true});
+  $('#pnote').value=`Wait ${w.frames} -> ${n} frames`;}
 function editBytes(){const orig=ROOM.lines.filter(l=>l.off>=SEL.start&&l.off<=SEL.last).map(l=>l.hex).join(' ');
   showProposal({off:SEL.start,orig:orig.replace(/ /g,''),new:orig.replace(/ /g,''),warnings:[],manual:true});}
 function showProposal(r){
@@ -394,7 +418,7 @@ function modal(h){$('#mcard').innerHTML=h;$('#modal').style.display='flex';}
 function closeModal(){$('#modal').style.display='none';}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
 
-loadRooms();
+loadRooms();restoreHash();
 
 async function refreshGit(){
   try{
