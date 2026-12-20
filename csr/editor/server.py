@@ -123,6 +123,20 @@ LASTING_FE = {0x4A: 'naming screen', 0x5B: 'party screen', 0x1D: 'music volume'}
 
 
 # ---------------------------------------------------------------- helpers
+def ask_for_disc():
+    """First run without a saved disc: a file picker (tkinter ships with Python on Windows)."""
+    try:
+        import tkinter
+        from tkinter import filedialog
+        root = tkinter.Tk(); root.withdraw(); root.attributes('-topmost', True)
+        path = filedialog.askopenfilename(title='Pick your Chrono Cross (USA) Disc 1 .bin (the original, not the CSR one)',
+                                          filetypes=[('Disc image', '*.bin'), ('All files', '*.*')])
+        root.destroy()
+        return os.path.abspath(path) if path else None
+    except Exception:
+        return None
+
+
 def cfg_save():
     json.dump(STATE['cfg'], open(CONFIG, 'w'), indent=1)
 
@@ -726,13 +740,23 @@ def main():
     if a.lua_dir:
         cfg['lua_dir'] = a.lua_dir.rstrip('\\/')
     if not cfg.get('disc1') or not os.path.exists(cfg['disc1']):
-        sys.exit('Give your disc image once: python -m csr.editor --disc1 "path/to/Chrono Cross (Disc 1).bin"')
+        picked = ask_for_disc()
+        if not picked:
+            sys.exit('Give your disc image once: python -m csr.editor --disc1 "path/to/Chrono Cross (Disc 1).bin"')
+        cfg['disc1'] = picked
     STATE['cfg'] = cfg
     cfg_save()
     STATE['disc'] = Disc(cfg['disc1'])
     threading.Thread(target=scan_rooms, daemon=True).start()
     url = 'http://127.0.0.1:%d/' % a.port
-    print('Chrono Cross (NA-PSX) CSR editor: %s  (Ctrl+C to stop)' % url)
+    try:
+        srv = ThreadingHTTPServer(('127.0.0.1', a.port), H)
+    except OSError:                       # already running: just show it
+        print('The editor is already running - opening %s' % url)
+        if not a.no_browser:
+            webbrowser.open(url)
+        return
+    print('Chrono Cross (NA-PSX) CSR editor: %s  (close this window or press Ctrl+C to stop)' % url)
     if not a.no_browser:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
-    ThreadingHTTPServer(('127.0.0.1', a.port), H).serve_forever()
+    srv.serve_forever()

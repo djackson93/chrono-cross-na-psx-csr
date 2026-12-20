@@ -26,10 +26,12 @@ button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
 button.small{padding:2px 7px;font-size:12px}
 .grow{flex:1}
 main{flex:1;display:flex;min-height:0}
+.split{width:6px;flex:none;cursor:col-resize;background:transparent;margin:0 -3px;z-index:2;position:relative}
+.split:hover,.split.drag{background:var(--acc);opacity:.35}
 #sidebanner img{display:block;width:100%;border-radius:6px;margin-bottom:8px;background:#000;cursor:zoom-in}
-#side{width:230px;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:8px}
+#side{width:230px;min-width:150px;flex:none;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:8px}
 #list{flex:1;overflow:auto;background:var(--panel)}
-#detail{width:380px;overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding:12px}
+#detail{width:380px;min-width:220px;flex:none;overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding:12px}
 .ent{margin-bottom:8px}
 .ent b{font-size:13px}
 .ent a{display:block;font-size:12px;color:var(--acc);cursor:pointer;padding-left:8px}
@@ -90,8 +92,7 @@ pre{white-space:pre-wrap;margin:0}
   <span id="roomtitle" class="mute"></span>
   <span class="grow"></span>
   <span id="scan" class="mute"></span>
-  <span id="gitnote" style="display:none;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(230,160,30,.18);color:#d9921a">You have local changes not yet pushed</span>
-  <button id="gitbtn" style="display:none" onclick="openPR()" title="Copies your editor_patches.json and opens it on GitHub so you can propose the change as a pull request">Open PR on GitHub</button>
+  <span id="gitnote" style="display:none;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(230,160,30,.18);color:#d9921a" title="Your edits, labels or room names (csr/editor_patches.json, csr/labels.json) are not committed or not pushed yet. Commit and push them - or open a pull request from your fork - to share them.">You have local changes not yet pushed</span>
   <button onclick="openDrawer('running')" title="Pause BizHawk in the middle of a scene, then click: shows which character scripts are busy and on which line">What's running?</button>
   <button onclick="openDrawer('unknowns')" title="Opcodes nobody has figured out yet">Unknowns</button>
   <button onclick="openDrawer('bridge')" title="Drive BizHawk">BizHawk</button>
@@ -101,7 +102,9 @@ pre{white-space:pre-wrap;margin:0}
 <div id="roomlist"></div>
 <main>
   <div id="side"><div class="mute">Pick a room above (e.g. <b>165</b>).</div></div>
+  <div class="split" data-pane="side" data-edge="right" title="Drag to resize"></div>
   <div id="list"></div>
+  <div class="split" data-pane="detail" data-edge="left" title="Drag to resize"></div>
   <div id="detail"><div class="mute">
     <h2>How to use</h2>
     1. Pick a room. Every character's scripts are listed; dialogue is shown in italics.<br><br>
@@ -291,6 +294,15 @@ async function doBuild(){const b=event.target;b.disabled=true;b.textContent='Bui
       try{localStorage.setItem('drawerW',Math.round(w))}catch(e){}};
     document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);});
   window.addEventListener('resize',apply);})();
+/* pane widths (left list, right panel): drag the splitters; remembered in this browser */
+(function(){const key=p=>'paneW_'+p;
+  const set=(p,w)=>{const el=document.getElementById(p);if(el&&w)el.style.width=w+'px';};
+  window.addEventListener('DOMContentLoaded',()=>{for(const p of ['side','detail']){let w=null;try{w=localStorage.getItem(key(p))}catch(e){}set(p,w);}});
+  document.addEventListener('mousedown',ev=>{const g=ev.target;if(!g.classList||!g.classList.contains('split'))return;ev.preventDefault();
+    const p=g.dataset.pane,el=document.getElementById(p),x0=ev.clientX,w0=el.offsetWidth,dir=g.dataset.edge==='right'?1:-1;g.classList.add('drag');let w=w0;
+    const mv=e=>{w=Math.max(150,Math.min(window.innerWidth*0.6,w0+dir*(e.clientX-x0)));el.style.width=w+'px';};
+    const up=()=>{g.classList.remove('drag');document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);try{localStorage.setItem(key(p),Math.round(w))}catch(e){}};
+    document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);});})();
 function openDrawer(which){const d=$('#drawer');if(d.dataset.w===which&&d.style.display==='block'){d.style.display='none';syncGrip();return;}
   d.dataset.w=which;d.style.display='block';syncGrip();({bridge:drawBridge,unknowns:drawUnknowns,settings:drawSettings,running:drawRunning})[which]();}
 let RUNNING={file:null,at:{}};
@@ -384,31 +396,11 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();}
 
 loadRooms();
 
-let PR_URL='', EDITS_TEXT='';
 async function refreshGit(){
   try{
     const g=await api('/api/git_status');
-    PR_URL=g.pr_url||'';
-    const show=!!(g.git&&g.changed);
-    $('#gitnote').style.display=show?'':'none';
-    $('#gitbtn').style.display=show?'':'none';
-    if(show)EDITS_TEXT=await fetch('/api/edits_raw').then(r=>r.text());
+    $('#gitnote').style.display=(g.git&&g.changed)?'':'none';
   }catch(e){}
-}
-function openPR(){
-  let ok=false;
-  try{
-    const ta=document.createElement('textarea');
-    ta.value=EDITS_TEXT;ta.style.position='fixed';ta.style.opacity='0';
-    document.body.appendChild(ta);ta.select();
-    ok=document.execCommand('copy');
-    ta.remove();
-  }catch(e){}
-  if(!ok&&navigator.clipboard)navigator.clipboard.writeText(EDITS_TEXT).catch(()=>{});
-  window.open(PR_URL,'_blank');
-  const n=$('#gitnote'),old=n.textContent;
-  n.textContent='Copied. On GitHub: select all, paste, then "Propose changes"';
-  setTimeout(()=>{n.textContent=old;},15000);
 }
 refreshGit();setInterval(refreshGit,30000);
   
