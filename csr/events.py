@@ -88,10 +88,17 @@ def notice_text(code, segs, msgs):
     keep = set()
     for seg in segs:
         for p in seg:
-            if code[p] == 0xE0:
-                m = code[p + 1] | code[p + 2] << 8
+            # DIALOG (E0 msg) or CHARACTER_DIALOG (E3 speaker msg): map 214 shows
+            # Kid's item box through E3 attached to Kid
+            if code[p] in (0xE0, 0xE3):
+                q = p + 1 if code[p] == 0xE0 else p + 2
+                m = code[q] | code[q + 1] << 8
                 if m < len(M) and M[m][:1] and M[m][0] in NOTICE_CODES:
-                    keep.add(p)
+                    # through a character (E3) only a real item box counts: it has the
+                    # item-name slot (0E); "{Zoah}: ONLY I CAN OPEN THAT." starts with
+                    # the same code but is a line of dialogue
+                    if code[p] == 0xE0 or 0x0E in M[m]:
+                        keep.add(p)
     return keep
 
 def item_text(code, segs, msgs=None):
@@ -209,6 +216,16 @@ class Room:
             self.owner_ranges.append((p, q, e))
         self._localcache = {}
         self.keep_text = item_text(self.code, self.segs, msgs)
+        # a kept box keeps its WAIT_DIALOG and the window reset after it (62 ...):
+        # a skip starting there showed the box without waiting and left the dialog
+        # window moved for every later box (map 214, Kid's item)
+        for p in list(self.keep_text):
+            q = p + self.ins.get(p, 0)
+            if self.code[q:q + 1] == b'\xe2':
+                self.keep_text.add(q)
+                q += 1
+                if self.code[q:q + 1] == b'\x62' and q in self.ins:
+                    self.keep_text.add(q)
         self._party_cache = {}
         self.no_compact = set()     # called scripts that must not be shortened
         self.compact_runs = set()   # RUN instructions accepted because their script can be shortened

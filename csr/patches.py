@@ -77,25 +77,38 @@ def text_patches(rs, msgs=None):
     return sorted(set(out))
 
 
-def walk_check(new_hex):
+def walk_check(new_hex, off=None):
     """Step through a patch's new bytes the way the game will and make sure it
     ends exactly on its last instruction (a JUMP, or NOPs). Instant camera moves
-    (5D/5E with literal duration 0) step 2 bytes further than their length."""
+    (5D/5E with literal duration 0) step 2 bytes further than their length.
+    With the patch's offset known, a JUMP in the middle is fine too, as long as
+    it lands on one of the patch's own instruction starts, its end, or outside
+    it (hand-written bytes with their own branch, e.g. "only if slot 3 exists")."""
     from .events import camera_duration
     n = bytes.fromhex(new_hex); pos = 0
-    # Walk it exactly as the game does. A JUMP may only be the last instruction;
-    # anything else must end exactly on the last byte. (The old "third-last byte
-    # is 01, so it ends in a JUMP" guess misfired on endings like 3C 01 80 00.)
+    starts, mids = set(), []
+    # Walk it exactly as the game does. (The old "third-last byte is 01, so it
+    # ends in a JUMP" guess misfired on endings like 3C 01 80 00.)
     while pos < len(n):
         step = length(n, pos)
         if step <= 0: return 'unknown instruction %02X at +%d' % (n[pos], pos)
         if n[pos] in (0x5D, 0x5E) and pos + 1 < len(n) and n[pos + 1] == 0x00 \
                 and camera_duration(n, pos) == (True, 0):
             step += 2
+        starts.add(pos)
         if n[pos] == 0x01:
-            return None if pos + 3 == len(n) else 'JUMP before the end (+%d)' % pos
+            if pos + 3 == len(n):
+                return None
+            if off is None:
+                return 'JUMP before the end (+%d)' % pos
+            mids.append((pos, int.from_bytes(n[pos + 1:pos + 3], 'little') - off))
         pos += step
-    return None if pos == len(n) else 'runs past the end (+%d of %d)' % (pos, len(n))
+    if pos != len(n):
+        return 'runs past the end (+%d of %d)' % (pos, len(n))
+    for at, t in mids:
+        if 0 <= t < len(n) and t not in starts:
+            return 'JUMP at +%d lands in the middle of an instruction (+%d)' % (at, t)
+    return None
 
 
 def keep_ops(rs):
@@ -175,7 +188,7 @@ def room_patches(fid, data, msgs=None):
         room = Room(rs)
         events = [e for e in events if room.entity_at(e['off']) not in keep_ents]
     for e in events:
-        bad = walk_check(e['new'])
+        bad = walk_check(e['new'], e['off'])
         if bad:
             raise SystemExit('room file %d: patch at %04X: %s' % (fid, e['off'], bad))
     keeps = keep_ops(rs)

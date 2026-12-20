@@ -12,6 +12,7 @@ bridge commands in its bridge folder.
 """
 import argparse
 import importlib
+import copy
 import json
 import os
 import re
@@ -141,10 +142,17 @@ def cfg_save():
     json.dump(STATE['cfg'], open(CONFIG, 'w'), indent=1)
 
 
+_LAB = {'mtime': None, 'data': None}
+
+
 def labels_load():
+    """labels.json, re-read only when the file changes (it is large: every entity of the disc)."""
     if os.path.exists(LABELS):
         try:
-            return json.load(open(LABELS, encoding='utf-8'))
+            mt = os.path.getmtime(LABELS)
+            if _LAB['mtime'] != mt:
+                _LAB['data'], _LAB['mtime'] = json.load(open(LABELS, encoding='utf-8')), mt
+            return copy.deepcopy(_LAB['data'])
         except ValueError:
             pass
     return {'rooms': {}}
@@ -415,7 +423,7 @@ def proposal(fid, kind, start, end):
     if inside:
         warn.append('jumps from elsewhere land inside the selection at %s - check those paths' %
                     ', '.join('%04X' % t for t in inside))
-    bad = patches.walk_check(new.hex())
+    bad = patches.walk_check(new.hex(), start)
     if bad:
         warn.append('build check: ' + bad)
     return {'off': start, 'orig': orig.hex(), 'new': new.hex(), 'warnings': warn}
@@ -660,7 +668,7 @@ class H(BaseHTTPRequestHandler):
                 orig = code[off:off + len(new)]
                 if len(new) == 0:
                     return self.send({'error': 'no bytes'})
-                bad = patches.walk_check(new.hex())
+                bad = patches.walk_check(new.hex(), off)
                 if bad:
                     return self.send({'error': 'build check: ' + bad})
                 ed = edits_load()
