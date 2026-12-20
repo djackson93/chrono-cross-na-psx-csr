@@ -50,6 +50,8 @@ td.ins{font:12.5px ui-monospace,Consolas,monospace}
 td.note{white-space:normal;color:var(--notec);max-width:420px}
 tr.head td{background:var(--headrow);font-weight:600;padding:6px 8px;border-top:2px solid var(--line)}
 tr.row{cursor:pointer}
+#drawergrip{position:fixed;top:46px;bottom:0;width:8px;cursor:ew-resize;z-index:6;display:none}
+#drawergrip:hover,#drawergrip.drag{background:var(--acc);opacity:.35}
 tr.running td{background:var(--sel)!important;font-weight:600}
 .t-running{background:var(--acc);color:#fff}
 tr.row:hover td{background:var(--hover)}
@@ -68,7 +70,7 @@ h2:first-child{margin-top:0}
 .err{color:var(--bad)}
 .mute{color:var(--mute);font-size:12.5px}
 .row-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-#drawer{position:fixed;right:0;top:46px;bottom:0;width:520px;background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 24px var(--shade);padding:12px;overflow:auto;display:none;z-index:5}
+#drawer{position:fixed;right:0;top:46px;bottom:0;width:520px;min-width:300px;max-width:90vw;background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 24px var(--shade);padding:12px;overflow:auto;display:none;z-index:5}
 #modal{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;z-index:9}
 #modal .card{background:var(--panel);border-radius:10px;padding:16px;width:620px;max-height:90vh;overflow:auto}
 label{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
@@ -114,7 +116,7 @@ pre{white-space:pre-wrap;margin:0}
     Unknown opcodes are labelled. If you work one out, use <b>Share a finding</b> so everyone gets it.
   </div></div>
 </main>
-<div id="drawer"></div>
+<div id="drawer"></div><div id="drawergrip" title="Drag to resize"></div>
 <div id="modal"><div class="card" id="mcard"></div></div>
 
 <script>
@@ -135,7 +137,7 @@ $('#roomq').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#rooml
 document.addEventListener('click',e=>{if(!e.target.closest('#roomlist')&&e.target!==$('#roomq'))$('#roomlist').style.display='none';});
 function showRoomList(){const q=$('#roomq').value.trim().toLowerCase();
   let rs=ROOMS.filter(r=>!q||String(r.map)===q||String(r.map).startsWith(q)||String(r.file)===q||(r.name||'').toLowerCase().includes(q)||(r.labels||'').toLowerCase().includes(q)).slice(0,200);
-  $('#roomlist').innerHTML=rs.map(r=>`<div onclick="openRoom(${r.file})"><span><b>map ${r.map}</b> <span class="mute">file ${r.file} · ${r.entities} characters</span></span><span class="rl-name">${esc(r.name)}${r.labels?` <span class="slab">${esc(r.labels)}</span>`:''}</span></div>`).join('')||'<div class="mute">no match (still reading the disc?)</div>';
+  $('#roomlist').innerHTML=rs.map(r=>`<div onclick="openRoom(${r.file})"><span><b>map ${r.map}</b> <span class="mute">file ${r.file} · ${r.entities} characters</span></span><span class="rl-name">${esc(r.name)}</span></div>`).join('')||'<div class="mute">no match (still reading the disc?)</div>';
   $('#roomlist').style.display='block';}
 
 async function openRoom(file,keepScroll){$('#roomlist').style.display='none';
@@ -278,8 +280,19 @@ async function doBuild(){const b=event.target;b.disabled=true;b.textContent='Bui
    <button onclick="closeModal()">OK</button>`);}
 
 // ---------- drawers
-function openDrawer(which){const d=$('#drawer');if(d.dataset.w===which&&d.style.display==='block'){d.style.display='none';return;}
-  d.dataset.w=which;d.style.display='block';({bridge:drawBridge,unknowns:drawUnknowns,settings:drawSettings,running:drawRunning})[which]();}
+/* drawer width: drag its left edge; remembered in this browser */
+(function(){let w=null;try{w=localStorage.getItem('drawerW')}catch(e){}
+  const apply=()=>{const d=$('#drawer'),g=$('#drawergrip');if(!d||!g)return;if(w)d.style.width=w+'px';
+    const open=d.style.display==='block';g.style.display=open?'block':'none';g.style.right=(d.offsetWidth-4)+'px';};
+  window.syncGrip=apply;
+  document.addEventListener('mousedown',ev=>{if(ev.target.id!=='drawergrip')return;ev.preventDefault();const g=ev.target;g.classList.add('drag');
+    const mv=e=>{w=Math.max(300,Math.min(window.innerWidth*0.9,window.innerWidth-e.clientX));apply();};
+    const up=()=>{g.classList.remove('drag');document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);
+      try{localStorage.setItem('drawerW',Math.round(w))}catch(e){}};
+    document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);});
+  window.addEventListener('resize',apply);})();
+function openDrawer(which){const d=$('#drawer');if(d.dataset.w===which&&d.style.display==='block'){d.style.display='none';syncGrip();return;}
+  d.dataset.w=which;d.style.display='block';syncGrip();({bridge:drawBridge,unknowns:drawUnknowns,settings:drawSettings,running:drawRunning})[which]();}
 let RUNNING={file:null,at:{}};
 async function drawRunning(){const d=$('#drawer');d.innerHTML='<div class="mute">Reading the bridge…</div>';
   const r=await api('/api/running');
