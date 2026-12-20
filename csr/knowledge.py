@@ -50,7 +50,11 @@ CHARS.update({0x28 + i: str(i) for i in range(10)})
 CHARS.update({0x32 + i: chr(65 + i) for i in range(26)})
 CHARS.update({0x4C + i: chr(97 + i) for i in range(26)})
 ARG = {0x04, 0x05, 0x08, 0x12, 0x18}
-NAMES = {0x00: 'Serge', 0x01: 'Kid'}   # 08 xx character-name codes seen so far
+# 08 xx character-name codes: the name table in the game executable (SLUS_010.41)
+NAMES = dict(enumerate('Serge Kid Guile Norris Nikki Viper Riddel Karsh Zoah Marcy Korcha Luccia Poshul Razzly '
+                       'Zappa Orcha Radius Fargo Macha Glenn Leena Miki Harle Janice Draggy Starky Sprigg Mojo '
+                       'Turnip NeoFio Greco Skelly Funguy Irenes Mel Leah Van Sneff Steena Doc Grobyc Pierre '
+                       'Orlha Pip Pip Pip Pip Pip Pip Lynx'.split()))
 
 
 def decode_text(t):
