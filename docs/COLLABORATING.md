@@ -12,12 +12,14 @@ shares anything, and neither does someone else's refresh.
 |---|---|---|
 | Named a room | `csr/editor_patches.json` | [Way 1 or Way 2](#sending-your-changes-in) |
 | Saved a patch, turned a skip off, left a character untouched, turned the CSR off for a room | `csr/editor_patches.json` | [Way 1 or Way 2](#sending-your-changes-in) |
+| Labelled a character or script | `csr/labels.json` | [Way 2](#way-2-a-personal-branch-for-anything) |
+| Locked a tested room (`python -m csr.lock`) | `csr/locked.json` | [Way 2](#way-2-a-personal-branch-for-anything) |
 | Worked out what an opcode does | `csr/knowledge.json` | [CONTRIBUTING-FINDINGS.md](CONTRIBUTING-FINDINGS.md) |
 | Edited `csr/hand_patches.py`, or any other code or doc, by hand | that file | [Way 2 only](#way-2-a-personal-branch-for-anything) |
 | Room pictures, your disc path, your Lua folder | `csr/editor/room_pics/`, `csr/editor/config.json` | **Not shared** (they come from your disc or are only yours) |
 
-When `csr/editor_patches.json` has changes that are not on GitHub yet, the
-editor shows **"You have local changes not yet pushed"** in the top bar,
+When `csr/editor_patches.json` or `csr/labels.json` has changes that are not
+on GitHub yet, the editor shows **"You have local changes not yet pushed"** in the top bar,
 with an **Open PR on GitHub** button.
 
 ## Before every session: get the latest
@@ -30,7 +32,7 @@ git checkout main
 git pull
 ```
 
-Then **restart the editor** so it loads the new names and patches.
+Then **restart the editor** (close its window and double-click `Scene Editor.bat` again) so it loads the new names and patches.
 
 ## Sending your changes in
 
@@ -123,7 +125,8 @@ GitHub issue) or see [CONTRIBUTING-FINDINGS.md](CONTRIBUTING-FINDINGS.md).
 ## Quick checklist
 
 - [ ] `git pull` and restart the editor before you start
-- [ ] Tested in BizHawk (for patches)
+- [ ] Tested in BizHawk (for patches); locked once approved, and
+      `csr/locked.json` pushed with the patch
 - [ ] Sent in with the button, or with a branch and PR
 - [ ] Checked **Files changed** on the PR shows only your changes
 - [ ] After it is merged: `git pull` again

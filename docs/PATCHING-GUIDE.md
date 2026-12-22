@@ -53,11 +53,23 @@ Rules of thumb that came out of testing:
   hand.
 - When unsure whether something matters, compare against the original in
   the emulator (section 6) rather than guessing.
+- **The speedrun route must work fully; every other choice must at least
+  never softlock** and should behave like the original (for example Macha
+  still walks off if you don't recruit her, because that is the time a
+  runner would lose).
+- **If a skip leaves nothing visible** (the player can't tell anything
+  happened), add a short fade, case by case (key `fade` in
+  `editor_patches.json`, see [MANUAL-EDITS.md](MANUAL-EDITS.md)). A fade can
+  run during a walk that is kept, so it costs no time.
+- **Keep the scene's own reaction where it removes a jarring cut**: e.g.
+  Polly dropping onto the deck before her fight, the skeleton bursting in
+  after a short pause. Ask the runner when in doubt.
 
 ## 2. Tools and setup
 
 | Tool | What for |
 |---|---|
+| `Scene Editor.bat` (double-click) | the scene editor: read any room with labels and dialogue, make and save patches, build & send to BizHawk ([EDITOR.md](EDITOR.md)) |
 | `python -m csr.decompile --disc1 disc1.bin --file N --range A-B` | read a room's script (`N` = room file, `A-B` hex offsets) |
 | `python -m csr.build --disc1 disc1.bin --out build --no-disc` | rebuild the Lua table + `event_skips.csv` (seconds) |
 | `lua/cc_csr.lua` in BizHawk | applies the table live, logs text that got through |
@@ -120,8 +132,15 @@ trigger (unchanged) → keep 2C → [anything visible that "starts" it]
 
 ### Step 4 - write the patch
 
-See section 5. Put it in `csr/hand_patches.py` under the room's file
-number with a note saying what it does. Rebuild with `--no-disc`.
+See section 5. Save it from the editor, or add it to the `hand` list of
+`csr/editor_patches.json` under the room's file number with a note saying
+what it does (older patches live in `csr/hand_patches.py`; both work the
+same). If it overlaps an automatic skip, turn that skip off (`disabled`).
+Rebuild with `--no-disc`.
+
+If the room is **locked**, amend it instead of unlocking
+([TESTING.md](TESTING.md#locking-tested-rooms)) so its other, already tested
+patches can't change.
 
 ### Step 5 - test with the bridge
 
@@ -145,10 +164,12 @@ savestate **taken before entering the room** (a savestate made inside the
 room keeps the old patched script in its RAM; the overlay warns
 `** OLD CSR PATCHES IN THIS SAVESTATE **`).
 
-### Step 6 - write it down
+### Step 6 - lock it and write it down
 
-Add the room to [PROGRESS.md](PROGRESS.md) and anything new you learned to
-section 4 below or to [FINDINGS.md](FINDINGS.md).
+When the runner approves it, lock the room
+([TESTING.md](TESTING.md#locking-tested-rooms)). Add it to
+[PROGRESS.md](PROGRESS.md) and anything new you learned to section 4 below
+or to [FINDINGS.md](FINDINGS.md).
 
 ## 4. Things that break when you skip, and the fix for each
 
@@ -157,6 +178,11 @@ every scene.
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| Softlock right after a removed text box | a script waits in a loop on `var[0022]`, which the game only moves while a text box is open | the generator removes such loops when the text is gone; if the text was opened by **another** character's script, cut the loop by hand. (In a few rooms `var[0022]` is also used as a plain flag; leave those alone.) |
+| Scene freezes after hiding a character | `36 00 FB` (hide self) or hiding the entity that is running the scene stops its own script | to take a character away, run `34 01` inside its own script; never hide the director |
+| A skip costs seconds instead of saving them | a long run of `0C` NOPs: the game runs only a few instructions per frame | put the `01` JUMP first, NOPs after (the build does this for hand patches) |
+| A text box still shows (or flashes) | something sits between the `E0`/`E3` and its `E2` (a turn, an animation, another script), so the automatic rule left it | NOP just the `E0` and the `E2`, keep the rest |
+| Off-route answer softlocks or does nothing | the cut jumped over the branch for the other answer | keep every answer's branch, or copy the original bytes for it (map 78 has an example) |
 | Game resets to the title screen at a party screen later | a skipped `C1` (load animation) without its `C0` (release) left an animation slot in use | replay `C0 entity` for every animation released in the skipped part (the generator does this: key `animrel`) |
 | Music silent after the scene, or stays quiet | skipped `FE1D` (volume fade) or the `8A` wait for a song to load | replay the last `FE1D` (key `musvol`); never skip `8A` |
 | Characters invisible after the scene | the visibility replay kept only the last `36` per flag value, not per character | replay the last `36 on/off entity` **per entity** |

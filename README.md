@@ -26,13 +26,15 @@ is not done yet.
 
 ## Scene editor
 
-```
-python -m csr.editor --disc1 "path/to/Chrono Cross (Disc 1).bin" --lua-dir "path/to/your/Lua folder"
-```
+Double-click **`Scene Editor.bat`** in the repository folder (Windows, needs
+Python 3.9+ installed). No IDE or terminal needed. The first time, it asks
+you to pick your original disc 1 `.bin`; after that it remembers it. Set your
+BizHawk Lua folder once under **Settings** in the editor.
 
-Opens in your browser: browse every room's scripts with the dialogue
-shown, skip / remove / teleport with one click, see what each change would
-affect, build and send to BizHawk. See [docs/EDITOR.md](docs/EDITOR.md).
+It opens in your browser: browse every room's scripts with the dialogue and
+character labels shown, skip / remove / teleport / change a wait with one
+click, see what each change would affect, build and send to BizHawk. See
+[docs/EDITOR.md](docs/EDITOR.md).
 
 **Your edits are saved only on your computer until you send them in as a
 pull request.** See [docs/COLLABORATING.md](docs/COLLABORATING.md).
@@ -54,8 +56,11 @@ for in-emulator testing and `event_skips.csv` (one line per cutscene skip).
 | Path | What it is |
 |---|---|
 | `csr/` | The tools (Python package). Start with `patches.py` and `hand_patches.py`. |
-| `csr/editor/` | The scene editor (`python -m csr.editor`). |
-| `csr/editor_patches.json` | Patches made in the editor (merged with hand_patches.py by the build). |
+| `csr/editor/` | The scene editor (start it with `Scene Editor.bat`). |
+| `Scene Editor.bat` | Double-click to start the scene editor. |
+| `csr/editor_patches.json` | Patches made in the editor (and by Claude), plus turned-off skips, untouched characters, fades and room names. The build merges it with hand_patches.py. |
+| `csr/locked.json` | Rooms that have been play-tested and locked: later rule changes can't change them (see docs/TESTING.md). |
+| `csr/labels.json` | Who each character in each room is (shown in the editor). |
 | `csr/knowledge.json` | What is known about each opcode (known / guessed / unknown). |
 | `csr/hand_patches.py` | **The file to edit by hand**: hand-made skips and switches to turn off one skip. |
 | `csr/opcodes.json` | Opcode names and lengths for the field-script language. |
@@ -99,9 +104,10 @@ the file formats: [Chrono Compendium](https://chronocompendium.com).
 
 ## Roadmap
 
-1. Splits 2-7 (disc 1), then disc 2.
-2. Scene editor: first version done (docs/EDITOR.md). Next: facing helper
-   (compute the rotation a walk ends with), "place character here" from the
-   BizHawk position, testing straight from a savestate taken in the room.
+1. Sections 2-7 of the run (disc 1), then disc 2. Section 1 is done and
+   locked; section 2 is in progress (see docs/PROGRESS.md).
+2. Scene editor: next are a facing helper (compute the rotation a walk ends
+   with), "place character here" from the BizHawk position, testing straight
+   from a savestate taken in the room.
 3. Text editing (needs re-encoding and size handling for the compressed
    script and message files).

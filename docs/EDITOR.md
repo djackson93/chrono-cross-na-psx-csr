@@ -5,21 +5,42 @@ writing hex by hand. It runs on your own computer and opens in your browser.
 
 ## Start it
 
-Needs Python 3.9+ (nothing else to install). From the repository folder:
+Needs Python 3.9+ installed (nothing else). **Double-click
+`Scene Editor.bat`** in the repository folder. A small window opens (that is
+the editor running; close it to stop the editor) and your browser opens
+`http://127.0.0.1:8765`. You don't need an IDE or a terminal.
 
-```
-python -m csr.editor --disc1 "D:\path\to\Chrono Cross (Disc 1).bin" --lua-dir "D:\Chrono Cross Stuff\Lua"
-```
+- **First run:** a file picker asks for your original Chrono Cross (USA)
+  disc 1 `.bin` (the original, not the CSR one). It is remembered in
+  `csr/editor/config.json` (not shared).
+- **Lua folder:** open **Settings** (top bar) and enter the folder with
+  `cc_csr.lua`, `cc_bridge.lua` and the `bridge` folder, e.g.
+  `D:\Chrono Cross Stuff\Lua` (see [TESTING.md](TESTING.md) and
+  [BRIDGE.md](BRIDGE.md)). With it set, **Build & send** copies the new table
+  there and tells BizHawk to reload it. Without it you can still browse and
+  edit; you copy the built table yourself.
+- **Dark mode** is in Settings too.
 
-(On Windows `py -m csr.editor ...` works too.) Your browser opens
-`http://127.0.0.1:8765`. The paths are remembered, so next time
-`python -m csr.editor` is enough. `--lua-dir` is optional: it's the folder
-with `cc_csr.lua`, `cc_bridge.lua` and the `bridge` folder (see
-[TESTING.md](TESTING.md) and [BRIDGE.md](BRIDGE.md)). Without it you can still
-browse and edit; you copy the built table yourself.
+If something goes wrong at start-up, the window stays open with the error.
+
+From a terminal it still works the old way (`py -m csr.editor`, optionally
+with `--disc1`, `--lua-dir`, `--port`, `--no-browser`).
 
 The editor only listens on your own computer. It never writes to your disc
 image.
+
+## Finding your way
+
+- **Room list**: click the box at the top, then type a map number, a file
+  number, a room name or a character's label ("Karsh", "Fargo"). Enter
+  opens the first match.
+- **The address bar remembers where you are** (`#file=1049&line=028F`):
+  refresh, Back/Forward and bookmarks bring you back to the same room and
+  line. Paste such a link to someone to show them a line.
+- **Labels**: each character can have a label (who it is: "Fargo",
+  "Trigger: fog choice"), and each script a short label. Click ✎ next to a
+  character. Labels in *italics with a ?* are guesses not checked in game
+  yet. Labels are shared with everyone through `csr/labels.json`.
 
 ## The screen
 
@@ -54,7 +75,13 @@ image.
    - **Walk → teleport**: select a walk (`WALK_TO`) and its `WAIT_FOR_WALK`;
      the character is placed where the walk ends. Remember this only moves
      the character whose script it is (see the patching guide).
+   - **Wait length** (click a `WAIT`): type the new length in frames
+     (60 = 1 second), press **Use this length**, then save it like any
+     other patch.
    - **Edit bytes…**: type the new bytes yourself (must be the same length).
+     If your bytes jump to the end of the selection after some NOPs, the
+     build moves the jump to the front automatically (the game runs only a
+     few instructions per frame, so a long run of NOPs would cost time).
 3. Read the warnings. The editor lists every lasting instruction inside the
    selection, any machinery it would stop, and jumps from elsewhere that
    land inside it. A warning doesn't mean "don't", it means "make sure the
@@ -68,21 +95,28 @@ image.
    savestate made inside the room keeps the old script).
 
 Other buttons: turn an automatic skip off (it goes into the editor's
-`disabled` list), leave a character completely untouched, turn the CSR off
-for the whole room, give the room a name for the list.
+`disabled` list), leave a character completely untouched (its text and
+scripts stay exactly as the original: used for the key-duty pirates on the
+ghost ship), turn the CSR off for the whole room, give the room a name for
+the list.
+
+**Locked rooms** (play-tested, see [TESTING.md](TESTING.md#locking-tested-rooms))
+are built from their saved snapshot. You can still look at them in the
+editor, but a change you save there won't reach the game until the room is
+unlocked or amended.
 
 ## Room picture
 
-The room overview has a **Room picture**: stand in the room in BizHawk (with
-`cc_bridge.lua` running and the Lua folder set) and press **Capture from
-BizHawk**. The editor checks that BizHawk is really in that map, takes a
-screenshot and keeps it as the room's picture (in `csr/editor/room_pics/`,
-not shared in git). Recapture any time, e.g. from a better camera angle.
-Click the picture for full size; a small copy stays visible while you work
-on a selection.
-
-(Drawing backgrounds straight from the disc, without BizHawk, needs the
-background image format worked out first; see KNOWN-ISSUES.)
+The room overview shows a **Room picture**. For most maps it is the
+background drawn straight from your disc (no characters or moving parts;
+made the first time you open the room and kept in
+`csr/editor/backgrounds/`, not shared). You can also stand in the room in
+BizHawk (with `cc_bridge.lua` running and the Lua folder set) and press
+**Capture from BizHawk**: the editor checks that BizHawk is really in that
+map, takes a screenshot and keeps it (in `csr/editor/room_pics/`, not
+shared). When a room has both, a button switches between them. Click the
+picture for full size; a small copy stays visible while you work on a
+selection.
 
 ## BizHawk panel
 
@@ -90,6 +124,12 @@ With `cc_csr.lua` and `cc_bridge.lua` running in BizHawk, the **BizHawk**
 button shows the bridge status and lets you load a savestate slot, press
 X/O, take a screenshot, reload the table, or send any bridge commands
 ([BRIDGE.md](BRIDGE.md)).
+
+**What's running?** Pause BizHawk in the middle of a scene (for example when
+it seems stuck), then click it: it opens that room and lists which
+character scripts are busy, on which line and where each character stands,
+with buttons that jump to those lines. This is the quickest way to find what
+a softlock is waiting on.
 
 ## Unknowns
 

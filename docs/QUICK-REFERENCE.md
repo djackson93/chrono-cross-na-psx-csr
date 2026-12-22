@@ -6,10 +6,13 @@ are in the linked docs; this file only points.
 ## Project
 
 Chrono Cross (NA-PSX) CSR: removes cutscenes and dialogue from Chrono Cross
-(USA, SLUS-01041) and changes nothing else. Status: split 1 of 7 done
+(USA, SLUS-01041) and changes nothing else. Progress is counted in the
+run's 7 **sections**: section 1 done and locked, section 2 in progress
 ([PROGRESS.md](PROGRESS.md)). Owner's rules ([PATCHING-GUIDE.md §1](PATCHING-GUIDE.md#1-the-goal-and-the-rules)):
 keep choices, naming/party screens, item boxes, machinery, speedrun-trick
-text; skip everything else; scenes start visibly and land on their end state.
+text and the correct music; skip everything else; scenes start visibly and
+land on their end state; the speedrun route must work fully and off-route
+choices must never softlock.
 
 ## Commands
 
@@ -17,13 +20,16 @@ text; skip everything else; scenes start visibly and land on their end state.
 python -m csr.build --disc1 D1.bin --out build --no-disc        # Lua table + CSV (seconds)
 python -m csr.build --disc1 D1.bin --out build                  # + disc, .ppf, patcher (milestones only)
 python -m csr.decompile --disc1 D1.bin --file F --range A-B     # read a script
-python -m csr.editor --disc1 D1.bin --lua-dir LUA           # scene editor in the browser
+Scene Editor.bat                                                 # double-click: scene editor in the browser
+python -m csr.lock --disc1 D1.bin --maps M [M ...] --why "..."   # lock tested rooms (--amend FILE OFF..., --unlock FILE, --list)
 python -m csr.bridge_poke --disc1 D1.bin --state S --slot N --id I --out cmd.txt [--orig]
 ```
 
-`file = 368 + 3 × map`. Hand patches: `csr/hand_patches.py` (`HAND`,
-`DISABLED`, `UNTOUCHED`, `OFF_ROOMS`) + `csr/editor_patches.json` (editor).
-Generator: `csr/events.py`. Opcode knowledge: `csr/knowledge.json`.
+`file = 368 + 3 × map`. Patches: `csr/editor_patches.json` (where new work
+goes: `hand`, `disabled`, `untouched`, `off_rooms`, `fade`, `room_names`) +
+`csr/hand_patches.py` (older hand patches, same keys in Python). Locked
+rooms: `csr/locked.json`. Generator: `csr/events.py` + `csr/patches.py`.
+Opcode knowledge: `csr/knowledge.json`. Character labels: `csr/labels.json`.
 
 ## RAM (PS1 addresses)
 
@@ -54,6 +60,25 @@ original at the same moment ([PATCHING-GUIDE.md §6](PATCHING-GUIDE.md#6-checkin
 
 ## Testing loop
 
-Edit `hand_patches.py` → build `--no-disc` → copy `build/cc_csr_table.lua`
-to the Lua folder → bridge `reload_csr` (new id!) → test from a savestate
-taken **before** entering the room (or `bridge_poke` for one taken inside).
+Patch (editor or `editor_patches.json`) → build `--no-disc` → copy
+`build/cc_csr_table.lua` to the Lua folder → bridge `reload_csr` (new id!;
+the editor's **Build & send** does these three) → test from a savestate
+taken **before** entering the room (or poke the new bytes into RAM for one
+taken inside) → approved: push and lock
+([TESTING.md](TESTING.md#locking-tested-rooms)). A later scene in a locked
+room: `--amend`, not unlock.
+
+## Things that keep coming up
+
+- **Softlock after removed text**: a script waits on `var[0022]` (the game
+  moves it as a text box opens and turns pages). The generator now removes
+  those wait loops when the text they wait for is gone; one waiting on
+  text started by another character still needs a hand patch.
+- **Ambiguous skip** (nothing visibly happens): add a short fade, case by
+  case (`"fade": {"FILE": {"OFFSET": "out"|"in"|"both"}}` in
+  `editor_patches.json`).
+- **A hidden script stops running**: hiding the character whose script is
+  running the scene (`36 00 FB`) freezes the scene; to remove a character,
+  run `34 01` in its own script.
+- **Long NOP runs cost time** (a few instructions per frame): put the jump
+  first; the build does this for hand patches.

@@ -83,6 +83,22 @@ More rules added after play-testing:
   (`10` + digits `28`–`31`) or show a value (`0B`) are kept like choices.
 - **Walk-into prompts** outside scenes (an `E3` box with no other
   presentation) are kept.
+- **Item boxes** are kept: `E0` boxes next to a give, and `E3` boxes whose
+  message has the item-name slot (`0E`). A kept box also keeps its `E2`
+  and the window reset (`62`) before it.
+- **Text-sync loops.** Some scripts wait for a text box to reach a certain
+  page with a loop on `var[0022]` (`02 22 00 …` followed by a JUMP back),
+  which the game only moves while a box is open. When the box the loop
+  waits for was removed (opened by that script, or by a script it ran), the
+  loop is removed too, otherwise the scene would freeze. It is left alone if
+  any other character sets `var[0022]` itself (then it is a plain flag) or
+  if it overlaps another patch.
+- **Jump first.** The game runs only a few instructions per frame, so a
+  long run of NOPs costs real time. Hand patches written as "NOPs, then a
+  JUMP to the end" are turned into "JUMP, then NOPs".
+- **Fades on request.** A generated skip listed under `fade` in
+  `editor_patches.json` gets a short fade out as it starts, a fade in at
+  its end, or both, for scenes where the skip would otherwise show nothing.
 
 ### Mechanism rule
 
@@ -131,3 +147,8 @@ intro, battles, the world map) are not covered yet.
   always fits back in place), written back into its archive, and the changed
   sectors get new EDC/ECC. The build then reads every patched room back from
   the new image to check it.
+- **Locked rooms** (play-tested, listed in `csr/locked.json`) are built from
+  their saved snapshot instead of the current rules, so changing a rule
+  can't change a tested scene. `build/LOCKED-DRIFT.txt` lists locked rooms
+  the current rules would now patch differently. See
+  [TESTING.md](TESTING.md#locking-tested-rooms).
