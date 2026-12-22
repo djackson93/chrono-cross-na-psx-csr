@@ -58,7 +58,7 @@ for in-emulator testing and `event_skips.csv` (one line per cutscene skip).
 | `csr/` | The tools (Python package). Start with `patches.py` and `hand_patches.py`. |
 | `csr/editor/` | The scene editor (start it with `Scene Editor.bat`). |
 | `Scene Editor.bat` | Double-click to start the scene editor. |
-| `csr/editor_patches.json` | Patches made in the editor (and by Claude), plus turned-off skips, untouched characters, fades and room names. The build merges it with hand_patches.py. |
+| `csr/editor_patches.json` | Patches made in the editor, plus turned-off skips, untouched characters, fades and room names. The build merges it with hand_patches.py. |
 | `csr/locked.json` | Rooms that have been play-tested and locked: later rule changes can't change them (see docs/TESTING.md). |
 | `csr/labels.json` | Who each character in each room is (shown in the editor). |
 | `csr/knowledge.json` | What is known about each opcode (known / guessed / unknown). |
@@ -99,7 +99,7 @@ build only reads your disc image and writes new files next to it in `--out`.
 
 Opcode names started from [cc_fd](https://github.com/Orlha/cc_fd) by Orlha,
 a Chrono Cross field-script decoder; lengths and meanings were then checked
-and corrected against the game itself (see docs/FINDINGS.md). Background on
+and corrected against the game itself (Claude helped a ton with finding Memory Addresses - see docs/FINDINGS.md). Background on
 the file formats: [Chrono Compendium](https://chronocompendium.com).
 
 ## Roadmap
