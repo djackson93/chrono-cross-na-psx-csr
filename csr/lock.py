@@ -4,6 +4,7 @@
     python -m csr.lock --disc1 disc1.bin --maps 26 37
     python -m csr.lock --disc1 disc1.bin --visits "D:/.../bridge/visits.txt" --upto-line 120
     python -m csr.lock --unlock 446
+    python -m csr.lock --amend 602 059E 0626      only these patches change in locked room 602
     python -m csr.lock --list
 
 --visits reads the map log the bridge writes while you play (bridge/visits.txt)
@@ -35,12 +36,24 @@ def main():
     ap.add_argument('--upto-line', type=int, help='only the first N lines of --visits')
     ap.add_argument('--why', default='', help='a note kept with each locked room')
     ap.add_argument('--unlock', type=int, nargs='*', default=[], help='room file numbers to unlock')
+    ap.add_argument('--amend', nargs='+', metavar=('FILE', 'OFFSET'),
+                    help='room file then hex offsets: in this locked room, take ONLY these patches from the '
+                         'current build; everything else stays as tested. Lock the room again after testing.')
     ap.add_argument('--list', action='store_true')
     a = ap.parse_args()
 
     if a.list:
         for fid, e in sorted(locks.locked_rooms().items()):
             print('map %4d  room file %4d  locked %s  %s' % (e.get('map', 0), fid, e.get('locked', '?'), e.get('why', '')))
+        return
+    if a.amend:
+        lk = locks.load(); fid = a.amend[0]; e = lk['rooms'].get(str(fid))
+        if not e:
+            ap.error('room file %s is not locked (just edit it - no need to amend)' % fid)
+        e['amend'] = sorted(set(e.get('amend', [])) | {o.upper().zfill(4) for o in a.amend[1:]})
+        locks.save(lk)
+        print('room file %s: amending %s - the rest stays as tested. Build, test, then lock it again.'
+              % (fid, ', '.join(e['amend'])))
         return
     if a.unlock:
         lk = locks.load()

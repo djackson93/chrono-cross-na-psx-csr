@@ -223,6 +223,14 @@ UNTOUCHED = {
 #   818: map 150, Viper Manor grounds (Guard Skip) - Dakota's call, whole screen.
 OFF_ROOMS = {818}
 
+# Skips that dip the screen to black and back (about 1/3 s each way) so the
+# player can see a scene was skipped - only where nothing else shows it
+# (map 224 shrine: without it the scene just silently ends). Offsets are the
+# generated skip's start ("cutscene XXXX->YYYY" in the build); set per room
+# in csr/editor_patches.json as "fade": {"1040": {"070B": "out", "0729": "in"}}
+# ("both" = dip and come back within one skip; a plain list means "both").
+FADE = {}
+
 DISABLED = {
     818: {0x04A2},   # map 150 door (entity 9): keep the unlock sound, 1 s pause and open sound
     878: {0x045B},   # Viper lab trap: keep the 120-frame wait so the party fall script finishes (they stand up)
@@ -254,6 +262,10 @@ def _merge_editor_patches():
     for f, ents in ed.get('untouched', {}).items():
         UNTOUCHED.setdefault(int(f), set()).update(ents)
     OFF_ROOMS.update(ed.get('off_rooms', []))
+    for f, offs in ed.get('fade', {}).items():
+        if isinstance(offs, list):
+            offs = {o: 'both' for o in offs}
+        FADE.setdefault(int(f), {}).update({int(o, 16): m for o, m in offs.items()})
 
 
 _merge_editor_patches()

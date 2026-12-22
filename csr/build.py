@@ -267,7 +267,13 @@ def main():
             if d:
                 drift_lines.append('map %d (room file %d, locked %s):' % (entry.get('map', map_id(fid)), fid, entry.get('locked', '?')))
                 drift_lines += ['    ' + x for x in d]
-        plan[fid] = locks.as_plan(entry)
+        if entry.get('amend') and fid in plan:
+            plan[fid] = locks.amend(entry, plan[fid])
+            drift_lines.append('map %d (room file %d): AMENDED at %s - only these patches come from the '
+                               'current build, everything else is the tested lock'
+                               % (entry.get('map', map_id(fid)), fid, ', '.join(entry['amend'])))
+        else:
+            plan[fid] = locks.as_plan(entry)
     print('%d rooms locked (tested patches used as-is)' % len(_LOCKS))
     with open(os.path.join(a.out, 'LOCKED-DRIFT.txt'), 'w') as f:
         f.write('Locked rooms where the current rules would make different patches.\n'

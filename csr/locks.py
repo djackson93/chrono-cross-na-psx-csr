@@ -15,6 +15,8 @@ re-test it, lock it again.
     python -m csr.lock --disc1 disc1.bin --visits bridge/visits.txt --upto-line 120
                                                                 lock every map in a play-test log
     python -m csr.lock --unlock 446                             unlock
+    python -m csr.lock --amend 602 059E 0626 0B2A 0903          change only these patches
+                                                                in a locked room (see amend())
     python -m csr.lock --list
 """
 import hashlib, json, os, time
@@ -54,6 +56,30 @@ def as_plan(entry):
             'text': [tuple(t) for t in entry['text']], 'generated': [], 'locked': True}
 
 
+def _span(e):
+    n = bytes.fromhex(e['new']); a = e['off']; b = a + len(n)
+    if len(n) >= 3 and n[-3] == 0x01:
+        b = max(b, n[-2] | n[-1] << 8)
+    return a, b
+
+
+def amend(entry, current):
+    """A locked room with a few patches changed on purpose ("amend"), e.g. a
+    later scene in a room an earlier section already locked (map 78: section 1's
+    Termina Kid scene, section 2's Glenn scene). Only the patches at the
+    amended offsets come from the current build; every other patch, text box
+    and choice trim stays exactly as tested, so the earlier scene can't change.
+    Locked patches that overlap an amended one give way to it."""
+    want = {int(o, 16) for o in entry.get('amend', [])}
+    new = [dict(e) for e in current['events'] if e['off'] in want]
+    spans = [_span(e) for e in new]
+    over = lambda a, b: any(a < y and x < b for x, y in spans)
+    keep = [dict(e) for e in entry['events'] if not over(*_span(e))]
+    text = [tuple(t) for t in entry['text'] if not over(t[0], t[0] + t[1] + 1)]
+    return {'events': sorted(keep + new, key=lambda e: e['off']), 'text': text, 'generated': [],
+            'locked': True, 'amended': sorted(want)}
+
+
 def as_trims(entry):
     return [(m, bytes.fromhex(o), bytes.fromhex(n)) for m, o, n in entry.get('trims', [])]
 
@@ -91,6 +117,9 @@ def lock(fids, rooms, why, room_patches, msg_trims):
         rp = room_patches(fid, rooms[fid]['script'], rooms[fid].get('msgs'))
         if not rp:
             continue
+        old = lk['rooms'].get(str(fid))
+        if old and old.get('amend'):
+            rp = amend(old, rp)       # re-lock an amended room: tested bytes + the amended patches only
         snap = snapshot(rp, msg_trims(rooms, fid))
         snap.update({'map': (fid - 368) // 3, 'locked': time.strftime('%Y-%m-%d'), 'why': why})
         lk['rooms'][str(fid)] = snap; done.append(fid)

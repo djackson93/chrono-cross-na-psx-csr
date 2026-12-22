@@ -1,6 +1,1120 @@
 {
  "_about": "Rooms that passed a play-test. The build uses these exact patches for them. How it works and how to unlock: see csr/locks.py.",
  "rooms": {
+  "1010": {
+   "events": [
+    {
+     "expect": "42002d017dffc000804201",
+     "new": "252d017dffc000800c0c0c",
+     "note": "editor: Teleports 3rd Party Member to Coordinates instead of Walking",
+     "off": 733
+    },
+    {
+     "expect": "42002bfffdfec000804201",
+     "new": "252bfffdfec000800c0c0c",
+     "note": "editor: Teleports 2nd Party Member to Coordinates instead of Walking",
+     "off": 546
+    },
+    {
+     "expect": "4200b0fff7ffc000804201",
+     "new": "25b0fff7ffc000800c0c0c",
+     "note": "editor: Teleports Korcha to Coordinates instead of Walking",
+     "off": 2036
+    },
+    {
+     "expect": "42009ffc0800c000804201",
+     "new": "259ffc0800c000800c0c0c",
+     "note": "editor: Teleport Doc instead of him walking",
+     "off": 1377
+    },
+    {
+     "expect": "3c01802d0880c0fb",
+     "new": "0c0c0c0c0c0c0c0c",
+     "note": "editor: Skip Doc Animation",
+     "off": 1390
+    },
+    {
+     "expect": "fe56802d2d80",
+     "new": "0c0c0c01d313",
+     "note": "editor: editor",
+     "off": 5069
+    },
+    {
+     "expect": "a9808080c480",
+     "new": "0c0c0c0c0c0c",
+     "note": "editor: Removing Serge's Animation",
+     "off": 5103
+    },
+    {
+     "expect": "a9058080e305420008e2",
+     "new": "0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Skip Korcha's Animation and Dialog line",
+     "off": 5112
+    },
+    {
+     "expect": "a9808180c480",
+     "new": "0c0c0c0c0c0c",
+     "note": "editor: Skip Serge's Animation between Choices",
+     "off": 5083
+    },
+    {
+     "expect": "a9050480e305450008e2a90501802d0f80",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Skip Korcha's Animations",
+     "off": 5282
+    },
+    {
+     "expect": "2d4b80",
+     "new": "2d0f80",
+     "note": "editor: Wait 75 -> 15 frames",
+     "off": 3530
+    },
+    {
+     "expect": "fe4101090427fe53e8032c01c0042d1480e304190008e209052ce3051a0008e2330805cc08e3081b0008e2330508cc05e3051c0008e2fe56042d0f80330504330804e3041d0008e2e3041e0008e22d058031084c84cc08e3081f0008e2738418800510fe5504fee3fe200008e2010f10fe5504fde3fd210008e2090428e304220008e2c100042781c101a9040180fe0c01042d0f803104d384cc04a9048180e304230008e2fe533408c800c0042d9680330804cc08e308240008e2fe0c0180fe0c01fefe56042d2d800904293305042d058033800433fe04e305250008e22d1e80e304260008e209042a360004120204bf0080bf011216040216049600439b10171604018d1073841880ad10fe56fee3fe270008e201bc10fe56fd09fd28090a24e3fd280008e2a98082801216040216040e0143d11017160401c3103105d087cc05fe5300000000c080a9050480e305290008e2fe5680a98001802d0880c08009fe29090924070d24090528350006360106c100061681c101e3062a0048e2090624090d251216040216049600432b11171604011d11090d26e3062b0008e20906253305062d058033fe06330806e3062c0008e22d2d80e3052d0008e2fe0c0106330605cc06a9068280c100050a81c101e3062e0008e2e3052f0048e2a9058580e305300008e22d0f80c100061680c101a9068080c406e306310008e2e305320008e2090626e305330048e23105e88dcc052d05803105ec84cc052d0f803305ffcc05e305340008e22d0880c0052d0f8062a0803c800d8001802080e0350000e26200800080008000800080070d272d148073841880ff113308062d0a8033fe062d058033ff06011812fe0c01fd33fd062d05803308062d0f8033fe062d058033ff06330506090627e306360008e22d0580e306370008e2071027a9068480121604021604d200434512171604013712a90681801216040216042800435a12171604014c120906283600062d1e80a9050480e305380008e22d0f80a90501801216040216047800438512171604017712fe538403b004c0052d2d8073841880991233fdffe305390008e2a98004802d0f80fe532c01b6fec0802d4b8073841880ba1233fd07fe56052d0580fe5680a98001806204813280008000805883e3073a0000e2fe1d7880488062008000800080008000802d1e80fe538403b004c0052d2d80e3053b0008e2fe56052d0f80",
+     "new": "fe410109092409fe2973841880a70f01ad0f09fd28090a2409052e09042a360004120204fe1d788048800103130c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Skips over Scene up till Player Input is called (Serge going to Kid's Bed)",
+     "off": 3989
+    },
+    {
+     "expect": "09802d",
+     "new": "0c0c0c",
+     "note": "editor: Remove Serge Walking Over Animation",
+     "off": 5305
+    },
+    {
+     "expect": "c100050a80c101e305460008e273841880d91401dc1407fd2efe0c01803180aa85cc8009052a330805e305470008e22d0f80a9808d80c480121604021604f000430c1517160401fe14e305480008e22d2d80070524a9808480c4802d0f80",
+     "new": "0121150c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Skips Large Part of Scene ",
+     "off": 5315
+    },
+    {
+     "expect": "a90501802d0f80a9800180a905018009052b330805",
+     "new": "015c150c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Skips Animations after Amulet Text Box",
+     "off": 5447
+    },
+    {
+     "expect": "3f000c0272000000e03f01",
+     "new": "260c0272000000e00c0c0c",
+     "note": "editor: editor",
+     "off": 288
+    },
+    {
+     "expect": "2d0f80fe53000018fcc0072d3c80fe7101e3073c0008e2",
+     "new": "011f130c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: editor",
+     "off": 4872
+    },
+    {
+     "expect": "fe5300002c01c0071216040216049600438013171604017213a9808a80c4802d2d80a9808d80c480121604021604f00043a013171604019213",
+     "new": "01a0130c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: editor",
+     "off": 4967
+    },
+    {
+     "expect": "42005200d2ffc000804201",
+     "new": "255200d2ffc000800c0c0c",
+     "note": "editor: editor",
+     "off": 1659
+    },
+    {
+     "expect": "fe0c0180338005e305400008e2",
+     "new": "01b0130c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: editor",
+     "off": 5027
+    },
+    {
+     "expect": "fe5390019001c0802d4b80",
+     "new": "01c5130c0c0c0c0c0c0c0c",
+     "note": "editor: editor",
+     "off": 5050
+    },
+    {
+     "expect": "6802800080008000805a80",
+     "new": "6802800080008000801e80",
+     "note": "editor: Fade in quicker",
+     "off": 3519
+    },
+    {
+     "expect": "5e002d80",
+     "new": "5e000180",
+     "note": "editor: Changes Camera Move to 1 second so player can move quicker",
+     "off": 3536
+    },
+    {
+     "expect": "2d1e80",
+     "new": "015d04",
+     "note": "cutscene 0455->045D (30 frames)",
+     "off": 1109
+    },
+    {
+     "expect": "2d2d80",
+     "new": "016704",
+     "note": "cutscene 045F->0467 (45 frames)",
+     "off": 1119
+    },
+    {
+     "expect": "2d3c80",
+     "new": "01530c",
+     "note": "cutscene 0C47->0C53 (75 frames)",
+     "off": 3143
+    },
+    {
+     "expect": "2d2d80",
+     "new": "016a0c",
+     "note": "cutscene 0C59->0C6A (45 frames)",
+     "off": 3161
+    },
+    {
+     "expect": "2d4b80",
+     "new": "01920c",
+     "note": "cutscene 0C80->0C92 (90 frames)",
+     "off": 3200
+    },
+    {
+     "expect": "2d5a80",
+     "new": "01b90c",
+     "note": "cutscene 0C9A->0CB9 (90 frames)",
+     "off": 3226
+    },
+    {
+     "expect": "2d3c80a98001802d0880c080",
+     "new": "a98001802d0880c08001d10c",
+     "note": "cutscene 0CC4->0CD1 (68 frames)",
+     "off": 3268
+    },
+    {
+     "expect": "2d2d80",
+     "new": "010c0e",
+     "note": "cutscene 0E09->0E0C (45 frames)",
+     "off": 3593
+    },
+    {
+     "expect": "2d1e80338007",
+     "new": "36010e01750e",
+     "note": "cutscene 0E6A->0E75 (30 frames)",
+     "off": 3690
+    },
+    {
+     "expect": "2d2d80",
+     "new": "01df0e",
+     "note": "cutscene 0EDC->0EDF (45 frames)",
+     "off": 3804
+    },
+    {
+     "expect": "2d4b80",
+     "new": "01f60e",
+     "note": "cutscene 0EF3->0EF6 (75 frames)",
+     "off": 3827
+    },
+    {
+     "expect": "fe2207803c800080fe1d3c8000802d4b8088ff80",
+     "new": "fe2207803c800080fe1d3c80008088ff8001400f",
+     "note": "cutscene 0F2C->0F40 (75 frames)",
+     "off": 3884
+    },
+    {
+     "expect": "c6001b8100802d0f80",
+     "new": "c6001b810080016713",
+     "note": "cutscene 1349->1367 (60 frames)",
+     "off": 4937
+    },
+    {
+     "expect": "2d2d80a98001802d0880c080a90501802d0880c005",
+     "new": "a98001802d0880c080a90501802d0880c005012e14",
+     "note": "cutscene 1418->142E (61 frames)",
+     "off": 5144
+    },
+    {
+     "expect": "e30543",
+     "new": "018814",
+     "note": "cutscene 147F->1488 (45 frames)",
+     "off": 5247
+    },
+    {
+     "expect": "2d2d80a98001802d0880c080",
+     "new": "a98001802d0880c080017b15",
+     "note": "cutscene 156E->157B (53 frames)",
+     "off": 5486
+    },
+    {
+     "expect": "bf0080bf01c100050a81c101a90504",
+     "new": "bf0080bf01c100050a80c101012616",
+     "note": "cutscene 15CC->1626 (95 frames)",
+     "off": 5580
+    },
+    {
+     "expect": "3a0710",
+     "new": "015b16",
+     "note": "cutscene 1629->165B (0 frames)",
+     "off": 5673
+    },
+    {
+     "expect": "2d2d80",
+     "new": "01cd16",
+     "note": "cutscene 1696->16CD (75 frames)",
+     "off": 5782
+    },
+    {
+     "expect": "2d3c8059a98001802d0880c080a90501802d0880c0",
+     "new": "a98001802d0880c080a90501802d0880c00501ee16",
+     "note": "cutscene 16D8->16EE (76 frames)",
+     "off": 5848
+    },
+    {
+     "expect": "2d1e80e30454",
+     "new": "07082501bc17",
+     "note": "cutscene 17AA->17BC (30 frames)",
+     "off": 6058
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01c217",
+     "note": "cutscene 17BF->17C2 (30 frames)",
+     "off": 6079
+    },
+    {
+     "expect": "2d0580a98080",
+     "new": "070425010a18",
+     "note": "cutscene 17EB->180A (70 frames)",
+     "off": 6123
+    },
+    {
+     "expect": "2d6980",
+     "new": "014b18",
+     "note": "cutscene 1848->184B (105 frames)",
+     "off": 6216
+    },
+    {
+     "expect": "e2a980",
+     "new": "019318",
+     "note": "cutscene 188B->1893 (20 frames)",
+     "off": 6283
+    },
+    {
+     "expect": "a9808080c4802d0f80bf00febf013380fe",
+     "new": "bf00febf01a9fe01802d0880c0fe01db18",
+     "note": "cutscene 189B->18DB (133 frames)",
+     "off": 6299
+    },
+    {
+     "expect": "c4802d0f80e307590008e22d",
+     "new": "a90701802d0880c007011f19",
+     "note": "cutscene 18EA->191F (93 frames)",
+     "off": 6378
+    },
+    {
+     "expect": "330705cc073ae3075c0008e22d1480e3055d00",
+     "new": "c100050a81c101a90504802d0880c005019619",
+     "note": "cutscene 1923->1996 (108 frames)",
+     "off": 6435
+    },
+    {
+     "expect": "a90701802d0880c0072d0580c100070180c101",
+     "new": "c100070180c101a90701802d0880c00701d519",
+     "note": "cutscene 199A->19D5 (41 frames)",
+     "off": 6554
+    },
+    {
+     "expect": "090531e305640008e22d0f80e307650008e2a90701802d08",
+     "new": "a90701802d0880c007a98001802d0880c08009053101311a",
+     "note": "cutscene 19D8->1A31 (56 frames)",
+     "off": 6616
+    },
+    {
+     "expect": "3d0102804108804200a0fccbffc00080420134013c01802d0880c0fb00",
+     "new": "3d01028041088025a0fccbffc0008034013c01802d0880c0fb3c018000",
+     "note": "cutscene 04B5->04B5 (0 frames)",
+     "off": 1205
+    },
+    {
+     "expect": "410380fe0701b7000e80420056013fffc0008042012e07cb410580b700108000",
+     "new": "4103802556013fffc00080410580b70010800c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 082B->082B (0 frames)",
+     "off": 2091
+    },
+    {
+     "expect": "4107803d010280420011ff5800c00080420142009ffc0e00c00080420134013600fb00",
+     "new": "4107803d010280259ffc0e00c0008034013600fb0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 0A93->0A93 (0 frames)",
+     "off": 2707
+    },
+    {
+     "expect": "dcba8002807e14807f",
+     "new": "5aba8002800c0c0c0c",
+     "note": "movie 20 -> SET_NEXT_ROOM",
+     "off": 3911
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 214,
+   "text": [
+    [
+     571,
+     4
+    ],
+    [
+     762,
+     4
+    ],
+    [
+     1112,
+     4
+    ],
+    [
+     1143,
+     4
+    ],
+    [
+     1151,
+     4
+    ],
+    [
+     1575,
+     4
+    ],
+    [
+     1589,
+     4
+    ],
+    [
+     1650,
+     4
+    ],
+    [
+     1734,
+     4
+    ],
+    [
+     1816,
+     4
+    ],
+    [
+     1958,
+     5
+    ],
+    [
+     2061,
+     4
+    ],
+    [
+     2079,
+     4
+    ],
+    [
+     2675,
+     4
+    ],
+    [
+     2681,
+     4
+    ],
+    [
+     3146,
+     5
+    ],
+    [
+     3203,
+     5
+    ],
+    [
+     3212,
+     5
+    ],
+    [
+     3240,
+     5
+    ],
+    [
+     3319,
+     5
+    ],
+    [
+     3326,
+     5
+    ],
+    [
+     3333,
+     5
+    ],
+    [
+     3674,
+     5
+    ],
+    [
+     3874,
+     5
+    ],
+    [
+     4952,
+     5
+    ],
+    [
+     4961,
+     5
+    ],
+    [
+     5596,
+     5
+    ],
+    [
+     5613,
+     5
+    ],
+    [
+     5639,
+     5
+    ],
+    [
+     5729,
+     5
+    ],
+    [
+     5773,
+     5
+    ],
+    [
+     5791,
+     5
+    ],
+    [
+     5812,
+     5
+    ],
+    [
+     5825,
+     5
+    ],
+    [
+     5831,
+     5
+    ],
+    [
+     6044,
+     5
+    ],
+    [
+     6067,
+     5
+    ],
+    [
+     6175,
+     5
+    ],
+    [
+     6320,
+     5
+    ],
+    [
+     6396,
+     5
+    ],
+    [
+     6413,
+     5
+    ],
+    [
+     6472,
+     5
+    ],
+    [
+     6485,
+     5
+    ],
+    [
+     6520,
+     5
+    ],
+    [
+     6535,
+     5
+    ],
+    [
+     6579,
+     5
+    ],
+    [
+     6588,
+     5
+    ],
+    [
+     6652,
+     5
+    ],
+    [
+     6671,
+     5
+    ],
+    [
+     6687,
+     5
+    ],
+    [
+     6699,
+     5
+    ],
+    [
+     6706,
+     5
+    ]
+   ],
+   "trims": [],
+   "why": "Tested by Dakota 2026-12-20/22 (BizHawk): Doc/Harle scene cut, Kid talk -> choices -> party screen, both choice branches. Relocked 2026-12-22 with jump-first skips (timing only)"
+  },
+  "1028": {
+   "events": [
+    {
+     "expect": "2d7781",
+     "new": "0c0c0c",
+     "note": "editor: Removes 375-Frame Wait",
+     "off": 3062
+    },
+    {
+     "expect": "070825",
+     "new": "0c0c0c",
+     "note": "editor: Removes the Camera Pan",
+     "off": 3048
+    },
+    {
+     "expect": "090527",
+     "new": "0c0c0c",
+     "note": "editor: Removes Macha Animation",
+     "off": 3094
+    },
+    {
+     "expect": "2d1e80",
+     "new": "0c0c0c",
+     "note": "editor: Removes 30-Frame Wait",
+     "off": 3100
+    },
+    {
+     "expect": "a9808a80",
+     "new": "0c0c0c0c",
+     "note": "editor: Removes part of Serge's Get-out-of-Bed Animation",
+     "off": 3103
+    },
+    {
+     "expect": "c480",
+     "new": "0c0c",
+     "note": "editor: Removes part of Serge's Get-out-of-Bed Animation",
+     "off": 3107
+    },
+    {
+     "expect": "098028",
+     "new": "0c0c0c",
+     "note": "editor: Removes Serge's Sit-Up Animation",
+     "off": 3091
+    },
+    {
+     "expect": "09ff2909fe2909fd29e3042c0008e2fe56042d0f803104fc88cc042d0f80e3052d0048e2a9048780c4042d058007082633fd05ccfd33ff052d0a8033fe05ccfe2d0580090529330405cc04e3042e0008e2a9050480e3052f0008e22d0f80122200070b24a9048280c404070a24022200000040790e016e0ea9040180022200020045880e017d0e1122002d058009052612220007052a022200000040a20e01970efe530000c201c0052d3c80fe5300003efec0052d3c80fe5605022200020045c60e01bb0e112200124e04024e042c0143da0e174e0401cc0efe5364002c01c0052d2d803105aa85cc05a90582802d0f80e305300008e2070827124e04024e04a000430c0f174e0401fe0e680280ff80ff80ff803c802d4b80a9050180090828fe2b1000800904240905245909ff2a09fe2a09fd2aa2ff0a80a2fe0a80a2fd0a808600860159a9040a80c404a9058280c40598500400800250040000407b0f84aa0012ffc600ddff5f0156fffcd186418522860000008501c10f0250040100409e0f84c600ddffaa0012ff5f0156fffc4185d18622860000008501c10f025004020040c10f84c600ddff5f0156ffaa0012fffc41852286d1860000008501c10fa2ff0380a2fe0380a2fd0380fe2b106f80fe539001d4fec0056802800080008000803c802d4b8012220007052b022200000040f90f01ee0ffe56052d1e80a905018031054185cc05a9050480fe5300002c01c00502220002004520100115101122002d0580e305310008e22d0f80e304320008e2e305330008e2a9048680c4042d0580a90404802d0f80e304340008e22d0880c004fe56052d1480a9058080c405fe5300002c01c005e305350008e22d0f80090425e304360008e2e305370008e2a9040480e304380008e22d0f80c100040a81c101e305390008e2fe56053104f189cc04a9048480e3043a0048e2090525e3053b0008e2a98004802d2d80a98001802d0f8009052ce3053c0008e207802b2d0f8009052d2d0580338005cc8009052e2d3c80a905018031052083cc05a9058380c405e3053d0008e209052f360005718718807189188073801880131101171171a0188009ff2c09fe2c09fd2c5e002d805e01",
+     "new": "09042509802ba90401802d0880c004c100040a81c101c60005810080bd00dc85e90480290e012c0e050009360005718718807189188073801880400e01440e71a018801122005e0001805e010126110c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Korcha/Macha boat scene cut to what lasts: Korcha + Serge placed, Korcha's animation set swapped, Macha's money + frame (with its box), Macha gone, flags 87/89/A0",
+     "off": 3585
+    },
+    {
+     "expect": "4200c8fe06ffc000804201",
+     "new": "25c8fe06ffc000800c0c0c",
+     "note": "editor: Korcha teleports to his end spot instead of walking (only used by the boat scene)",
+     "off": 783
+    },
+    {
+     "expect": "420073005cffc000804201",
+     "new": "2573005cffc000800c0c0c",
+     "note": "editor: Serge teleports to his end spot instead of walking (only used by the boat scene)",
+     "off": 328
+    },
+    {
+     "expect": "6802800080008000806881",
+     "new": "6802800080008000801e80",
+     "note": "editor: Wake-up fade-in 360 -> 30 frames (the WAIT that covered it is removed)",
+     "off": 3051
+    },
+    {
+     "expect": "e3040a",
+     "new": "01d304",
+     "note": "cutscene 04CA->04D3 (45 frames)",
+     "off": 1226
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 220,
+   "text": [
+    [
+     900,
+     5
+    ],
+    [
+     920,
+     4
+    ],
+    [
+     942,
+     5
+    ],
+    [
+     964,
+     5
+    ],
+    [
+     992,
+     5
+    ],
+    [
+     1099,
+     5
+    ],
+    [
+     1125,
+     5
+    ],
+    [
+     1143,
+     5
+    ],
+    [
+     1152,
+     5
+    ],
+    [
+     1275,
+     5
+    ],
+    [
+     1345,
+     4
+    ],
+    [
+     1383,
+     5
+    ],
+    [
+     1392,
+     5
+    ],
+    [
+     1399,
+     5
+    ],
+    [
+     1554,
+     4
+    ],
+    [
+     1569,
+     4
+    ],
+    [
+     1648,
+     5
+    ],
+    [
+     1655,
+     4
+    ],
+    [
+     1661,
+     4
+    ],
+    [
+     1863,
+     4
+    ],
+    [
+     2059,
+     5
+    ],
+    [
+     2078,
+     5
+    ],
+    [
+     2185,
+     5
+    ],
+    [
+     2211,
+     5
+    ],
+    [
+     2218,
+     5
+    ],
+    [
+     2225,
+     5
+    ],
+    [
+     2261,
+     4
+    ],
+    [
+     2290,
+     5
+    ],
+    [
+     2297,
+     5
+    ],
+    [
+     2304,
+     4
+    ],
+    [
+     3147,
+     5
+    ],
+    [
+     4391,
+     4
+    ],
+    [
+     4521,
+     4
+    ],
+    [
+     4536,
+     4
+    ],
+    [
+     4655,
+     4
+    ],
+    [
+     5229,
+     4
+    ],
+    [
+     5326,
+     4
+    ],
+    [
+     5423,
+     4
+    ],
+    [
+     5526,
+     4
+    ],
+    [
+     5713,
+     4
+    ],
+    [
+     5772,
+     4
+    ],
+    [
+     5831,
+     4
+    ],
+    [
+     6000,
+     4
+    ],
+    [
+     6077,
+     4
+    ],
+    [
+     6154,
+     4
+    ],
+    [
+     6328,
+     4
+    ],
+    [
+     6416,
+     4
+    ],
+    [
+     6504,
+     4
+    ],
+    [
+     6832,
+     4
+    ],
+    [
+     6972,
+     4
+    ],
+    [
+     6989,
+     4
+    ],
+    [
+     7183,
+     4
+    ]
+   ],
+   "trims": [
+    [
+     24,
+     "08126d014850574e5a5850db20122026040f01344c575720585020625350595061505d20645a60015950504f205864205350575b2602013a5120645a6020624c595fdb203a204e4c59205350575b01645a60205d5452535f20595a62670175757545534c59565edb20584c644d50205950635f205f545850017575754157504c5e50205350575b20585000",
+     "3a5120645a6020624c595fdb203a204e4c59205350575b01645a60205d5452535f20595a62670175757545534c59565edb20584c644d50205950635f205f545850017575754157504c5e50205350575b20585000"
+    ]
+   ],
+   "why": "Tested 2026-12-22: wake-up scene (Dakota's edits + 30-frame fade), Korcha/Macha boat scene cut (bridge test + Dakota)"
+  },
+  "1040": {
+   "events": [
+    {
+     "expect": "2d2d80a9078080c4072d0f80e307360008",
+     "new": "2d0f80680280ff80ff80ff802d80011d07",
+     "note": "cutscene 070B->071D (60 frames), fade out",
+     "off": 1803
+    },
+    {
+     "expect": "2d1480e304370008e2bf0080bf01a9808080c4802d1480a98004802d2d80a98001802d0880c0",
+     "new": "bf0080bf01c100800080c101a98001802d0880c0806802800080008000800a802d0a80019907",
+     "note": "cutscene 0729->0799 (201 frames), fade in",
+     "off": 1833
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 224,
+   "text": [
+    [
+     445,
+     5
+    ],
+    [
+     494,
+     5
+    ],
+    [
+     503,
+     5
+    ],
+    [
+     512,
+     5
+    ],
+    [
+     532,
+     5
+    ],
+    [
+     539,
+     5
+    ],
+    [
+     698,
+     5
+    ],
+    [
+     711,
+     5
+    ],
+    [
+     718,
+     5
+    ],
+    [
+     752,
+     5
+    ],
+    [
+     759,
+     5
+    ],
+    [
+     821,
+     4
+    ],
+    [
+     830,
+     4
+    ],
+    [
+     847,
+     5
+    ],
+    [
+     866,
+     4
+    ],
+    [
+     893,
+     4
+    ],
+    [
+     1154,
+     4
+    ],
+    [
+     1170,
+     4
+    ],
+    [
+     1181,
+     4
+    ],
+    [
+     1197,
+     4
+    ],
+    [
+     1222,
+     4
+    ],
+    [
+     1233,
+     4
+    ],
+    [
+     1241,
+     5
+    ],
+    [
+     1255,
+     4
+    ],
+    [
+     1272,
+     4
+    ],
+    [
+     1283,
+     4
+    ],
+    [
+     1288,
+     5
+    ],
+    [
+     1297,
+     5
+    ],
+    [
+     1315,
+     4
+    ],
+    [
+     1320,
+     5
+    ],
+    [
+     1326,
+     4
+    ],
+    [
+     1337,
+     4
+    ],
+    [
+     1342,
+     4
+    ],
+    [
+     1347,
+     5
+    ],
+    [
+     1356,
+     5
+    ],
+    [
+     1368,
+     4
+    ],
+    [
+     1393,
+     4
+    ],
+    [
+     1406,
+     4
+    ],
+    [
+     1423,
+     4
+    ],
+    [
+     1431,
+     5
+    ],
+    [
+     1437,
+     5
+    ],
+    [
+     1449,
+     4
+    ],
+    [
+     1455,
+     4
+    ],
+    [
+     1468,
+     4
+    ],
+    [
+     1489,
+     5
+    ],
+    [
+     1500,
+     4
+    ],
+    [
+     1505,
+     5
+    ],
+    [
+     1627,
+     4
+    ],
+    [
+     1655,
+     4
+    ],
+    [
+     1683,
+     4
+    ],
+    [
+     1708,
+     4
+    ],
+    [
+     1882,
+     5
+    ],
+    [
+     1897,
+     5
+    ],
+    [
+     1906,
+     5
+    ],
+    [
+     1930,
+     5
+    ],
+    [
+     1976,
+     4
+    ],
+    [
+     2058,
+     4
+    ],
+    [
+     2072,
+     4
+    ],
+    [
+     2078,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Tested 2026-12-22 by Dakota: shrine scene cut with fade during Serge's walk-in, dock flag C2 verified set"
+  },
   "1124": {
    "events": [],
    "locked": "2026-12-17",
@@ -16,6 +1130,2875 @@
    "text": [],
    "trims": [],
    "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "1154": {
+   "events": [
+    {
+     "expect": "100204000040020004000040491e99080401800902a401511e99080400800901a4c600018001801006040100400701a60702a60703a62d4180c600028001801006040400400701a60702a60703a62d2d800706a42d1e801006040100400701a60702a60703a62d1e800709a42d1e801006040400400701a60702a60703a62d1e800708a42d28801006040300400701a60702a60703a62d28800705a52d1e801006040000400701a60702a60703a62d1e80070aa42d28801006040500400701860702860703862d28800707a42d1e800701a50702a50703a5070ba42d1e80070da4070ca42d3c80090ea41002040100400200040000402e1f0902a401311f0901a42d3c80110404c600038001800701c70702c70703c7251508cf01c00080622c810880008000800080e0960000e20707a50706a50709a50904a42dc8801002040000400904a51002040200400200040200408a1f0902a4018d1f0903a40806a62d0f801006040100400701860702860703860906c3100204030040020004000040b91f0902a401bc1f0901a41006040900400701860702860703861002040400400904a5a801c8802dc8802d5a80a80096802d96801002040100400904c510020405004002000400004002200902a40105200901a40904a50808a62d0f801006040300400701860702860703860908c31002040200400804a52d0f801006040900400701860702860703860904c3",
+     "new": "110404251508cf01c00080013e200c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Deck: after the party moves in (and var CA), skip Fargo's entrance and the pirates' parade -> the pirate running up the stairs (08 s7) -> fight 1. Keeps var 0404 and the director's teleport",
+     "off": 7728
+    },
+    {
+     "expect": "090f670904c807016c07026c07036ca8001e802d1e8002320000004019221002040800400904a50141220232000100402d221002040700400904a501412202320002004041221002040800400904a5014122",
+     "new": "0141220c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Deck: fight 3 -> room change to 267 directly (skip Fargo/pirates/fade in)",
+     "off": 8687
+    },
+    {
+     "expect": "1002040300400904a51006040b0040070186070286070386",
+     "new": "01bf200c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Deck: fight 1 -> Polly drops onto the deck (0F s4, shortened) -> fight 2",
+     "off": 8359
+    },
+    {
+     "expect": "c600068001803d0103803d02038047015d006e0018005a00e05d012d5a80c600068001803c05802d1e80411480fe2202803c800a80300080c600088002803f002afc1700f8f8e03f01",
+     "new": "470101821c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Polly s4: skip her pause/laugh/leap on the mast - straight to the fight camera and her drop onto the deck",
+     "off": 7225
+    },
+    {
+     "expect": "3f008b04cf010000e03f013f008b04cc000000e03f01120404c600038001802d5a803c048000",
+     "new": "25c70599ffc000802e013c0480120404000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Fargo s4 (only used by the cut entrance): put Fargo where he stands for fight 3 (1479,-103), face the party, var 0404 = false like the original",
+     "off": 4465
+    },
+    {
+     "expect": "090fa50906a9070fa61002040600400804a52d0f801006040900400701c60702c60703c60904c30701ab0702ab0703ab2d0a80",
+     "new": "070fa60904a42d1e800191210c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Deck: fight 2 -> Polly runs off (0F s6), Fargo in place, short pause -> fight 3",
+     "off": 8542
+    },
+    {
+     "expect": "121e04021e048000439222131e04020040c201801e041e041e042d00800175222d2d800904a6100204060040940180b5221008040100400981a415ca0004004001d022020c00000040c82299080401800902a401d02299080400800901a40904a7a8015a802d5a809404803223020c00040040f022350102350103010723020e000400400123350101350103010723350101350102a8002d802d3c801002040e00400984a40904a51002040f00400984a40904a51002041000400984a40904a5",
+     "new": "2d1e80a80114802d1480940180872215ca000400400132230c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Post-Fargo-fight on deck (entrance 5): show the scene for half a second, fade out, keep the Kid flag (var CA bit 4), story 80 -> world map",
+     "off": 8818
+    },
+    {
+     "expect": "070186",
+     "new": "015320",
+     "note": "cutscene 2047->2053 (0 frames)",
+     "off": 8263
+    },
+    {
+     "expect": "fe2200",
+     "new": "019f20",
+     "note": "cutscene 2094->209F (90 frames)",
+     "off": 8340
+    },
+    {
+     "expect": "0701cc",
+     "new": "012f21",
+     "note": "cutscene 2126->212F (0 frames)",
+     "off": 8486
+    },
+    {
+     "expect": "fe2200",
+     "new": "015621",
+     "note": "cutscene 214B->2156 (90 frames)",
+     "off": 8523
+    },
+    {
+     "expect": "a80100800701cc",
+     "new": "a801008001ef21",
+     "note": "cutscene 21E2->21EF (0 frames)",
+     "off": 8674
+    },
+    {
+     "expect": "2d5a80",
+     "new": "014c22",
+     "note": "cutscene 2249->224C (90 frames)",
+     "off": 8777
+    },
+    {
+     "expect": "2dbe80",
+     "new": "017023",
+     "note": "cutscene 236D->2370 (190 frames)",
+     "off": 9069
+    },
+    {
+     "expect": "0904a9",
+     "new": "017923",
+     "note": "cutscene 2373->2379 (0 frames)",
+     "off": 9075
+    },
+    {
+     "expect": "0904a90708a9",
+     "new": "0708a9019423",
+     "note": "cutscene 238B->2394 (75 frames)",
+     "off": 9099
+    },
+    {
+     "expect": "2d5a80330480a801b480fe22008096",
+     "new": "a801b480fe2200809680008001b223",
+     "note": "cutscene 239D->23B2 (270 frames)",
+     "off": 9117
+    },
+    {
+     "expect": "0709a8",
+     "new": "01f123",
+     "note": "cutscene 23D9->23F1 (30 frames)",
+     "off": 9177
+    },
+    {
+     "expect": "34003f00500658fd0000e03f013f005006bcfe0000e03f012e0100",
+     "new": "3400265006bcfe0000e00c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 15A7->15A7 (0 frames)",
+     "off": 5543
+    },
+    {
+     "expect": "34003f00ec0401020000e03f013f00ec0441010000e03f012e0100",
+     "new": "340026ec0441010000e00c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 15EF->15EF (0 frames)",
+     "off": 5615
+    },
+    {
+     "expect": "2d5a8030168347013f00570454020000e03f012e0100",
+     "new": "470126570454020000e00c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 160A->160A (0 frames)",
+     "off": 5642
+    },
+    {
+     "expect": "34003f00400630020000e03f012e0100",
+     "new": "340026400630020000e00c0c0c0c0c00",
+     "note": "cutscene 1725->1725 (0 frames)",
+     "off": 5925
+    },
+    {
+     "expect": "47013f00400658020000e03f012e0100",
+     "new": "470126400658020000e00c0c0c0c0c00",
+     "note": "cutscene 1735->1735 (0 frames)",
+     "off": 5941
+    },
+    {
+     "expect": "34003f00980442fc0000e03f012e0100",
+     "new": "340026980442fc0000e00c0c0c0c0c00",
+     "note": "cutscene 185B->185B (0 frames)",
+     "off": 6235
+    },
+    {
+     "expect": "34003f00980442fc0000e03f012e01c600008001802d5a80c600ff80018000",
+     "new": "340026980442fc0000e00c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 1899->1899 (0 frames)",
+     "off": 6297
+    },
+    {
+     "expect": "4105803f009e06cefb6101e03f01340100",
+     "new": "410580269e06cefb6101e034010c0c0c00",
+     "note": "cutscene 18E0->18E0 (0 frames)",
+     "off": 6368
+    },
+    {
+     "expect": "34003f00610396010000e03f013f008003ed000000e03f012e0100",
+     "new": "3400268003ed000000e00c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 1984->1984 (0 frames)",
+     "off": 6532
+    },
+    {
+     "expect": "2d698047013f00160314020000e03f012e0100",
+     "new": "470126160314020000e00c0c0c0c0c0c0c0c00",
+     "note": "cutscene 199F->199F (0 frames)",
+     "off": 6559
+    },
+    {
+     "expect": "34003f00350276010000e03f012e0100",
+     "new": "340026350276010000e00c0c0c0c0c00",
+     "note": "cutscene 1A2B->1A2B (0 frames)",
+     "off": 6699
+    },
+    {
+     "expect": "34003f00f7029afd0000e03f012e0100",
+     "new": "340026f7029afd0000e00c0c0c0c0c00",
+     "note": "cutscene 1A68->1A68 (0 frames)",
+     "off": 6760
+    },
+    {
+     "expect": "34003f007b02dbff0000e03f012e0100",
+     "new": "3400267b02dbff0000e00c0c0c0c0c00",
+     "note": "cutscene 1ADA->1ADA (0 frames)",
+     "off": 6874
+    },
+    {
+     "expect": "34003f00a406e4fd0000e03f012e0100",
+     "new": "340026a406e4fd0000e00c0c0c0c0c00",
+     "note": "cutscene 1B4F->1B4F (0 frames)",
+     "off": 6991
+    },
+    {
+     "expect": "34003f00a601fcfe0000e03f012e0100",
+     "new": "340026a601fcfe0000e00c0c0c0c0c00",
+     "note": "cutscene 1BBC->1BBC (0 frames)",
+     "off": 7100
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 262,
+   "text": [
+    [
+     1596,
+     4
+    ],
+    [
+     2444,
+     4
+    ],
+    [
+     2933,
+     4
+    ],
+    [
+     2949,
+     4
+    ],
+    [
+     2965,
+     4
+    ],
+    [
+     2981,
+     4
+    ],
+    [
+     2997,
+     4
+    ],
+    [
+     3013,
+     4
+    ],
+    [
+     3029,
+     4
+    ],
+    [
+     3045,
+     4
+    ],
+    [
+     3061,
+     4
+    ],
+    [
+     3077,
+     4
+    ],
+    [
+     3093,
+     4
+    ],
+    [
+     3109,
+     4
+    ],
+    [
+     3125,
+     4
+    ],
+    [
+     3141,
+     4
+    ],
+    [
+     3157,
+     4
+    ],
+    [
+     3173,
+     4
+    ],
+    [
+     3189,
+     4
+    ],
+    [
+     3205,
+     4
+    ],
+    [
+     3213,
+     4
+    ],
+    [
+     3237,
+     4
+    ],
+    [
+     3245,
+     4
+    ],
+    [
+     3269,
+     4
+    ],
+    [
+     3277,
+     4
+    ],
+    [
+     3304,
+     4
+    ],
+    [
+     3320,
+     4
+    ],
+    [
+     3336,
+     4
+    ],
+    [
+     3352,
+     4
+    ],
+    [
+     3368,
+     4
+    ],
+    [
+     3384,
+     4
+    ],
+    [
+     3400,
+     4
+    ],
+    [
+     3416,
+     4
+    ],
+    [
+     3432,
+     4
+    ],
+    [
+     3448,
+     4
+    ],
+    [
+     3464,
+     4
+    ],
+    [
+     3480,
+     4
+    ],
+    [
+     3496,
+     4
+    ],
+    [
+     3512,
+     4
+    ],
+    [
+     3528,
+     4
+    ],
+    [
+     3544,
+     4
+    ],
+    [
+     3560,
+     4
+    ],
+    [
+     3604,
+     4
+    ],
+    [
+     3620,
+     4
+    ],
+    [
+     3636,
+     4
+    ],
+    [
+     3652,
+     4
+    ],
+    [
+     3668,
+     4
+    ],
+    [
+     3684,
+     4
+    ],
+    [
+     3692,
+     4
+    ],
+    [
+     3805,
+     4
+    ],
+    [
+     3827,
+     4
+    ],
+    [
+     3846,
+     4
+    ],
+    [
+     3862,
+     4
+    ],
+    [
+     3878,
+     4
+    ],
+    [
+     3894,
+     4
+    ],
+    [
+     3910,
+     4
+    ],
+    [
+     3926,
+     4
+    ],
+    [
+     3942,
+     4
+    ],
+    [
+     3958,
+     4
+    ],
+    [
+     3974,
+     4
+    ],
+    [
+     3990,
+     4
+    ],
+    [
+     4006,
+     4
+    ],
+    [
+     4022,
+     4
+    ],
+    [
+     4038,
+     4
+    ],
+    [
+     4054,
+     4
+    ],
+    [
+     4070,
+     4
+    ],
+    [
+     4086,
+     4
+    ],
+    [
+     4168,
+     4
+    ],
+    [
+     4184,
+     4
+    ],
+    [
+     4200,
+     4
+    ],
+    [
+     4216,
+     4
+    ],
+    [
+     4233,
+     4
+    ],
+    [
+     4241,
+     4
+    ],
+    [
+     4434,
+     4
+    ],
+    [
+     4448,
+     4
+    ],
+    [
+     4458,
+     4
+    ],
+    [
+     4514,
+     4
+    ],
+    [
+     4567,
+     4
+    ],
+    [
+     4580,
+     4
+    ],
+    [
+     4599,
+     4
+    ],
+    [
+     4618,
+     4
+    ],
+    [
+     4632,
+     4
+    ],
+    [
+     4640,
+     4
+    ],
+    [
+     4697,
+     4
+    ],
+    [
+     4721,
+     4
+    ],
+    [
+     4732,
+     4
+    ],
+    [
+     4759,
+     4
+    ],
+    [
+     4775,
+     4
+    ],
+    [
+     4786,
+     4
+    ],
+    [
+     4828,
+     4
+    ],
+    [
+     4843,
+     4
+    ],
+    [
+     4862,
+     4
+    ],
+    [
+     4903,
+     4
+    ],
+    [
+     4927,
+     4
+    ],
+    [
+     4999,
+     4
+    ],
+    [
+     5054,
+     4
+    ],
+    [
+     5070,
+     4
+    ],
+    [
+     5091,
+     4
+    ],
+    [
+     5122,
+     4
+    ],
+    [
+     5130,
+     4
+    ],
+    [
+     5137,
+     4
+    ],
+    [
+     5156,
+     4
+    ],
+    [
+     5175,
+     4
+    ],
+    [
+     5198,
+     4
+    ],
+    [
+     5239,
+     4
+    ],
+    [
+     5247,
+     4
+    ],
+    [
+     5264,
+     4
+    ],
+    [
+     5275,
+     4
+    ],
+    [
+     5283,
+     4
+    ],
+    [
+     5291,
+     4
+    ],
+    [
+     5298,
+     4
+    ],
+    [
+     5307,
+     4
+    ],
+    [
+     5348,
+     4
+    ],
+    [
+     5382,
+     4
+    ],
+    [
+     5394,
+     4
+    ],
+    [
+     5527,
+     4
+    ],
+    [
+     5535,
+     4
+    ],
+    [
+     5694,
+     4
+    ],
+    [
+     5708,
+     4
+    ],
+    [
+     5724,
+     4
+    ],
+    [
+     5852,
+     4
+    ],
+    [
+     5873,
+     4
+    ],
+    [
+     5879,
+     4
+    ],
+    [
+     5893,
+     4
+    ],
+    [
+     5909,
+     4
+    ],
+    [
+     5918,
+     4
+    ],
+    [
+     6204,
+     4
+    ],
+    [
+     6215,
+     4
+    ],
+    [
+     6228,
+     4
+    ],
+    [
+     6275,
+     4
+    ],
+    [
+     6498,
+     4
+    ],
+    [
+     6514,
+     4
+    ],
+    [
+     6610,
+     4
+    ],
+    [
+     7418,
+     4
+    ],
+    [
+     7486,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
+  },
+  "1157": {
+   "events": [
+    {
+     "expect": "c600028000802d1e80",
+     "new": "c60002800080011307",
+     "note": "cutscene 0705->0713 (30 frames)",
+     "off": 1797
+    },
+    {
+     "expect": "c600028000802d1e80",
+     "new": "c60002800080013b07",
+     "note": "cutscene 072D->073B (30 frames)",
+     "off": 1837
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 263,
+   "text": [
+    [
+     1219,
+     4
+    ],
+    [
+     1227,
+     4
+    ],
+    [
+     1594,
+     4
+    ],
+    [
+     1602,
+     4
+    ],
+    [
+     1610,
+     4
+    ],
+    [
+     1624,
+     4
+    ],
+    [
+     1806,
+     4
+    ],
+    [
+     1846,
+     4
+    ],
+    [
+     1985,
+     4
+    ],
+    [
+     2000,
+     4
+    ],
+    [
+     2119,
+     4
+    ],
+    [
+     2693,
+     4
+    ],
+    [
+     2790,
+     4
+    ],
+    [
+     2887,
+     4
+    ],
+    [
+     2990,
+     4
+    ],
+    [
+     3177,
+     4
+    ],
+    [
+     3236,
+     4
+    ],
+    [
+     3295,
+     4
+    ],
+    [
+     3464,
+     4
+    ],
+    [
+     3541,
+     4
+    ],
+    [
+     3618,
+     4
+    ],
+    [
+     3792,
+     4
+    ],
+    [
+     3880,
+     4
+    ],
+    [
+     3968,
+     4
+    ],
+    [
+     4296,
+     4
+    ],
+    [
+     4436,
+     4
+    ],
+    [
+     4453,
+     4
+    ],
+    [
+     4647,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
+  },
+  "1160": {
+   "events": [
+    {
+     "expect": "c600028000802d1e80",
+     "new": "c60002800080013704",
+     "note": "cutscene 0429->0437 (30 frames)",
+     "off": 1065
+    },
+    {
+     "expect": "c600028000802d1e80",
+     "new": "c60002800080018504",
+     "note": "cutscene 0477->0485 (30 frames)",
+     "off": 1143
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 264,
+   "text": [
+    [
+     209,
+     4
+    ],
+    [
+     216,
+     4
+    ],
+    [
+     232,
+     4
+    ],
+    [
+     239,
+     4
+    ],
+    [
+     255,
+     4
+    ],
+    [
+     262,
+     4
+    ],
+    [
+     278,
+     4
+    ],
+    [
+     285,
+     4
+    ],
+    [
+     301,
+     4
+    ],
+    [
+     308,
+     4
+    ],
+    [
+     324,
+     4
+    ],
+    [
+     331,
+     4
+    ],
+    [
+     347,
+     4
+    ],
+    [
+     354,
+     4
+    ],
+    [
+     370,
+     4
+    ],
+    [
+     377,
+     4
+    ],
+    [
+     393,
+     4
+    ],
+    [
+     400,
+     4
+    ],
+    [
+     416,
+     4
+    ],
+    [
+     423,
+     4
+    ],
+    [
+     439,
+     4
+    ],
+    [
+     446,
+     4
+    ],
+    [
+     462,
+     4
+    ],
+    [
+     469,
+     4
+    ],
+    [
+     485,
+     4
+    ],
+    [
+     492,
+     4
+    ],
+    [
+     508,
+     4
+    ],
+    [
+     515,
+     4
+    ],
+    [
+     531,
+     4
+    ],
+    [
+     538,
+     4
+    ],
+    [
+     554,
+     4
+    ],
+    [
+     561,
+     4
+    ],
+    [
+     577,
+     4
+    ],
+    [
+     584,
+     4
+    ],
+    [
+     600,
+     4
+    ],
+    [
+     608,
+     4
+    ],
+    [
+     1074,
+     4
+    ],
+    [
+     1152,
+     4
+    ],
+    [
+     2163,
+     4
+    ],
+    [
+     2171,
+     4
+    ],
+    [
+     2179,
+     4
+    ],
+    [
+     2189,
+     4
+    ],
+    [
+     2232,
+     4
+    ],
+    [
+     2262,
+     4
+    ],
+    [
+     2277,
+     4
+    ],
+    [
+     2290,
+     4
+    ],
+    [
+     2298,
+     4
+    ],
+    [
+     2446,
+     4
+    ],
+    [
+     2518,
+     4
+    ],
+    [
+     2966,
+     4
+    ],
+    [
+     2981,
+     4
+    ],
+    [
+     3100,
+     4
+    ],
+    [
+     3674,
+     4
+    ],
+    [
+     3771,
+     4
+    ],
+    [
+     3868,
+     4
+    ],
+    [
+     3971,
+     4
+    ],
+    [
+     4158,
+     4
+    ],
+    [
+     4217,
+     4
+    ],
+    [
+     4276,
+     4
+    ],
+    [
+     4445,
+     4
+    ],
+    [
+     4522,
+     4
+    ],
+    [
+     4599,
+     4
+    ],
+    [
+     4773,
+     4
+    ],
+    [
+     4861,
+     4
+    ],
+    [
+     4949,
+     4
+    ],
+    [
+     5277,
+     4
+    ],
+    [
+     5417,
+     4
+    ],
+    [
+     5434,
+     4
+    ],
+    [
+     5628,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
+  },
+  "1166": {
+   "events": [],
+   "locked": "2026-12-22",
+   "map": 266,
+   "text": [
+    [
+     1758,
+     4
+    ],
+    [
+     1847,
+     4
+    ],
+    [
+     1858,
+     4
+    ],
+    [
+     1867,
+     4
+    ],
+    [
+     1873,
+     4
+    ],
+    [
+     1964,
+     4
+    ],
+    [
+     1989,
+     4
+    ],
+    [
+     2006,
+     4
+    ],
+    [
+     2022,
+     4
+    ],
+    [
+     2041,
+     4
+    ],
+    [
+     2054,
+     4
+    ],
+    [
+     2941,
+     4
+    ],
+    [
+     2956,
+     4
+    ],
+    [
+     3075,
+     4
+    ],
+    [
+     3649,
+     4
+    ],
+    [
+     3746,
+     4
+    ],
+    [
+     3843,
+     4
+    ],
+    [
+     3946,
+     4
+    ],
+    [
+     4133,
+     4
+    ],
+    [
+     4192,
+     4
+    ],
+    [
+     4251,
+     4
+    ],
+    [
+     4420,
+     4
+    ],
+    [
+     4497,
+     4
+    ],
+    [
+     4574,
+     4
+    ],
+    [
+     4748,
+     4
+    ],
+    [
+     4836,
+     4
+    ],
+    [
+     4924,
+     4
+    ],
+    [
+     5252,
+     4
+    ],
+    [
+     5392,
+     4
+    ],
+    [
+     5409,
+     4
+    ],
+    [
+     5603,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
+  },
+  "1169": {
+   "events": [
+    {
+     "expect": "2cbe990404008099060401809908040280100004000040020404000040c0040780c60702c70903c801e504020604000040d4040780c60701c70903c801e504020804000040e5040780c60701c70902c82d96807e0a807f0980c62d5a806802800080008000803c802d3c801000040100400980a4100004020040020c0000004026051002040604000703850902a40140051002040404000206040000403a05070385013d050702850901a40708a4a80196802d96806c4880b2005a10810280",
+     "new": "6c4880b2000164050c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Below deck, 1st visit: story -> 72 and go straight into the 2nd visit's sequence (0564) - skips the first wake-up, the night-watch room (map 272) and a room reload",
+     "off": 1173
+    },
+    {
+     "expect": "1000040500400702a40703a40901a410000406004002040400004051061002040804000903c401760602060400004065061002040804000903c401760602080400004076061002040604000902c4",
+     "new": "0176060c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Below deck: after the skeleton fight straight to music, regroup, story 76, var C4, controls",
+     "off": 1576
+    },
+    {
+     "expect": "2d9680",
+     "new": "2d3c80",
+     "note": "editor: Below deck: wait 60 (was 150, auto cut to 0) so the room fades in before the skeleton bursts in",
+     "off": 1476
+    },
+    {
+     "expect": "7e0a807f",
+     "new": "0c0c0c0c",
+     "note": "movie 10 removed",
+     "off": 1256
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 267,
+   "text": [
+    [
+     841,
+     4
+    ],
+    [
+     849,
+     4
+    ],
+    [
+     868,
+     4
+    ],
+    [
+     876,
+     4
+    ],
+    [
+     907,
+     4
+    ],
+    [
+     915,
+     4
+    ],
+    [
+     974,
+     4
+    ],
+    [
+     990,
+     4
+    ],
+    [
+     998,
+     4
+    ],
+    [
+     2005,
+     4
+    ],
+    [
+     2020,
+     4
+    ],
+    [
+     2139,
+     4
+    ],
+    [
+     2713,
+     4
+    ],
+    [
+     2810,
+     4
+    ],
+    [
+     2907,
+     4
+    ],
+    [
+     3010,
+     4
+    ],
+    [
+     3197,
+     4
+    ],
+    [
+     3256,
+     4
+    ],
+    [
+     3315,
+     4
+    ],
+    [
+     3484,
+     4
+    ],
+    [
+     3561,
+     4
+    ],
+    [
+     3638,
+     4
+    ],
+    [
+     3812,
+     4
+    ],
+    [
+     3900,
+     4
+    ],
+    [
+     3988,
+     4
+    ],
+    [
+     4316,
+     4
+    ],
+    [
+     4456,
+     4
+    ],
+    [
+     4473,
+     4
+    ],
+    [
+     4667,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
+  },
+  "1175": {
+   "events": [
+    {
+     "expect": "2cbe680080ff80ff80ff8000805d0090ff5c000000e05d012df0805d0090ff80ff6801e05d012df080117c042df080070b2511800407062407012407022409032498040400801000040000400204040000400a0e0902a5010d0e0901a5100004010040020404020040210e0902a501240e0903a52d5a801000040200400204040000403b0e0902a5013e0e0901a5100004030040020404020040520e0902a501550e0903a52d1e801000040400400204040000406c0e0901a5017d0e0204040100407a0e0902a5017d0e0903a52d1e803101008c3102008c3103008ca8017880fe220080788000802d7880",
+     "new": "2cbe680080ff80ff80ff800080019b0e0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Fog (entrance 1, var C8 != 1): no ghost-ship approach scene - screen stays black, straight to SET_NEXT_ROOM(262,3) at 0E9B",
+     "off": 3504
+    },
+    {
+     "expect": "a8002c812d5981",
+     "new": "a8002c8101650f",
+     "note": "cutscene 0F5E->0F65 (345 frames)",
+     "off": 3934
+    },
+    {
+     "expect": "2d7880a8019680",
+     "new": "a801968001970f",
+     "note": "cutscene 0F8D->0F97 (270 frames)",
+     "off": 3981
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 269,
+   "text": [
+    [
+     747,
+     4
+    ],
+    [
+     755,
+     4
+    ],
+    [
+     785,
+     4
+    ],
+    [
+     793,
+     4
+    ],
+    [
+     851,
+     4
+    ],
+    [
+     859,
+     4
+    ],
+    [
+     875,
+     4
+    ],
+    [
+     883,
+     4
+    ],
+    [
+     931,
+     4
+    ],
+    [
+     939,
+     4
+    ],
+    [
+     955,
+     4
+    ],
+    [
+     963,
+     4
+    ],
+    [
+     1082,
+     4
+    ],
+    [
+     1157,
+     4
+    ],
+    [
+     4130,
+     4
+    ],
+    [
+     4145,
+     4
+    ],
+    [
+     4264,
+     4
+    ],
+    [
+     4838,
+     4
+    ],
+    [
+     4935,
+     4
+    ],
+    [
+     5032,
+     4
+    ],
+    [
+     5135,
+     4
+    ],
+    [
+     5322,
+     4
+    ],
+    [
+     5381,
+     4
+    ],
+    [
+     5440,
+     4
+    ],
+    [
+     5609,
+     4
+    ],
+    [
+     5686,
+     4
+    ],
+    [
+     5763,
+     4
+    ],
+    [
+     5937,
+     4
+    ],
+    [
+     6025,
+     4
+    ],
+    [
+     6113,
+     4
+    ],
+    [
+     6441,
+     4
+    ],
+    [
+     6581,
+     4
+    ],
+    [
+     6598,
+     4
+    ],
+    [
+     6792,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
+  },
+  "1178": {
+   "events": [
+    {
+     "expect": "fe1d0a8000802d1480",
+     "new": "fe1d0a80008001ae04",
+     "note": "cutscene 04A5->04AE (20 frames)",
+     "off": 1189
+    },
+    {
+     "expect": "8809802dc281a8010080",
+     "new": "880980a801008001c304",
+     "note": "cutscene 04B9->04C3 (450 frames)",
+     "off": 1209
+    },
+    {
+     "expect": "a8001e802d1e80",
+     "new": "a8001e8001f704",
+     "note": "cutscene 04F0->04F7 (30 frames)",
+     "off": 1264
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 270,
+   "text": [
+    [
+     954,
+     4
+    ],
+    [
+     962,
+     4
+    ],
+    [
+     1009,
+     4
+    ],
+    [
+     1022,
+     4
+    ],
+    [
+     1030,
+     4
+    ],
+    [
+     1084,
+     4
+    ],
+    [
+     1092,
+     4
+    ],
+    [
+     1147,
+     4
+    ],
+    [
+     1164,
+     4
+    ],
+    [
+     1755,
+     4
+    ],
+    [
+     1770,
+     4
+    ],
+    [
+     1889,
+     4
+    ],
+    [
+     2463,
+     4
+    ],
+    [
+     2560,
+     4
+    ],
+    [
+     2657,
+     4
+    ],
+    [
+     2760,
+     4
+    ],
+    [
+     2947,
+     4
+    ],
+    [
+     3006,
+     4
+    ],
+    [
+     3065,
+     4
+    ],
+    [
+     3234,
+     4
+    ],
+    [
+     3311,
+     4
+    ],
+    [
+     3388,
+     4
+    ],
+    [
+     3562,
+     4
+    ],
+    [
+     3650,
+     4
+    ],
+    [
+     3738,
+     4
+    ],
+    [
+     4066,
+     4
+    ],
+    [
+     4206,
+     4
+    ],
+    [
+     4223,
+     4
+    ],
+    [
+     4417,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
+  },
+  "1181": {
+   "events": [
+    {
+     "expect": "1200040906a40901a50902a50903a52d0880b201008084baf9e5fd50fa67fec1fa62fefc0086bc861e8700000085b2002d2d801100040906a41000040200400980a45f80940480870a980204048098040400800780a72d1e800204040000404b0a0202040100403f0a0703aa01420a0702a92d1e800784ab01840a0204040100406d0a020204000040610a0703aa01640a0701a92d1e800784ab01840a0202040000407b0a0702aa017e0a0701a92d1e800784ab01c30a98040400800780a72d1e80020404000040a60a0702a92d1e800703aa01c30a020404010040ba0a0701a92d1e800703aa01c30a0701a92d1e800702aa1000040200400906c426d2f858fe7cfce0622c810080008000800080e0320000e2940480f20a1000040300400984a41000040300400906c4",
+     "new": "1000040200400980a45f8001fb0a0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Fargo walk-up (story 76): straight to Serge's 'Aye-aye, Cap'n!' choice, then the fight - Fargo's lines, party line-up and reactions skipped",
+     "off": 2512
+    },
+    {
+     "expect": "a8010080a800b4",
+     "new": "a800b480013209",
+     "note": "cutscene 0927->0932 (180 frames)",
+     "off": 2343
+    },
+    {
+     "expect": "2d5a80c100840481c101",
+     "new": "c100840481c101019909",
+     "note": "cutscene 098F->0999 (90 frames)",
+     "off": 2447
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01a809",
+     "note": "cutscene 09A5->09A8 (30 frames)",
+     "off": 2469
+    },
+    {
+     "expect": "2d5a80",
+     "new": "01c209",
+     "note": "cutscene 09BF->09C2 (90 frames)",
+     "off": 2495
+    },
+    {
+     "expect": "2d2d80",
+     "new": "01940b",
+     "note": "cutscene 0B79->0B94 (45 frames)",
+     "off": 2937
+    },
+    {
+     "expect": "fe2200",
+     "new": "01c00b",
+     "note": "cutscene 0B98->0BC0 (45 frames)",
+     "off": 2968
+    },
+    {
+     "expect": "fe2200805a805a802d2d80",
+     "new": "fe2200805a805a8001000c",
+     "note": "cutscene 0BC4->0C00 (135 frames)",
+     "off": 3012
+    },
+    {
+     "expect": "2d5a80",
+     "new": "01160c",
+     "note": "cutscene 0C0B->0C16 (90 frames)",
+     "off": 3083
+    },
+    {
+     "expect": "fe1db48000802db480",
+     "new": "fe1db480008001460c",
+     "note": "cutscene 0C3D->0C46 (180 frames)",
+     "off": 3133
+    },
+    {
+     "expect": "a801c880fe220080b48000802dc880",
+     "new": "a801c880fe220080b480008001610c",
+     "note": "cutscene 0C52->0C61 (200 frames)",
+     "off": 3154
+    },
+    {
+     "expect": "a8010080a800b4",
+     "new": "a800b48001940c",
+     "note": "cutscene 0C86->0C94 (285 frames)",
+     "off": 3206
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01d30c",
+     "note": "cutscene 0CD0->0CD3 (30 frames)",
+     "off": 3280
+    },
+    {
+     "expect": "a801c880fe2200",
+     "new": "a801c88001130d",
+     "note": "cutscene 0D04->0D13 (200 frames)",
+     "off": 3332
+    },
+    {
+     "expect": "7e15807f",
+     "new": "0c0c0c0c",
+     "note": "movie 21 removed",
+     "off": 2964
+    },
+    {
+     "expect": "7e16807f",
+     "new": "0c0c0c0c",
+     "note": "movie 22 removed",
+     "off": 3008
+    },
+    {
+     "expect": "d4178008807f",
+     "new": "0c0c0c0c0c0c",
+     "note": "movie 23 removed",
+     "off": 3094
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 271,
+   "text": [
+    [
+     869,
+     4
+    ],
+    [
+     959,
+     4
+    ],
+    [
+     978,
+     4
+    ],
+    [
+     997,
+     4
+    ],
+    [
+     1016,
+     4
+    ],
+    [
+     1060,
+     4
+    ],
+    [
+     1076,
+     4
+    ],
+    [
+     1092,
+     4
+    ],
+    [
+     1108,
+     4
+    ],
+    [
+     1132,
+     4
+    ],
+    [
+     1239,
+     4
+    ],
+    [
+     1302,
+     4
+    ],
+    [
+     1325,
+     4
+    ],
+    [
+     1355,
+     4
+    ],
+    [
+     1390,
+     4
+    ],
+    [
+     1398,
+     4
+    ],
+    [
+     1420,
+     4
+    ],
+    [
+     1428,
+     4
+    ],
+    [
+     1450,
+     4
+    ],
+    [
+     1458,
+     4
+    ],
+    [
+     1504,
+     4
+    ],
+    [
+     1730,
+     4
+    ],
+    [
+     1738,
+     4
+    ],
+    [
+     1757,
+     4
+    ],
+    [
+     1779,
+     4
+    ],
+    [
+     1787,
+     4
+    ],
+    [
+     1878,
+     4
+    ],
+    [
+     1904,
+     4
+    ],
+    [
+     1922,
+     4
+    ],
+    [
+     1941,
+     4
+    ],
+    [
+     1959,
+     4
+    ],
+    [
+     1975,
+     4
+    ],
+    [
+     2008,
+     4
+    ],
+    [
+     2027,
+     4
+    ],
+    [
+     2049,
+     4
+    ],
+    [
+     2100,
+     4
+    ],
+    [
+     2111,
+     4
+    ],
+    [
+     2130,
+     4
+    ],
+    [
+     2141,
+     4
+    ],
+    [
+     2160,
+     4
+    ],
+    [
+     2181,
+     4
+    ],
+    [
+     2211,
+     4
+    ],
+    [
+     2235,
+     4
+    ],
+    [
+     2249,
+     4
+    ],
+    [
+     2288,
+     4
+    ],
+    [
+     2951,
+     4
+    ],
+    [
+     2976,
+     4
+    ],
+    [
+     2995,
+     4
+    ],
+    [
+     3034,
+     4
+    ],
+    [
+     3053,
+     4
+    ],
+    [
+     3612,
+     4
+    ],
+    [
+     3627,
+     4
+    ],
+    [
+     3746,
+     4
+    ],
+    [
+     4320,
+     4
+    ],
+    [
+     4417,
+     4
+    ],
+    [
+     4514,
+     4
+    ],
+    [
+     4617,
+     4
+    ],
+    [
+     4804,
+     4
+    ],
+    [
+     4863,
+     4
+    ],
+    [
+     4922,
+     4
+    ],
+    [
+     5091,
+     4
+    ],
+    [
+     5168,
+     4
+    ],
+    [
+     5245,
+     4
+    ],
+    [
+     5419,
+     4
+    ],
+    [
+     5507,
+     4
+    ],
+    [
+     5595,
+     4
+    ],
+    [
+     5923,
+     4
+    ],
+    [
+     6063,
+     4
+    ],
+    [
+     6080,
+     4
+    ],
+    [
+     6274,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
+  },
+  "1184": {
+   "events": [
+    {
+     "expect": "2cbe090aa71002040900409e1180e01800000804a52d0f80330104330204330304330a04330e042d1e80170a04e2080aa8090ea8020a04040043dd1a01d21a0710c50711c60712c70713c7330a10330e11330c12330d13090aa9170a04860086010780b12d0f800701b10702b10703b12d3c80a8013c805a108106803b",
+     "new": "2ca80114802d1480860086015a0f8101803b0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: After the ghost fight (entrance 6): skip Fargo's 'Arg! You call yerselves...' / 'OFF ME!!!' / knocking the ghosts away and the crew's lines - short fade, regroup, straight to Fargo's scene (271/1)",
+     "off": 6814
+    },
+    {
+     "expect": "0981a4",
+     "new": "012f1a",
+     "note": "cutscene 1A29->1A2F (0 frames)",
+     "off": 6697
+    },
+    {
+     "expect": "090aa6",
+     "new": "01951a",
+     "note": "cutscene 1A8C->1A95 (60 frames)",
+     "off": 6796
+    },
+    {
+     "expect": "2d1e80",
+     "new": "019c1b",
+     "note": "cutscene 1B99->1B9C (30 frames)",
+     "off": 7065
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01a51b",
+     "note": "cutscene 1BA2->1BA5 (30 frames)",
+     "off": 7074
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01ab1b",
+     "note": "cutscene 1BA8->1BAB (30 frames)",
+     "off": 7080
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01c71b",
+     "note": "cutscene 1BC4->1BC7 (30 frames)",
+     "off": 7108
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01d01b",
+     "note": "cutscene 1BCD->1BD0 (30 frames)",
+     "off": 7117
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01d61b",
+     "note": "cutscene 1BD3->1BD6 (30 frames)",
+     "off": 7123
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01ea1b",
+     "note": "cutscene 1BE7->1BEA (30 frames)",
+     "off": 7143
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01f31b",
+     "note": "cutscene 1BF0->1BF3 (30 frames)",
+     "off": 7152
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01f91b",
+     "note": "cutscene 1BF6->1BF9 (30 frames)",
+     "off": 7158
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01151c",
+     "note": "cutscene 1C12->1C15 (30 frames)",
+     "off": 7186
+    },
+    {
+     "expect": "2d1e80",
+     "new": "011b1c",
+     "note": "cutscene 1C18->1C1B (30 frames)",
+     "off": 7192
+    },
+    {
+     "expect": "2d1e80",
+     "new": "012f1c",
+     "note": "cutscene 1C2C->1C2F (30 frames)",
+     "off": 7212
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01351c",
+     "note": "cutscene 1C32->1C35 (30 frames)",
+     "off": 7218
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01411c",
+     "note": "cutscene 1C3E->1C41 (30 frames)",
+     "off": 7230
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01471c",
+     "note": "cutscene 1C44->1C47 (30 frames)",
+     "off": 7236
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 272,
+   "text": [
+    [
+     564,
+     4
+    ],
+    [
+     569,
+     4
+    ],
+    [
+     1343,
+     4
+    ],
+    [
+     1348,
+     4
+    ],
+    [
+     2122,
+     4
+    ],
+    [
+     2127,
+     4
+    ],
+    [
+     2741,
+     4
+    ],
+    [
+     2874,
+     4
+    ],
+    [
+     2915,
+     4
+    ],
+    [
+     3040,
+     4
+    ],
+    [
+     3056,
+     4
+    ],
+    [
+     3077,
+     4
+    ],
+    [
+     3229,
+     4
+    ],
+    [
+     3522,
+     4
+    ],
+    [
+     3740,
+     4
+    ],
+    [
+     3746,
+     4
+    ],
+    [
+     3752,
+     4
+    ],
+    [
+     3758,
+     4
+    ],
+    [
+     4850,
+     4
+    ],
+    [
+     4867,
+     4
+    ],
+    [
+     6683,
+     4
+    ],
+    [
+     7267,
+     4
+    ],
+    [
+     7291,
+     4
+    ],
+    [
+     7444,
+     4
+    ],
+    [
+     7459,
+     4
+    ],
+    [
+     7578,
+     4
+    ],
+    [
+     8152,
+     4
+    ],
+    [
+     8249,
+     4
+    ],
+    [
+     8346,
+     4
+    ],
+    [
+     8449,
+     4
+    ],
+    [
+     8636,
+     4
+    ],
+    [
+     8695,
+     4
+    ],
+    [
+     8754,
+     4
+    ],
+    [
+     8923,
+     4
+    ],
+    [
+     9000,
+     4
+    ],
+    [
+     9077,
+     4
+    ],
+    [
+     9251,
+     4
+    ],
+    [
+     9339,
+     4
+    ],
+    [
+     9427,
+     4
+    ],
+    [
+     9755,
+     4
+    ],
+    [
+     9895,
+     4
+    ],
+    [
+     9912,
+     4
+    ],
+    [
+     10106,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
+  },
+  "1289": {
+   "events": [
+    {
+     "expect": "e02400002cbee298000400800701a40702a40703a42d0f80881180fe1d5a807f800804642d28800705a42d2d800906840901c30902c30903c30904c30905c30906c31002040000400904850906a51002040100400904c50905a51002040200400904c5",
+     "new": "2cbe881180fe1d5a807f800704a40705a40906a401060a0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Devas (first time): no 'That's far enough!!!' box or party/Deva reactions - their music starts, the three walk in, then the fight",
+     "off": 2467
+    },
+    {
+     "expect": "0706c80705c80901c30902",
+     "new": "3c01802d0880c0fb013e0a",
+     "note": "cutscene 0A2F->0A3E (0 frames)",
+     "off": 2607
+    },
+    {
+     "expect": "2d0f80",
+     "new": "01f60a",
+     "note": "cutscene 0AE3->0AF6 (30 frames)",
+     "off": 2787
+    },
+    {
+     "expect": "2d1e80",
+     "new": "012f0b",
+     "note": "cutscene 0B2C->0B2F (30 frames)",
+     "off": 2860
+    },
+    {
+     "expect": "fe1d50800080a8015a802d5a8088ff80",
+     "new": "fe1d50800080a8015a8088ff8001250c",
+     "note": "cutscene 0C15->0C25 (90 frames)",
+     "off": 3093
+    },
+    {
+     "expect": "3f0012f75e11c8fbe03f013f00ebf7a10fc8fbe03f012e8000",
+     "new": "26ebf7a10fc8fbe00c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 0480->0480 (0 frames)",
+     "off": 1152
+    },
+    {
+     "expect": "3f0012f75e11c8fbe03f013f000df77f0fc8fbe03f012e80c100fb0980c1013c818000",
+     "new": "260df77f0fc8fbe0c100fb0980c1013c81800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 06A9->06A9 (0 frames)",
+     "off": 1705
+    },
+    {
+     "expect": "3f0012f75e11c8fbe03f013f0027f82f11c8fbe03f012e8000",
+     "new": "2627f82f11c8fbe00c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 07E3->07E3 (0 frames)",
+     "off": 2019
+    },
+    {
+     "expect": "dcfd800b807e0b807f",
+     "new": "5afd800b800c0c0c0c",
+     "note": "movie 11 -> SET_NEXT_ROOM",
+     "off": 3124
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 307,
+   "text": [
+    [
+     893,
+     4
+    ],
+    [
+     901,
+     4
+    ],
+    [
+     1008,
+     4
+    ],
+    [
+     1027,
+     4
+    ],
+    [
+     1051,
+     4
+    ],
+    [
+     1072,
+     4
+    ],
+    [
+     1215,
+     4
+    ],
+    [
+     1230,
+     4
+    ],
+    [
+     1238,
+     4
+    ],
+    [
+     1254,
+     4
+    ],
+    [
+     1266,
+     4
+    ],
+    [
+     1283,
+     4
+    ],
+    [
+     1294,
+     4
+    ],
+    [
+     1309,
+     4
+    ],
+    [
+     1326,
+     4
+    ],
+    [
+     1337,
+     4
+    ],
+    [
+     1348,
+     4
+    ],
+    [
+     1408,
+     4
+    ],
+    [
+     1459,
+     4
+    ],
+    [
+     1482,
+     4
+    ],
+    [
+     1510,
+     4
+    ],
+    [
+     1539,
+     4
+    ],
+    [
+     1547,
+     4
+    ],
+    [
+     1571,
+     4
+    ],
+    [
+     1588,
+     4
+    ],
+    [
+     1774,
+     4
+    ],
+    [
+     1787,
+     4
+    ],
+    [
+     1805,
+     4
+    ],
+    [
+     1819,
+     4
+    ],
+    [
+     1913,
+     4
+    ],
+    [
+     2073,
+     4
+    ],
+    [
+     2123,
+     4
+    ],
+    [
+     2295,
+     4
+    ],
+    [
+     2317,
+     4
+    ],
+    [
+     2325,
+     4
+    ],
+    [
+     4561,
+     4
+    ],
+    [
+     4576,
+     4
+    ],
+    [
+     4695,
+     4
+    ],
+    [
+     5269,
+     4
+    ],
+    [
+     5366,
+     4
+    ],
+    [
+     5463,
+     4
+    ],
+    [
+     5566,
+     4
+    ],
+    [
+     5753,
+     4
+    ],
+    [
+     5812,
+     4
+    ],
+    [
+     5871,
+     4
+    ],
+    [
+     6040,
+     4
+    ],
+    [
+     6117,
+     4
+    ],
+    [
+     6194,
+     4
+    ],
+    [
+     6368,
+     4
+    ],
+    [
+     6456,
+     4
+    ],
+    [
+     6544,
+     4
+    ],
+    [
+     6872,
+     4
+    ],
+    [
+     7012,
+     4
+    ],
+    [
+     7029,
+     4
+    ],
+    [
+     7223,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: Devas fight (no 'That's far enough' box, walk in, fight), tested by Dakota 2026-12-22"
+  },
+  "1292": {
+   "events": [
+    {
+     "expect": "2d1e80307e84cb",
+     "new": "a8015a80013c04",
+     "note": "cutscene 0415->043C (150 frames)",
+     "off": 1045
+    },
+    {
+     "expect": "a8015a802d5a80",
+     "new": "a8015a8001ef06",
+     "note": "cutscene 06E8->06EF (90 frames)",
+     "off": 1768
+    },
+    {
+     "expect": "7e0b807f",
+     "new": "0c0c0c0c",
+     "note": "movie 11 removed",
+     "off": 1775
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 308,
+   "text": [
+    [
+     674,
+     4
+    ],
+    [
+     682,
+     4
+    ],
+    [
+     1069,
+     4
+    ],
+    [
+     1394,
+     4
+    ],
+    [
+     1438,
+     4
+    ],
+    [
+     1477,
+     4
+    ],
+    [
+     2060,
+     4
+    ],
+    [
+     2075,
+     4
+    ],
+    [
+     2194,
+     4
+    ],
+    [
+     2768,
+     4
+    ],
+    [
+     2865,
+     4
+    ],
+    [
+     2962,
+     4
+    ],
+    [
+     3065,
+     4
+    ],
+    [
+     3252,
+     4
+    ],
+    [
+     3311,
+     4
+    ],
+    [
+     3370,
+     4
+    ],
+    [
+     3539,
+     4
+    ],
+    [
+     3616,
+     4
+    ],
+    [
+     3693,
+     4
+    ],
+    [
+     3867,
+     4
+    ],
+    [
+     3955,
+     4
+    ],
+    [
+     4043,
+     4
+    ],
+    [
+     4371,
+     4
+    ],
+    [
+     4511,
+     4
+    ],
+    [
+     4528,
+     4
+    ],
+    [
+     4722,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: Fire Dragon, tested by Dakota 2026-12-22"
   },
   "392": {
    "events": [
@@ -6736,30 +10719,6 @@
   "602": {
    "events": [
     {
-     "expect": "300080cb4200d4feb7fec000804201420000009cffc00080420133ff0a33fe0a33fd0a420000006603c000804201420054016204c000804201340100",
-     "new": "3000802554016204c0008034010c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
-     "note": "Termina: Glenn walk away (0A/4, only run by 0518) -> placed where his walk ends, 34 01 as the original",
-     "off": 2682
-    },
-    {
-     "expect": "5e005a805e01",
-     "new": "5e0000805e01",
-     "note": "Termina Glenn: camera back to Serge instantly",
-     "off": 1310
-    },
-    {
-     "expect": "054021",
-     "new": "0c0c0c",
-     "note": "Termina first Kid talk: do not lower the music for the (skipped) talk - the restore at 048A came too soon after and left it silent",
-     "off": 992
-    },
-    {
-     "expect": "054b21",
-     "new": "0c0c0c",
-     "note": "Termina first Kid talk: no music restore (it was never lowered)",
-     "off": 1162
-    },
-    {
      "expect": "2d0a8030be8847014200c200de01c000804201470000",
      "new": "30be88470125c200de01c0008047000c0c0c0c0c0c00",
      "note": "Termina: Serge step-aside (party script 4, only run by 0427 FF/4) -> end spot, no walk",
@@ -6772,46 +10731,22 @@
      "off": 325
     },
     {
-     "expect": "07ff45",
-     "new": "09ff45",
-     "note": "Termina first Kid talk: Serge-back script run blocking, so he is in place before the party regroups (her text no longer holds the scene open)",
-     "off": 1131
+     "expect": "420030004901c00080420100",
+     "new": "2530004901c000800c0c0c00",
+     "note": "cutscene 0239->0239 (0 frames)",
+     "off": 569
     },
     {
-     "expect": "a980ff80a9808080c480e304470008e2",
-     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c01de0f",
-     "note": "Termina Kid: answer 1: skip Serge nod + Kid line -> CALL 10D5 (item + party screen)",
-     "off": 4046
+     "expect": "cacb420000004d0ac00080420100",
+     "new": "2500004d0ac000800c0c0c0c0c00",
+     "note": "cutscene 02F2->02F2 (0 frames)",
+     "off": 754
     },
     {
-     "expect": "a980ff80a9808080c480e304490008e2",
-     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c011610",
-     "note": "Termina Kid: answer 2/2: skip nod + line -> CALL 10D5",
-     "off": 4102
-    },
-    {
-     "expect": "e3044f0000e22d1e80",
-     "new": "0c0c0c0c0c0c01ed10",
-     "note": "Termina Kid: 10D5: skip Kid line + 30-frame wait (var 001A writes kept)",
-     "off": 4324
-    },
-    {
-     "expect": "e304520000e2090489",
-     "new": "0c0c0c0c0c0c017411",
-     "note": "Termina Kid: 10D5, Kid not in party after the screen: skip her line and walk away -> hidden",
-     "off": 4459
-    },
-    {
-     "expect": "a980ff80a9808180c4802d0a80e3044a0040e22d0a8031040084cc04a90404802d0a80e3044b0008e2a90401802d0a80330480cc040704682d0a800980662d1e80101a00010440e3044c0008e22d1e80101a000104406200800080008000804d80",
-     "new": "101a000104400980660c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c018510",
-     "note": "Termina Kid: answer 2/3: skip anims, lines, Kid walk; keep var 001A and the Serge walk -> item text + item",
-     "off": 4132
-    },
-    {
-     "expect": "2d2880e3044e0008e2090489",
-     "new": "0c0c0c0c0c0c0c0c0c01a010",
-     "note": "Termina Kid: answer 2/3 after the item: skip wait, Kid line and walk away -> hidden",
-     "off": 4244
+     "expect": "054021",
+     "new": "0c0c0c",
+     "note": "Termina first Kid talk: do not lower the music for the (skipped) talk - the restore at 048A came too soon after and left it silent",
+     "off": 992
     },
     {
      "expect": "62a080",
@@ -6826,10 +10761,28 @@
      "off": 1066
     },
     {
+     "expect": "07ff45",
+     "new": "09ff45",
+     "note": "Termina first Kid talk: Serge-back script run blocking, so he is in place before the party regroups (her text no longer holds the scene open)",
+     "off": 1131
+    },
+    {
+     "expect": "054b21",
+     "new": "0c0c0c",
+     "note": "Termina first Kid talk: no music restore (it was never lowered)",
+     "off": 1162
+    },
+    {
      "expect": "33080ac1000a1381c1012d3c805d00fdff45ff5a00e05d0133ff0a33fe0a",
      "new": "c1000a1381c1015d00fdff45ff0000e00c0ca90a01802d0880c00a011505",
      "note": "cutscene 04A5->0515 (128 frames)",
      "off": 1189
+    },
+    {
+     "expect": "5e005a805e01",
+     "new": "5e0000805e01",
+     "note": "Termina Glenn: camera back to Serge instantly",
+     "off": 1310
     },
     {
      "expect": "2d3c80",
@@ -6844,15 +10797,15 @@
      "off": 1392
     },
     {
-     "expect": "33fd09",
-     "new": "012006",
-     "note": "cutscene 05E4->0620 (0 frames)",
-     "off": 1508
+     "expect": "3601090540218448fe5ffea2feb2fda2febcfefc00880088008800000085c308040a045d003c000a045a00a05d01845bfc5ffe07fdb2fd07fdbcfefc0088008800880000008533fd0933fe0933ff096200804b80008000800080e3090e0000e26200806480008000800080e3080f0000e26200804b80008000800080e309100000e273261c808f06",
+     "new": "36010905402173261c8026068448fe5ffea2feb2fda2febcfefc008800880088000000680280ff80ff80ff801480852d0a80090a6736000a36000968028000800080008014802d14800100090c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Glenn scene (route, flag 1C26 on): party starts walking, screen fades out during it, Glenn removed (s7 now a teleport + 34 01), stand-in hidden, fade back in -> story 64 etc. at 0900. Flag off -> the original walk/camera (moved to 0626)",
+     "off": 1438
     },
     {
-     "expect": "620080648000",
-     "new": "090a66018606",
-     "note": "cutscene 0626->0686 (0 frames)",
+     "expect": "6200806480008000800080e308110000e26200804b80008000800080e309120000e26200806480008000800080e308130000e2090a66330a08cc0a33080a6200804b80008000800080e30a140000e26200800080008000800880e308150000e2090a6736000a010009",
+     "new": "8448fe5ffea2feb2fda2febcfefc00880088008800000085c308040a045d003c000a045a00a05d01845bfc5ffe07fdb2fd07fdbcfefc00880088008800000085018f060c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Off-route copy of the original party walk + camera + second walk (was 05A4-05E3), then the original off-route scene at 068F",
      "off": 1574
     },
     {
@@ -6868,10 +10821,70 @@
      "off": 2016
     },
     {
+     "expect": "5e005a80",
+     "new": "5e000180",
+     "note": "editor: Camera back to Serge in 1 frame instead of 90 (the scene no longer moves it away)",
+     "off": 2307
+    },
+    {
+     "expect": "300080cb4200d4feb7fec000804201420000009cffc00080420133ff0a33fe0a33fd0a420000006603c000804201420054016204c000804201340100",
+     "new": "3000802554016204c0008034010c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "Termina: Glenn walk away (0A/4, only run by 0518) -> placed where his walk ends, 34 01 as the original",
+     "off": 2682
+    },
+    {
+     "expect": "c100fb1380c101b7000c803c81802d2d80c600208100809300c4fbb70010803d0001803c01802d0880c0fb36000900",
+     "new": "c100fb1380c1019300b70010803d0001803c01802d0880c0fb3600093c01800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 0AFB->0AFB (0 frames)",
+     "off": 2811
+    },
+    {
+     "expect": "4200a7f8acfdc0008042013308fb4200a7f841fec0008042013308fb4200a7f893ffc0008042013308fb42000ff893ffc0008042013308fbc100fb1381c1013d0388803c8680c4fb3c87805b0004f793ff7cfc1e00f05b0f3308fba90a01802d0880c00a",
+     "new": "250ff893ffc00080018e0b0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Glenn s7: teleport to his end spot instead of the long walk-off and jump; 0B8E 34 01 removes him",
+     "off": 2858
+    },
+    {
      "expect": "33fffb",
      "new": "01940e",
      "note": "cutscene 0E5F->0E94 (15 frames)",
      "off": 3679
+    },
+    {
+     "expect": "a980ff80a9808080c480e304470008e2",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c01de0f",
+     "note": "Termina Kid: answer 1: skip Serge nod + Kid line -> CALL 10D5 (item + party screen)",
+     "off": 4046
+    },
+    {
+     "expect": "a980ff80a9808080c480e304490008e2",
+     "new": "0c0c0c0c0c0c0c0c0c0c0c0c0c011610",
+     "note": "Termina Kid: answer 2/2: skip nod + line -> CALL 10D5",
+     "off": 4102
+    },
+    {
+     "expect": "a980ff80a9808180c4802d0a80e3044a0040e22d0a8031040084cc04a90404802d0a80e3044b0008e2a90401802d0a80330480cc040704682d0a800980662d1e80101a00010440e3044c0008e22d1e80101a000104406200800080008000804d80",
+     "new": "101a000104400980660c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c018510",
+     "note": "Termina Kid: answer 2/3: skip anims, lines, Kid walk; keep var 001A and the Serge walk -> item text + item",
+     "off": 4132
+    },
+    {
+     "expect": "2d2880e3044e0008e2090489",
+     "new": "0c0c0c0c0c0c0c0c0c01a010",
+     "note": "Termina Kid: answer 2/3 after the item: skip wait, Kid line and walk away -> hidden",
+     "off": 4244
+    },
+    {
+     "expect": "e3044f0000e22d1e80",
+     "new": "0c0c0c0c0c0c01ed10",
+     "note": "Termina Kid: 10D5: skip Kid line + 30-frame wait (var 001A writes kept)",
+     "off": 4324
+    },
+    {
+     "expect": "e304520000e2090489",
+     "new": "0c0c0c0c0c0c017411",
+     "note": "Termina Kid: 10D5, Kid not in party after the screen: skip her line and walk away -> hidden",
+     "off": 4459
     },
     {
      "expect": "e38558",
@@ -6884,27 +10897,9 @@
      "new": "01ef12",
      "note": "cutscene 12E6->12EF (0 frames)",
      "off": 4838
-    },
-    {
-     "expect": "420030004901c00080420100",
-     "new": "2530004901c000800c0c0c00",
-     "note": "cutscene 0239->0239 (0 frames)",
-     "off": 569
-    },
-    {
-     "expect": "cacb420000004d0ac00080420100",
-     "new": "2500004d0ac000800c0c0c0c0c00",
-     "note": "cutscene 02F2->02F2 (0 frames)",
-     "off": 754
-    },
-    {
-     "expect": "c100fb1380c101b7000c803c81802d2d80c600208100809300c4fbb70010803d0001803c01802d0880c0fb36000900",
-     "new": "c100fb1380c1019300b70010803d0001803c01802d0880c0fb3600093c01800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c00",
-     "note": "cutscene 0AFB->0AFB (0 frames)",
-     "off": 2811
     }
    ],
-   "locked": "2026-12-17",
+   "locked": "2026-12-22",
    "map": 78,
    "text": [
     [
@@ -6961,38 +10956,6 @@
     ],
     [
      1354,
-     5
-    ],
-    [
-     1528,
-     5
-    ],
-    [
-     1545,
-     5
-    ],
-    [
-     1562,
-     5
-    ],
-    [
-     1585,
-     5
-    ],
-    [
-     1602,
-     5
-    ],
-    [
-     1619,
-     5
-    ],
-    [
-     1647,
-     5
-    ],
-    [
-     1664,
      5
     ],
     [
@@ -7367,7 +11330,7 @@
      "355a20645a602052505f205864204f5d54515f6e0175757546594f505d5e5f5a5a4f017575753a204f5a59735f2060594f505d5e5f4c594f00"
     ]
    ],
-   "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+   "why": "Section 1 tested 2026-12-17 + Glenn scene (amended 059E/0626/0903/0B2A) tested 2026-12-22"
   },
   "650": {
    "events": [
@@ -8708,6 +12671,321 @@
     ]
    ],
    "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "710": {
+   "events": [
+    {
+     "expect": "360106070664090685330406cc04e0060000e24200e20473fcc00080420131040080cc04090666e306070000e2e0080000e273c11580f002e306090000e2e00a0000e2012c03c100931381c101a9938580e3060b0000e2070064a9930180e00c0000e2330604cc06a9068080c406e3060d0000e2330680cc06a90601802d0880c006",
+     "new": "36010609062425e20473fcc00080012c030c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Glenn arrives: SHOW + his script 4 (now appear + teleport), Macha teleports to her spot (was a walk), their talk cut -> Glenn's choice at 032C",
+     "off": 682
+    },
+    {
+     "expect": "022200000040430601380634004200470a5dfcc0008042014200b7065dfcc000804201",
+     "new": "340025b7065dfcc000800c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Glenn s4: no wait-for-text loop (the line it waited on is removed); appear (34 00) and teleport to the end of his walk-in",
+     "off": 1592
+    },
+    {
+     "expect": "c100800081c101070064e0100000e2338004cc80a9808080c480a98001802d0880c080338006e306110000e2",
+     "new": "e0100000e2017c030c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Glenn choice answer 3: keep the item box (msg 10); cut camera shake, sound and Serge's animation -> recruit at 037C",
+     "off": 845
+    },
+    {
+     "expect": "2d1480",
+     "new": "2d0280",
+     "note": "editor: Recruit: wait before the music/item box shortened to 2 frames",
+     "off": 1244
+    },
+    {
+     "expect": "2d1e80",
+     "new": "2d0280",
+     "note": "editor: Recruit: wait before the music/item box shortened to 2 frames",
+     "off": 1250
+    },
+    {
+     "expect": "2d1480",
+     "new": "2d0280",
+     "note": "editor: Recruit: wait before the music/item box shortened to 2 frames",
+     "off": 1386
+    },
+    {
+     "expect": "2d1e80",
+     "new": "2d0280",
+     "note": "editor: Recruit: wait before the music/item box shortened to 2 frames",
+     "off": 1392
+    },
+    {
+     "expect": "2d3c80",
+     "new": "2d0a80",
+     "note": "editor: Macha recruit: 60-frame wait after the party screen shortened to 10",
+     "off": 1523
+    },
+    {
+     "expect": "07ff642d3c8007fe642d3c8007fd642d3c80a8013c802d3c80716e15805afd8018803b01ba14",
+     "new": "716e1580722c1a80722e1a80fe020080ce4080af145afb8001803b5afb8016803b0c0c0c0c0c",
+     "note": "editor: Board the boat -> straight to map 251 with control: flag 156E (as here), then what map 253 entrance 24 (ent 4 s16) does after its auto-sail: mooring flags 1A2C/1A2E off, opFE02, story check opCE 40 -> 251 entrance 1 or 22. Party walk, fade and the whole Home World sail cut",
+     "off": 5268
+    },
+    {
+     "expect": "c100fb1281c101e0010000e2300084cb3c82",
+     "new": "c100fb1281c1013c01802d0880c0fb018902",
+     "note": "cutscene 0259->0289 (68 frames)",
+     "off": 601
+    },
+    {
+     "expect": "e30a1a0000e2",
+     "new": "090a6401ff06",
+     "note": "cutscene 06C3->06FF (0 frames)",
+     "off": 1731
+    },
+    {
+     "expect": "e3041e0000e2",
+     "new": "090a66011c07",
+     "note": "cutscene 0702->071C (0 frames)",
+     "off": 1794
+    },
+    {
+     "expect": "42000b07c0fcc00080420100",
+     "new": "250b07c0fcc000800c0c0c00",
+     "note": "cutscene 12D6->12D6 (0 frames)",
+     "off": 4822
+    },
+    {
+     "expect": "4200230bc7fcc00080420130008800",
+     "new": "25230bc7fcc000800c0c0c0c0c0c00",
+     "note": "cutscene 12E8->12E8 (0 frames)",
+     "off": 4840
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 114,
+   "text": [
+    [
+     620,
+     4
+    ],
+    [
+     636,
+     4
+    ],
+    [
+     644,
+     4
+    ],
+    [
+     828,
+     5
+    ],
+    [
+     911,
+     5
+    ],
+    [
+     973,
+     5
+    ],
+    [
+     1228,
+     4
+    ],
+    [
+     1628,
+     4
+    ],
+    [
+     1768,
+     5
+    ],
+    [
+     1774,
+     5
+    ],
+    [
+     1785,
+     5
+    ],
+    [
+     1800,
+     5
+    ],
+    [
+     1814,
+     5
+    ],
+    [
+     1958,
+     4
+    ],
+    [
+     1973,
+     4
+    ],
+    [
+     2092,
+     4
+    ],
+    [
+     2666,
+     4
+    ],
+    [
+     2763,
+     4
+    ],
+    [
+     2860,
+     4
+    ],
+    [
+     2963,
+     4
+    ],
+    [
+     3150,
+     4
+    ],
+    [
+     3209,
+     4
+    ],
+    [
+     3268,
+     4
+    ],
+    [
+     3437,
+     4
+    ],
+    [
+     3514,
+     4
+    ],
+    [
+     3591,
+     4
+    ],
+    [
+     3765,
+     4
+    ],
+    [
+     3853,
+     4
+    ],
+    [
+     3941,
+     4
+    ],
+    [
+     4269,
+     4
+    ],
+    [
+     4409,
+     4
+    ],
+    [
+     4426,
+     4
+    ],
+    [
+     4620,
+     4
+    ],
+    [
+     4717,
+     4
+    ],
+    [
+     4741,
+     4
+    ],
+    [
+     4749,
+     4
+    ],
+    [
+     4757,
+     4
+    ],
+    [
+     4770,
+     4
+    ],
+    [
+     4793,
+     4
+    ],
+    [
+     4809,
+     4
+    ],
+    [
+     5109,
+     4
+    ],
+    [
+     5134,
+     4
+    ],
+    [
+     5162,
+     4
+    ],
+    [
+     5427,
+     4
+    ],
+    [
+     5435,
+     4
+    ],
+    [
+     5443,
+     4
+    ],
+    [
+     5451,
+     4
+    ],
+    [
+     5466,
+     4
+    ],
+    [
+     5544,
+     4
+    ],
+    [
+     5565,
+     4
+    ]
+   ],
+   "trims": [
+    [
+     0,
+     "08126d013a735820525a59594c2053504c4f20535a5850205e5a5a59db014d605f2062534c5f34393220525a59594c204f5a20595a626e02013a204f5a59735f2056595a622062534c5f20534c5b5b5059504f205f50590164504c5d5e204c525a205a5d2062534c5f735e20525a545973205a5901595a62db204d605f204f5a59735f34393220624c59594c2052505f015f535459525e205e5f5d4c5452535f6e0201405d204f5a20645a602055605e5f20624c59594c20525a2057546150015e5a58506253505d50205459205b504c4e50204c594f205c6054505f6e01757575445f5d4c5452535f5059205f535459525e205a605f017575753d546150205c6054505f576400",
+     "405d204f5a20645a602055605e5f20624c59594c20525a2057546150015e5a58506253505d50205459205b504c4e50204c594f205c6054505f6e01757575445f5d4c5452535f5059205f535459525e205a605f017575753d546150205c6054505f576400"
+    ],
+    [
+     19,
+     "08126d013a7358204c2057545f5f575020625a5d5d54504f204c4d5a605f20645a602626260201355a20645a6020624c595f205850205f5a204e5a5850204c575a59526e017575753d505f2053505d20555a5459017575753f5adb205f534c59565e00",
+     "355a20645a6020624c595f205850205f5a204e5a5850204c575a59526e017575753d505f2053505d20555a5459017575753f5adb205f534c59565e00"
+    ],
+    [
+     21,
+     "08126d01395858db206250575720545120645a60205e4c64205e5a26014553505d50735e20595a5f5354595220585a5d5020515a5d205850205f5a015e4c64204c4d5a605f20545f2602014a5a60204f5a59735f20534c6150205f5a20584c5650205e5a585001505b544e20555a605d595064205f5a205154594f20534c5b5b5459505e5e26020133605f205f53545e205a577320574c4f64205f535459565e20645a60015e535a60574f20534c6150204c2057545f5f575020585a5d50014c4f6150595f605d50206253505920645a60735d5020645a6059522602014a5a60205e605d5020645a6020624c59594c205e5f5a5b2053505d506e017575753f5adb203a735757205e505f205f535459525e205e5f5d4c5452535f67017575754a505edb203a7357572057546150205a59205c6054505f576400",
+     "4a5a60205e605d5020645a6020624c59594c205e5f5a5b2053505d506e017575753f5adb203a735757205e505f205f535459525e205e5f5d4c5452535f67017575754a505edb203a7357572057546150205a59205c6054505f576400"
+    ],
+    [
+     90,
+     "48534c5f204c5d5020645a6020575a5a56545952204c5f6e013a735820625a5d565459522053505d5026020133504c5f20545f26014a5a60735d50204d5a5f53505d545952205850260175757548534c5f735e20645a605d20555a4d6e017575754a5a60735d5020595a5f20625a5d5654595226262600",
+     "33504c5f20545f26014a5a60735d50204d5a5f53505d545952205850260175757548534c5f735e20645a605d20555a4d6e017575754a5a60735d5020595a5f20625a5d5654595226262600"
+    ]
+   ],
+   "why": "Tested 2026-12-22 by Dakota: Glenn/Macha recruit scene (choices, rename screens, Macha leave kept if not recruited), boat -> straight to map 251"
   },
   "794": {
    "events": [
@@ -12606,6 +16884,171 @@
    ],
    "trims": [],
    "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
+  },
+  "980": {
+   "events": [
+    {
+     "expect": "8e01090524e305140008e2057109718b18806c3a80a90501802d0880c00501e008",
+     "new": "8e01befe4101718b18806c3a800171090c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Dock: after 'yes' to Macha - keep flag 8B, story 58, opBE/FE41; boarding cut; continue at 0971",
+     "off": 2380
+    },
+    {
+     "expect": "befe410161000e3c8061015f0e09ff2b07ff6c2d3c8009fe2b07fe6c2d3c80090525021000ff0041aa090705662d3c8009fd2b09fd6c01ad090905662d2d80c100051281c101a9058480c4050910252d1e80a90501802d0880c005fe0c010531050084cc052d0f80fe0c0005c100051280c1012d0580a90584801250040250044b0043fc0917500401ee09090e24",
+     "new": "712c1a80722e1a803afe02008073261c808a095a728003803b5a508002803b0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Dock -> straight to the destination the Home World sea (map 253, ent 4 s15) would pick: mooring flags 1A2C on / 1A2E off, then flag 1C26 set -> Termina (114,3), clear -> map 80 (80,2). Skips both sea maps (251, 253)",
+     "off": 2417
+    },
+    {
+     "expect": "2d3c80",
+     "new": "01800f",
+     "note": "cutscene 0F7D->0F80 (60 frames)",
+     "off": 3965
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01a90f",
+     "note": "cutscene 0FA6->0FA9 (30 frames)",
+     "off": 4006
+    },
+    {
+     "expect": "2d1480",
+     "new": "013d10",
+     "note": "cutscene 103A->103D (20 frames)",
+     "off": 4154
+    },
+    {
+     "expect": "2d1e80",
+     "new": "019310",
+     "note": "cutscene 1090->1093 (30 frames)",
+     "off": 4240
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 204,
+   "text": [
+    [
+     1175,
+     4
+    ],
+    [
+     1190,
+     4
+    ],
+    [
+     1219,
+     4
+    ],
+    [
+     1803,
+     5
+    ],
+    [
+     1826,
+     5
+    ],
+    [
+     1866,
+     5
+    ],
+    [
+     1895,
+     5
+    ],
+    [
+     1961,
+     5
+    ],
+    [
+     1983,
+     5
+    ],
+    [
+     2057,
+     5
+    ],
+    [
+     2070,
+     5
+    ],
+    [
+     2089,
+     5
+    ],
+    [
+     2340,
+     5
+    ],
+    [
+     2363,
+     5
+    ],
+    [
+     2609,
+     5
+    ],
+    [
+     2626,
+     5
+    ],
+    [
+     2794,
+     4
+    ],
+    [
+     3066,
+     4
+    ],
+    [
+     3097,
+     4
+    ],
+    [
+     3149,
+     4
+    ],
+    [
+     4180,
+     5
+    ],
+    [
+     4304,
+     4
+    ],
+    [
+     4352,
+     4
+    ],
+    [
+     4400,
+     4
+    ],
+    [
+     4448,
+     4
+    ],
+    [
+     4496,
+     4
+    ],
+    [
+     4576,
+     4
+    ]
+   ],
+   "trims": [
+    [
+     13,
+     "080a6d01325d5020645a60205d504c575764205e605d506e040f01355a59735f343932204f4c5d50205f50575720585020645a6001624c595f205f5a204e5a5850204d4c4e5620574c5f505d6702014553545956204c4d5a605f20545f205d504c575764204e4c5d5051605757642601325d5020645a60205b5a5e545f5461505764205e605d506e040f017575753a7358205d504c4f6401757575445a5d5d64db2055605e5f204c2057545f5f575020575a5952505d00",
+     "4553545956204c4d5a605f20545f205d504c575764204e4c5d5051605757642601325d5020645a60205b5a5e545f5461505764205e605d506e040f017575753a7358205d504c4f6401757575445a5d5d64db2055605e5f204c2057545f5f575020575a5952505d00"
+    ],
+    [
+     21,
+     "05a0365c60545b5850595f20545e20505e5e50595f544c57205f5a015b5d5a5f504e5f20645a605d5e50575120515d5a58204f4c5952505d67040f013a5f735e205f5458505e2057545650205f53545e206253505920645a60015950504f205f535020574c5f505e5f20525a5a4f5e6702013a7358205e5f5457572055605e5f204c59204c5b5b5d50595f544e50205e58545f53db014d605f205864205b4c5e5e545a5920515a5d20625a5d5620545e20525a574f50596701757575465b525d4c4f5020505c60545b5850595f017575753f5a5f20595a6200",
+     "3a7358205e5f5457572055605e5f204c59204c5b5b5d50595f544e50205e58545f53db014d605f205864205b4c5e5e545a5920515a5d20625a5d5620545e20525a574f50596701757575465b525d4c4f5020505c60545b5850595f017575753f5a5f20595a6200"
+    ]
+   ],
+   "why": "Tested 2026-12-22 by Dakota: yes to Macha -> straight to Termina (map 114), mooring flags + 1C26 destination check"
   }
  }
 }

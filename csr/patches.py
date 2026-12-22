@@ -10,7 +10,7 @@ Every patch checks the original bytes first and is skipped if they differ.
 """
 from .script import RoomScript, length, u16
 from .events import gen_room, KEEP, KEEP_FE, item_text
-from .hand_patches import HAND, DISABLED, UNTOUCHED, OFF_ROOMS
+from .hand_patches import HAND, DISABLED, UNTOUCHED, OFF_ROOMS, FADE
 
 
 def movie_patches(rs):
@@ -131,6 +131,64 @@ def check_keep(off, new, keeps):
     return sorted(k for k in keeps if off <= k < end)
 
 
+FADE_FRAMES = 10
+_BLACK = bytes.fromhex('680280ff80ff80ff80') + bytes([FADE_FRAMES, 0x80])     # SET_SCREEN_RGB to black
+_NORMAL = bytes.fromhex('6802800080008000 80'.replace(' ', '')) + bytes([FADE_FRAMES, 0x80])
+_WAIT = bytes([0x2D, FADE_FRAMES, 0x80])
+
+
+def _rgb(level, frames):
+    return bytes.fromhex('680280' + (level + '80') * 3) + bytes([frames, 0x80])
+
+
+def with_fade(x, mode='both'):
+    """A generated skip that shows the player something was skipped.
+      both: fade to black, wait, the skip's own replayed lines, fade back in, wait, JUMP
+      out:  wait 15 frames (let the room's own fade-in come up), start a slow
+            45-frame fade to black WITHOUT waiting, JUMP - so it fades while the
+            next lines play (map 224: while Serge walks in)
+      in:   the skip's lines, fade back in, wait, JUMP (ends an 'out' fade)
+    Uses room the skipped code left free; returns the plain skip if it doesn't fit."""
+    n = bytes.fromhex(x['new'])
+    if len(n) < 3 or n[-3] != 0x01:
+        return x['new']
+    body, jump = n[:-3], n[-3:]
+    black, normal = _rgb('ff', FADE_FRAMES), _rgb('00', FADE_FRAMES)
+    if mode == 'out':
+        out = bytes([0x2D, 15, 0x80]) + body + _rgb('ff', 45) + jump
+    elif mode == 'in':
+        out = body + normal + _WAIT + jump
+    else:
+        out = black + _WAIT + body + normal + _WAIT + jump
+    if x['off'] + len(out) > x['K']:
+        return x['new']
+    return out.hex()
+
+
+def jump_first(off, new_hex):
+    """NOPs then a JUMP to the patch's own end -> the JUMP first, NOPs after.
+    The game runs only a few instructions per frame, so 800 NOPs before the
+    jump cost about 2 seconds (map 214's skip, map 220's). Only done when the
+    jump goes to the patch's end, where running through the NOPs lands anyway,
+    so anything that jumps into the middle still ends up in the same place."""
+    n = bytes.fromhex(new_hex)
+    if len(n) < 7 or n[-3] != 0x01 or u16(n, len(n) - 2) != off + len(n):
+        return new_hex
+    k = len(n) - 3
+    while k > 0 and n[k - 1] == 0x0C:
+        k -= 1
+    # k must be an instruction start (the NOP run begins after whole instructions)
+    pos = 0
+    while pos < k:
+        step = length(n, pos)
+        if not step or step <= 0:
+            return new_hex
+        pos += step
+    if pos != k or len(n) - 3 - k < 4:
+        return new_hex
+    return (n[:k] + n[-3:] + b'\x0c' * (len(n) - 3 - k)).hex()
+
+
 def rest_at_original_end(expect_hex, new_hex):
     """A shortened script that ends early (body, STOP/RETURN, then 00 padding)
     is rewritten as body + NOPs + the end instruction at the ORIGINAL end
@@ -167,7 +225,8 @@ def room_patches(fid, data, msgs=None):
     disabled = DISABLED.get(fid, set())
     # Hand patches (csr/hand_patches.py) win: a generated skip is dropped if
     # the code it skips overlaps the code a hand patch skips or overwrites.
-    hand = [{'off': o, 'expect': e, 'new': rest_at_original_end(e, n), 'note': note} for o, e, n, note in HAND.get(fid, [])]
+    hand = [{'off': o, 'expect': e, 'new': jump_first(o, rest_at_original_end(e, n)), 'note': note}
+            for o, e, n, note in HAND.get(fid, [])]
     def span(off, new_hex):
         n = bytes.fromhex(new_hex); end = off + len(n)
         if len(n) >= 3 and n[-3] == 0x01:
@@ -178,8 +237,13 @@ def room_patches(fid, data, msgs=None):
     gen = [x for x in gen if x['off'] not in disabled
            and not any(x['off'] < b and a < max(x['K'], x['off'] + len(bytes.fromhex(x['new'])))
                        for a, b in hspans)]
+    for x in gen:
+        if x['off'] in FADE.get(fid, {}):
+            x['new'] = with_fade(x, FADE[fid][x['off']])
+            x['expect'] = rs.code[x['off']:x['off'] + len(bytes.fromhex(x['new']))].hex()
     events = hand + [{'off': x['off'], 'expect': x['expect'], 'new': x['new'],
-                      'note': 'cutscene %04X->%04X (%d frames)' % (x['off'], x['K'], x['frames'])}
+                      'note': 'cutscene %04X->%04X (%d frames)%s' % (x['off'], x['K'], x['frames'],
+                                                                     ', fade ' + FADE[fid][x['off']] if x['off'] in FADE.get(fid, {}) else '')}
                      for x in gen]
     events += [m for m in movie_patches(rs) if m['off'] not in disabled]
     keep_ents = UNTOUCHED.get(fid)
@@ -222,7 +286,88 @@ def room_patches(fid, data, msgs=None):
             m = u16(c, p + (1 if c[p] == 0xE0 else 2))
             return m < len(M) and any(x == 0x0B for _, x in msgtext.tokens(M[m]))
         text = [(p, l) for p, l in text if not asks_number(p) and not shows_value(p)]
+    events += text_sync_loops(rs, text, events)
     return {'events': events, 'text': text, 'generated': gen}
+
+
+def text_sync_loops(rs, text, events):
+    """Loops that wait for a text box the CSR removed, NOPed.
+
+    Scenes keep characters in step with their lines by waiting on var[0022],
+    which the game moves as a text box opens and turns pages:
+        RUN helper script (async)        -> CHARACTER_DIALOG(...)
+        IF var[0022] == 0 -> loop        (wait for the box to open)
+        IF var[0022] < 2  -> loop        (wait for page 2)
+    With the box removed the value never moves and the scene freezes (map 220
+    Korcha/Macha, map 227 Kid). A loop is removed only when the last text box
+    its script started - its own DIALOG, or the dialogue in a script it just
+    RAN - is one the CSR removed; kept boxes (choices, items) keep their loops."""
+    c = rs.code
+    removed = {p for p, _ in text}
+    ins = {}
+    for seg in rs.segments():
+        for q in seg:
+            ins[q] = length(c, q)
+    starts = {x for t in rs.tabs for x in t if x}
+    starts |= {u16(c, q + 1) for q in ins if c[q] == 0x05}           # CALL targets
+    tab = rs.tabs
+
+    def dialog_state(q):
+        """'removed' / 'kept' for the text boxes of the script starting at q, None if it has none."""
+        seen = []
+        while q in ins and len(seen) < 400:
+            o = c[q]
+            if o in (0xE0, 0xE3):
+                seen.append(q in removed)
+            if o in (0x00, 0x0D, 0x3B):
+                break
+            q += ins[q]
+        seen = [x for x in seen if x is not None]
+        if not seen:
+            return None
+        return 'removed' if all(seen) else 'kept'
+
+    def target(q):
+        ent, slot = c[q + 1], c[q + 2] & 0x1F
+        if ent == 0xFB or ent >= 0x80:
+            return None
+        if ent < len(tab) and slot < len(tab[ent]) and tab[ent][slot]:
+            return tab[ent][slot]
+        return None
+
+    # var[0022] is also an ordinary flag between characters (map 62: entity 4
+    # sets it, entity 3 waits for it). If any OTHER entity sets it to something
+    # non-zero, a loop may be waiting for that entity, not for the text: keep it.
+    from .events import Room
+    room = Room(rs)
+    setters = set()
+    for q in ins:
+        o = c[q]
+        if c[q + 1:q + 3] != b'\x22\x00':
+            continue
+        if o in (0x11, 0x17) or (o == 0x10 and u16(c, q + 3) != 0):
+            setters.add(room.entity_at(q))
+    busy = [(e['off'], e['off'] + len(bytes.fromhex(e['new']))) for e in events]
+    out, last = [], None
+    for q in sorted(ins):
+        if q in starts:
+            last = None
+        o = c[q]
+        if o in (0xE0, 0xE3):
+            last = 'removed' if q in removed else 'kept'
+        elif o in (0x07, 0x08, 0x09):
+            t = target(q)
+            st = dialog_state(t) if t is not None else None
+            if st:
+                last = st
+        elif o == 0x02 and u16(c, q + 1) == 0x0022 and ins.get(q) == 8:
+            j = q + 8
+            if c[j:j + 1] == b'\x01' and u16(c, j + 1) == q and u16(c, q + 6) == j + 3 \
+                    and last == 'removed' and not any(a < j + 3 and q < b for a, b in busy) \
+                    and not (setters - {room.entity_at(q)}):
+                out.append({'off': q, 'expect': c[q:j + 3].hex(), 'new': '0c' * 11,
+                            'note': 'wait for a removed text box (var[0022] loop)'})
+    return out
 
 
 def apply(data, rp):
