@@ -4000,6 +4000,450 @@
    "trims": [],
    "why": "Section 2: Fire Dragon, tested by Dakota 2026-12-22"
   },
+  "1472": {
+   "events": [
+    {
+     "expect": "4200000015fec000804201",
+     "new": "25000015fec000800c0c0c",
+     "note": "editor: Viper fight: party slot 1 placed at its spot instead of walking in (fight starts sooner)",
+     "off": 169
+    },
+    {
+     "expect": "4200a5ffbafdc000804201",
+     "new": "25a5ffbafdc000800c0c0c",
+     "note": "editor: Viper fight: party slot 2 placed at its spot instead of walking in (fight starts sooner)",
+     "off": 331
+    },
+    {
+     "expect": "42005a00bafdc000804201",
+     "new": "255a00bafdc000800c0c0c",
+     "note": "editor: Viper fight: party slot 3 placed at its spot instead of walking in (fight starts sooner)",
+     "off": 500
+    },
+    {
+     "expect": "a9ff0180a9fe0180a9fd0180a90601802d3c80e306110000e262008000800080008000909401808d0ae304120008e201ee0ac342044404350004360104e304130040e233fd0433fe0433ff04ccff6100043c8061015f0409046433fd0633fe0633ff06ccffc100040180c101a9048080e304140000e2605d00420444043c00205d016200800080008000800088e306150000e2c60004800080fe4501060080103e04800040023e040000421c0ba1063e043e043e04143e040200402d008001000b0906672d1e80023e048000433e0ba1063e043e043e04133e040200402d008001220bfe4500060706685d00110000005a00e05d016200800580008000800088e306160000e2a98001802d3c8033fe8033fd80330480cc046200800080008000800088e304170008e2a90401802d0880c0046200800580008000800088e306180000e27e0d807f09806833fe8033fd80090465330480cc04c100040181c101a9048180c4046200803280008000800088e306190000e26200800080008000800088e3041a0008e26200803280008000800088e3061b0000e2c100073f80c10133fe0633fd06330406cc046200800080008000800890e3041c0000e21126040906892d1e80d36e6d6430c6000c8000802d0f807e0e807f59a8010080090764350007350180098069610007008061015f072d0580a8000080c6000e800080a907808033fe07940180670c016a0c33fd073104008acc042d1e80a90484806200800080008000800088e3041d0008e2fe5506046200800080008000800090e3041e0008e2fe56046200800080008000800088e3041f0008e2090766c100070081c101a9078080c4076200800080008000800090e307200008e2a90701802d0880c007a90401802d0880c004",
+     "new": "680280ff80ff80ff801e802d1e80940180710a017a0a350004360104090464090689112604098068090764350007350180098069610007008061015f076802800080008000801e8001e40c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: After the Lynx fight: fade out as Kid comes in; under black: Kid appears (if not in the party), Lynx to his spot, Serge to his spot, the body swap (07 s4, 35 00 07, 35 01 80, 80 s9), camera on 'Lynx'; fade in -> party steps aside -> player control",
+     "off": 2651
+    },
+    {
+     "expect": "42000000e0fcc00080420133fffb33fefb33fdfb620080008000800080048073291c800803e3fe000000e2012703e3fe010000e2e3fd020000e23c04806200803280008000800090e0030000e207fd6b4200c400f9fec00080420133fffb33fefb2e06cb4105803d01038000",
+     "new": "25c400f9fec000802e06cb4105803d010380000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Kid s4 (Kid not in party, runs only here): placed at the end of her walk-in (196,-263) facing Lynx instead of walking in with the party's lines",
+     "off": 730
+    },
+    {
+     "expect": "b799098041038042000000f0fec000804201b700108041058000",
+     "new": "250000f0fec00080000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: Serge s8 (runs only here): placed at (0,-272) instead of the slow walk",
+     "off": 196
+    },
+    {
+     "expect": "c100067180c101a9068180c406330706cc07e307210008e22e04e304220008e2090467330406cc042d1e80330604cc0607046809066ca9040880940180bb0de381230008e201c10de304240008e207fd6707fe67a90708802d0880c0072d3c8009068da90601802d0880c006",
+     "new": "01df0d0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: After the player moves 'Lynx': straight to the Kid fight setup (model, limits, stances, battle)",
+     "off": 3443
+    },
+    {
+     "expect": "420039004a01c00080420100",
+     "new": "2539004a01c00080000c0c0c",
+     "note": "editor: 'Lynx' s14 (runs only here): placed at (57,330) instead of walking",
+     "off": 2173
+    },
+    {
+     "expect": "e3073f0000e2",
+     "new": "0c0c0c0c0c0c",
+     "note": "editor: no 'Come to the Sea of Eden' box",
+     "off": 4649
+    },
+    {
+     "expect": "e307400010e2",
+     "new": "0c0c0c0c0c0c",
+     "note": "editor: no 'Now, let love bleed!' box",
+     "off": 4896
+    },
+    {
+     "expect": "2d3c80",
+     "new": "2d1480",
+     "note": "editor: 'Lynx' takes the flame / wrecks the place: shorter wait (07 s12)",
+     "off": 2069
+    },
+    {
+     "expect": "2d1e80",
+     "new": "2d0a80",
+     "note": "editor: 'Lynx' takes the flame / wrecks the place: shorter wait (07 s11)",
+     "off": 1995
+    },
+    {
+     "expect": "2d1e80",
+     "new": "2d0a80",
+     "note": "editor: 'Lynx' takes the flame / wrecks the place: shorter wait (destruction)",
+     "off": 4665
+    },
+    {
+     "expect": "2d3c80",
+     "new": "2d1480",
+     "note": "editor: 'Lynx' takes the flame / wrecks the place: shorter wait (destruction)",
+     "off": 4684
+    },
+    {
+     "expect": "2d1e80",
+     "new": "2d0a80",
+     "note": "editor: 'Lynx' takes the flame / wrecks the place: shorter wait (destruction)",
+     "off": 4695
+    },
+    {
+     "expect": "2d1e80",
+     "new": "2d0a80",
+     "note": "editor: 'Lynx' takes the flame / wrecks the place: shorter wait (destruction)",
+     "off": 4707
+    },
+    {
+     "expect": "2d3c80",
+     "new": "2d1480",
+     "note": "editor: 'Lynx' takes the flame / wrecks the place: shorter wait (destruction)",
+     "off": 4733
+    },
+    {
+     "expect": "143404040040",
+     "new": "143404080040",
+     "note": "editor: 'Lynx' fades out twice as fast before reappearing in the middle",
+     "off": 2057
+    },
+    {
+     "expect": "133404040040",
+     "new": "133404080040",
+     "note": "editor: 'Lynx' fades back in twice as fast",
+     "off": 2109
+    },
+    {
+     "expect": "143e04020040",
+     "new": "143e04040040",
+     "note": "editor: party / Viper fade out twice as fast",
+     "off": 4852
+    },
+    {
+     "expect": "142a04020040",
+     "new": "142a04040040",
+     "note": "editor: Lynx (with Serge inside) rises twice as fast",
+     "off": 1642
+    },
+    {
+     "expect": "025204010040b60ea9048780a8000080e307260008e2025204000040d10ee304270008e201d70ee304280008e2e307290008e2e3042a0008e2025204000040f40ee3072b0008e2010c0fe3072c0008e2a9078180c4072d1e80a90701802d0880c0070907696200800080008000800088e3072d0008e26200800080008000800090e3042e0008e2fe5504070252040000404b0f940180450f01480f33fd0433fe046200800080008000800088e3072f0008e2330407cc040252040100406d0fa90487806200800080008000800090e304300008e2fe5607330704cc076200800080008000800088e307310008e26200800080008000800090e304320008e26200800080008000800088e307330008e2330407cc0407046a6200800080008000800090e304340008e209048ba90401802d0880c0042efe2efd7e0f807fa801008059fe0c00043104f782cc04fe0c0104c100044180c101a9048080c404c100073f80c101c100067180c101a9068680c406a9070180c40760610007008061015f07dd000080dd012d1e80a8000080025204000040381105ca20fe09070180fe0afe01806200800080008000800090e3fe350008e23307fecc076200800080008000800088e307360000e2a9078a80d36b693031c6000d8000802d3c8007fe6ca9078b802d3280d36b6930332d1480fe21028002801480d36b69303205dc212d3c806200800080008000800090a9070180fe21008000800a80940180c910013811fe0afd01803307fdcc076200800080008000800088e307370000e26200800080008000800090e3fd380008e2a9078a80d36b693031c6000d8000802d3c8007fd6ca9078b802d3280d36b6930332d1480fe21028002801480d36b69303205f1232d3c80fe21008000800a80a907018009076a090768a9078280a9048180c4046200800080008000800088e307390008e26200800080008000800090e3043a0008e2a9078480a9048380c404c600108000806200800080008000800088e3073b0008e22d3c80a9078680a90485802d9680c60009800080c404c407a9078880070a642d3c80c6000b800180e3073c0008e2c4072d3c80a90701802d0880c007",
+     "new": "c100067180c101a9068680a9048580a90701802d0880c007a8001e8001c7110c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: After the Kid fight: Lynx and Kid placed (06 s14, 04 s9); Lynx's scene animations loaded and he goes down, Kid down; 'Lynx' animations released like the original does before reloading them; fade in; straight to the part where 'Lynx' takes the flame and wrecks the place",
+     "off": 3754
+    },
+    {
+     "expect": "6802800a800a800a803c802d5a80fe14012d9680fe2200803c800080680280ff80ff80ff803c802d3c80fe020180",
+     "new": "680280ff80ff80ff801e802d1e80fe1401fe2200803c800080fe0201800154130c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+     "note": "editor: After the destruction: fade to black, keep FE14 / FX volume / FE02, then the original animation resets and releases",
+     "off": 4902
+    },
+    {
+     "expect": "2d58827e11807f",
+     "new": "0190130c0c0c0c",
+     "note": "editor: skip the 10-second wait and movie 17 -> story 96, next room (371/3)",
+     "off": 5001
+    },
+    {
+     "expect": "2d3c80",
+     "new": "01b408",
+     "note": "cutscene 08AE->08B4 (60 frames)",
+     "off": 2222
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01ba08",
+     "note": "cutscene 08B7->08BA (30 frames)",
+     "off": 2231
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01c008",
+     "note": "cutscene 08BD->08C0 (30 frames)",
+     "off": 2237
+    },
+    {
+     "expect": "2d3c80",
+     "new": "01c608",
+     "note": "cutscene 08C3->08C6 (60 frames)",
+     "off": 2243
+    },
+    {
+     "expect": "5d000c00f1ff5a00e05d010705642d1e800906642d0a80",
+     "new": "5d000c00f1ff0000e00c0c070564090664090565010f09",
+     "note": "cutscene 08C7->090F (40 frames)",
+     "off": 2247
+    },
+    {
+     "expect": "2d1e80",
+     "new": "012209",
+     "note": "cutscene 091F->0922 (30 frames)",
+     "off": 2335
+    },
+    {
+     "expect": "2d3c80",
+     "new": "014809",
+     "note": "cutscene 093F->0948 (60 frames)",
+     "off": 2367
+    },
+    {
+     "expect": "2d8080",
+     "new": "014e09",
+     "note": "cutscene 094B->094E (128 frames)",
+     "off": 2379
+    },
+    {
+     "expect": "c101a90581",
+     "new": "c101016b09",
+     "note": "cutscene 095C->096B (60 frames)",
+     "off": 2396
+    },
+    {
+     "expect": "2d1e80",
+     "new": "017809",
+     "note": "cutscene 0971->0978 (30 frames)",
+     "off": 2417
+    },
+    {
+     "expect": "a9ff0180a9fe0180a9fd0180e3050b0000e2c406a90601802d0880c006e3060c00",
+     "new": "c6000a800080a90601802d0880c006a90509802d0880c00509066607056601070a",
+     "note": "cutscene 097D->0A07 (106 frames)",
+     "off": 2429
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01110a",
+     "note": "cutscene 0A0E->0A11 (30 frames)",
+     "off": 2574
+    },
+    {
+     "expect": "a90604",
+     "new": "013b0a",
+     "note": "cutscene 0A2E->0A3B (60 frames)",
+     "off": 2606
+    },
+    {
+     "expect": "2d8080",
+     "new": "01410a",
+     "note": "cutscene 0A3E->0A41 (128 frames)",
+     "off": 2622
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01fb0c",
+     "note": "cutscene 0CF8->0CFB (30 frames)",
+     "off": 3320
+    },
+    {
+     "expect": "2d1e80",
+     "new": "01110e",
+     "note": "cutscene 0E0E->0E11 (30 frames)",
+     "off": 3598
+    },
+    {
+     "expect": "2d3c80",
+     "new": "019e0e",
+     "note": "cutscene 0E95->0E9E (60 frames)",
+     "off": 3733
+    },
+    {
+     "expect": "3c01802d0a80420066000dffc00080420100",
+     "new": "2566000dffc000803c01800c0c0c0c0c0c00",
+     "note": "cutscene 0346->0346 (0 frames)",
+     "off": 838
+    },
+    {
+     "expect": "4200cf00dcffc00080420100",
+     "new": "25cf00dcffc000800c0c0c00",
+     "note": "cutscene 0368->0368 (0 frames)",
+     "off": 872
+    },
+    {
+     "expect": "42006a008f00c00080420100",
+     "new": "256a008f00c000800c0c0c00",
+     "note": "cutscene 03F1->03F1 (0 frames)",
+     "off": 1009
+    },
+    {
+     "expect": "42000000c300c0008042012effcb00",
+     "new": "250000c300c000800c0c0c0c0c0c00",
+     "note": "cutscene 03FD->03FD (0 frames)",
+     "off": 1021
+    },
+    {
+     "expect": "930100",
+     "new": "930100",
+     "note": "cutscene 040C->040C (0 frames)",
+     "off": 1036
+    },
+    {
+     "expect": "4200b8ff6e01c00080420100",
+     "new": "25b8ff6e01c000800c0c0c00",
+     "note": "cutscene 0471->0471 (0 frames)",
+     "off": 1137
+    },
+    {
+     "expect": "42000000c400c000804201fe0700300084cbfe07013c01802d0880c0fb00",
+     "new": "250000c400c000803c01802d0880c0fb3c01800c0c0c0c0c0c0c0c0c0c00",
+     "note": "cutscene 051E->051E (0 frames)",
+     "off": 1310
+    },
+    {
+     "expect": "4200de007f00c00080420130f786cb00",
+     "new": "25de007f00c000800c0c0c0c0c0c0c00",
+     "note": "cutscene 0770->0770 (0 frames)",
+     "off": 1904
+    }
+   ],
+   "locked": "2026-12-22",
+   "map": 368,
+   "text": [
+    [
+     2281,
+     5
+    ],
+    [
+     2287,
+     5
+    ],
+    [
+     2298,
+     5
+    ],
+    [
+     2304,
+     5
+    ],
+    [
+     2310,
+     5
+    ],
+    [
+     2370,
+     5
+    ],
+    [
+     2405,
+     5
+    ],
+    [
+     2464,
+     5
+    ],
+    [
+     2513,
+     5
+    ],
+    [
+     2544,
+     5
+    ],
+    [
+     2613,
+     5
+    ],
+    [
+     3736,
+     5
+    ],
+    [
+     4576,
+     5
+    ],
+    [
+     4596,
+     5
+    ],
+    [
+     5173,
+     4
+    ],
+    [
+     5303,
+     4
+    ],
+    [
+     5318,
+     4
+    ],
+    [
+     5437,
+     4
+    ],
+    [
+     6011,
+     4
+    ],
+    [
+     6108,
+     4
+    ],
+    [
+     6205,
+     4
+    ],
+    [
+     6308,
+     4
+    ],
+    [
+     6495,
+     4
+    ],
+    [
+     6554,
+     4
+    ],
+    [
+     6613,
+     4
+    ],
+    [
+     6782,
+     4
+    ],
+    [
+     6859,
+     4
+    ],
+    [
+     6936,
+     4
+    ],
+    [
+     7110,
+     4
+    ],
+    [
+     7198,
+     4
+    ],
+    [
+     7286,
+     4
+    ],
+    [
+     7614,
+     4
+    ],
+    [
+     7754,
+     4
+    ],
+    [
+     7771,
+     4
+    ],
+    [
+     7965,
+     4
+    ]
+   ],
+   "trims": [],
+   "why": "Section 2: Viper / Lynx fights, body swap, Kid fight, destruction (tested by Dakota 2026-12-22)"
+  },
   "392": {
    "events": [
     {
@@ -14618,6 +15062,9 @@
    "why": "ISO run 2026-12-17 14:00-14:28, start to Guldove (build B5464C2C)"
   },
   "851": {
+   "amend": [
+    "0403"
+   ],
    "events": [
     {
      "expect": "2cfe1d7880008033ff04ccff8452023a030f02f303dd012703fc008000800080010101855f043304ffe3040b0008e2e3040c0008e2990a040080020a040000404a04990a040180101a000a04009e0a04e00d0008e2e3040e0008e231ff0088ccffbf0080bf01a9808080c480a98001802d0880c08031ff0080ccff59c60006800080990404008099060401809908040280d9fd800404dad9fe800604dad9ff800804da160801070040c100040981c101a9048180c404e3040f0008e2a90401802d0880c004754a020080090524090424090525070526090425090527e305100008e2e304110008e2330504cc05e305120008e2e0130008e23305ffcc05e305140008e2e305150008e2fe1401e305160008e2c6016b818080288000800711242d2880fe290080fe0200805ab98000803b00",

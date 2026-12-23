@@ -99,3 +99,7 @@ build; every other patch in that room stays exactly as tested. Relocking an
 amended room snapshots the merged result. Every build writes
 `build/LOCKED-DRIFT.txt`: locked rooms whose current rules would now differ
 (not applied, just listed) and every amendment.
+
+Every build also writes `build/TRIGGER-WALKS.txt`: patches that drop the
+party's walk-in at the start of a trigger scene (see the walk-in rule in
+PATCHING-GUIDE.md). Keep it empty unless a room is a deliberate exception.

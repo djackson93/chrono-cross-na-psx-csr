@@ -392,3 +392,118 @@ def fingerprint(data):
     for b in data[0x80:min(len(data), rs.base + 0x100)]:
         h = (h * 257 + b) % 4294967291
     return h
+
+
+# --- Trigger walk-ins (speedrun rule) ------------------------------------
+# When the party walks into a trigger, slot 1 runs to the spot and slots 2
+# and 3 WALK into their starting places; runners save time by bringing
+# slots 2/3 close before touching the trigger. Scenes started that way keep
+# those walk-ins (see docs/PATCHING-GUIDE.md). The generator never skips a
+# character's walk; this check reports patches (hand-made ones, in practice)
+# that drop such a walk.
+WALK_OPS = (0x42, 0x3F, 0x46)
+
+
+def trigger_walk_report(fid, data, events):
+    """Report patches that drop the walk-in of party slot 2/3 at the START of a
+    scene begun by walking into a trigger (an entity's script 3): the part of
+    that script before its first text box, choice or battle."""
+    from .events import Room
+    from .script import length
+    rs = RoomScript(data)
+    if not rs.valid():
+        return []
+    room = Room(rs); c = rs.code
+    # party entities in order = slots 1, 2, 3; RUN targets FF / FE / FD are slots 1 / 2 / 3
+    pcs = sorted(room.pc_entities)[:3]
+    slot = {e: i + 1 for i, e in enumerate(pcs) if i >= 1}     # slots 2 and 3 only
+    if not slot:
+        return []
+
+    def ops(code, a, end):
+        while a < end:
+            n = length(code, a) or 1
+            yield a, code[a]
+            a += n
+
+    def walks(a):
+        for _ in range(60):
+            if a >= len(c):
+                return False
+            if c[a] in WALK_OPS:
+                return True
+            if c[a] in (0x00, 0x3B):
+                return False
+            a += length(c, a) or 1
+        return False
+
+    def run_target(q):
+        if c[q] not in (7, 8, 9):
+            return None
+        t, s = c[q + 1], c[q + 2] & 0x1F
+        if t in (0xFE, 0xFD):
+            e = next((x for x, k in slot.items() if k == (2 if t == 0xFE else 3)), None)
+        else:
+            e = t if t in slot else None
+        return (e, s) if e is not None else None
+
+    # Where a scene begun by a trigger starts: a DISABLE_CONTROLS (2C) whose
+    # nearest script start (by address) is some entity's script 3 (touch).
+    # Its walk-ins are the RUNs of slot 2/3 walk scripts after it and before
+    # the first text, choice or battle.
+    starts = sorted((p, k) for t in rs.tabs for k, p in enumerate(t)
+                    if p and p < len(c) and c[p] not in (0x00, 0x0D))   # empty scripts don't count
+    def slot_at(q):
+        best = None
+        for p, k in starts:
+            if p > q:
+                break
+            best = k
+        return best
+    start_runs = {}                     # RUN offset -> (entity, script)
+    for q0 in sorted(room.ins):
+        if c[q0] != 0x2C or slot_at(q0) != 3:
+            continue
+        a = q0
+        for _ in range(200):
+            if a >= len(c) or c[a] in (0xE0, 0xE1, 0xE3, 0xE4, 0xC9, 0x00, 0x3B):
+                break
+            rt = run_target(a)
+            if rt and rs.tabs[rt[0]][rt[1]] and walks(rs.tabs[rt[0]][rt[1]]):
+                start_runs[a] = rt
+            elif c[a] in (0x84, 0x85):          # PARTY_SPLIT / wait for it
+                start_runs[a] = None
+            a += length(c, a) or 1
+    if not start_runs:
+        return []
+    walk_scripts = {rt: q for q, rt in start_runs.items() if rt}
+    out = []
+    for ev in events:
+        off = ev['off']; old = bytes.fromhex(ev['expect']); new = bytes.fromhex(ev['new'])
+        end = off + len(old)
+        # (a) one of those walk scripts loses its walk
+        e = room.entity_at(off)
+        if e in slot:
+            t = rs.tabs[e]
+            s = max((i for i, a in enumerate(t) if a and a <= off), key=lambda i: t[i], default=None)
+            if (e, s) in walk_scripts:
+                had = any(op in WALK_OPS for _, op in ops(c, off, end))
+                keeps = any(op in WALK_OPS for _, op in ops(new, 0, len(new)))
+                if had and not keeps:
+                    out.append('%04X: party slot %d walk-in (script %d, run by the trigger at %04X) is no longer a walk'
+                               % (off, slot[e], s, walk_scripts[(e, s)]))
+                continue
+        # (b) a patch over the trigger's start skips the RUN of a walk-in
+        jend = end
+        if len(new) >= 3 and new[0] == 0x01:
+            jend = max(end, new[1] | new[2] << 8)
+        for q, rt in start_runs.items():
+            n = length(c, q) or 1
+            if off <= q < jend and c[q:q + n] not in new:
+                if rt:
+                    out.append('%04X: trigger scene skips the party slot %d walk-in (RUN at %04X, script %d)'
+                               % (off, slot[rt[0]], q, rt[1]))
+                else:
+                    out.append('%04X: trigger scene skips the party split at %04X (%s)'
+                               % (off, q, 'PARTY_SPLIT' if c[q] == 0x84 else 'wait for the split'))
+    return out

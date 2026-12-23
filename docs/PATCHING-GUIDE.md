@@ -57,6 +57,18 @@ Rules of thumb that came out of testing:
   never softlock** and should behave like the original (for example Macha
   still walks off if you don't recruit her, because that is the time a
   runner would lose).
+- **Trigger walk-ins stay.** When the party walks into a trigger, slot 1
+  runs to the spot and slots 2 and 3 walk into their starting places (a
+  `PARTY_SPLIT` `84` + its wait `85`, or their own walk scripts run by the
+  scene). Runners save time by bringing slots 2/3 close before touching the
+  trigger, so that walk-in is kept: do it right and the scene starts
+  sooner, do it wrong and it doesn't. The generator already never skips a
+  character's walk or a party split; hand patches must keep them too. Every
+  build lists patches that break this in `build/TRIGGER-WALKS.txt` (a scene
+  counts as trigger-started when it begins in an entity's script 3; its
+  "start" is everything before its first text box, choice or battle).
+  Walks later in a scene, and scenes that start on entering a room, can
+  still be shortened.
 - **If a skip leaves nothing visible** (the player can't tell anything
   happened), add a short fade, case by case (key `fade` in
   `editor_patches.json`, see [MANUAL-EDITS.md](MANUAL-EDITS.md)). A fade can

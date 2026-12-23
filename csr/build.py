@@ -57,15 +57,19 @@ def write_lua_table(rooms, plan, path):
              'return {']
     for fid in sorted(plan):
         rp = plan[fid]; data = rooms[fid]['script']; rs = RoomScript(data)
+        # an event whose new bytes equal the original ones changes nothing; in the
+        # table it would "apply" again every frame (cc_csr.lua logs each time and,
+        # as a sentinel, would make the room look freshly loaded every frame)
+        evs = [e for e in rp['events'] if e['expect'] != e['new']]
         if rp['text']:
             p, l = rp['text'][0]; sent = (p, rs.code[p:p + l + 1].hex())
-        elif rp['events']:
-            sent = (rp['events'][0]['off'], rp['events'][0]['expect'])
+        elif evs:
+            sent = (evs[0]['off'], evs[0]['expect'])
         else:
             continue
         trims = msg_trims(rooms, fid)
         mt = ','.join('{%d,"%s","%s"}' % (m, o.hex(), n.hex()) for m, o, n in trims)
-        ev = ','.join('{%d,"%s","%s"}' % (e['off'], e['expect'], e['new']) for e in rp['events'])
+        ev = ','.join('{%d,"%s","%s"}' % (e['off'], e['expect'], e['new']) for e in evs)
         patched = RoomScript(P.apply(data, rp)[0]).code
         zo = max(0, len(rs.code) - 16)
         lines.append('[%d]={file=%d,map=%d,ne=%d,n=%d,c0=%d,c1=%d,s={%d,"%s"},z={%d,"%s","%s"},p={%s},ev={%s},m={%s}},' % (
@@ -282,6 +286,16 @@ def main():
     if drift_lines:
         print('  %d locked room(s) differ from the current rules - see LOCKED-DRIFT.txt (not applied)'
               % sum(1 for x in drift_lines if not x.startswith(' ')))
+    tw = []
+    for fid in sorted(plan):
+        for line in P.trigger_walk_report(fid, rooms[fid]['script'], plan[fid]['events']):
+            tw.append('map %d (room file %d%s): %s' % (map_id(fid), fid, ', locked' if fid in _LOCKS else '', line))
+    with open(os.path.join(a.out, 'TRIGGER-WALKS.txt'), 'w') as f:
+        f.write('Patches that drop a party walk-in in a scene started by walking into a trigger\n'
+                '(speedrun rule: slots 2/3 walk into place, see docs/PATCHING-GUIDE.md).\n\n')
+        f.write('\n'.join(tw) + '\n' if tw else '(none)\n')
+    if tw:
+        print('  %d patch(es) drop a trigger walk-in - see TRIGGER-WALKS.txt' % len(tw))
     write_changes(rooms, plan, a.out)
     n_ev = sum(len(p['events']) for p in plan.values()); n_tx = sum(len(p['text']) for p in plan.values())
     print('%d rooms, %d cutscene/movie patches, %d text boxes' % (len(plan), n_ev, n_tx))

@@ -104,7 +104,7 @@ the file formats: [Chrono Compendium](https://chronocompendium.com).
 
 ## Roadmap
 
-1. Sections 2-7 of the run (disc 1), then disc 2. Section 1 is done and
+1. Sections 2-7 of the run. Section 1 is done and
    locked; section 2 is in progress (see docs/PROGRESS.md).
 2. Scene editor: next are a facing helper (compute the rotation a walk ends
    with), "place character here" from the BizHawk position, testing straight

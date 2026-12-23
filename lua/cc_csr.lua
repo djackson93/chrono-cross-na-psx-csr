@@ -99,7 +99,9 @@ local function applyRoom(base, room)
   -- 1. event skips first (they check original bytes)
   local ev = 0
   for _, e in ipairs(room.ev) do
-    if hexMatches(base, e[1], e[2]) then
+    -- (skip if the bytes already are the new ones: such an entry would
+    --  count as applied every frame)
+    if hexMatches(base, e[1], e[2]) and not hexMatches(base, e[1], e[3]) then
       hexWrite(base, e[1], e[3]); ev = ev + 1
     end
   end
