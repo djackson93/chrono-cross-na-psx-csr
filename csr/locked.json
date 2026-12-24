@@ -3295,6 +3295,10 @@
    "why": "Section 2: ghost ship (fog -> deck fights -> below deck -> key search -> Fargo fight -> world map), tested by Dakota 2026-12-22"
   },
   "1184": {
+   "amend": [
+    "1A9E",
+    "1B62"
+   ],
    "events": [
     {
      "expect": "2cbe090aa71002040900409e1180e01800000804a52d0f80330104330204330304330a04330e042d1e80170a04e2080aa8090ea8020a04040043dd1a01d21a0710c50711c60712c70713c7330a10330e11330c12330d13090aa9170a04860086010780b12d0f800701b10702b10703b12d3c80a8013c805a108106803b",
